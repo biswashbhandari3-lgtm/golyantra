@@ -372,6 +372,7 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
         <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('stars',this.checked)"> ३५+ तारा र सप्तर्षि</label>
         <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('orbits',this.checked)"> ग्रह र कक्षा</label>
         <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('epicycles',this.checked)"> वक्र पाश</label>
+        <label class="check-pill"><input type="checkbox" id="chk-labels" checked onchange="toggleLayer('labels',this.checked)"> ग्रह र ताराका नाम</label>
       </div>
     </div>
 
@@ -568,7 +569,7 @@ const state = {
   mode: 'bija', frame: 'nirayana', relDays: 0,
   lat: 27.72, lon: 85.32, tz: 5.75, cityName: 'काठमाडौँ',
   playing: false, flowDir: 1, flowRateDaysPerSec: 1 / 24, taraFilter: 'all',
-  layers: { earth:true, meridian:true, equator:true, ecliptic:true, horizon:true, stars:true, orbits:true, epicycles:true },
+  layers: { earth:true, meridian:true, equator:true, ecliptic:true, horizon:true, stars:true, orbits:true, epicycles:true, labels:true },
   lastCalc: null
 };
 
@@ -1055,8 +1056,8 @@ function animate(now = 0) {
       layer.appendChild(el); it.el = el;
     }
     let show =
-      (it.type === 'star' || it.type === 'pole-star') ? state.layers.stars :
-      it.type === 'planet' ? state.layers.orbits :
+      (it.type === 'star' || it.type === 'pole-star') ? (state.layers.stars && state.layers.labels) :
+      it.type === 'planet' ? (state.layers.orbits && state.layers.labels) :
       (it.type === 'rashi' || it.type === 'lagna') ? state.layers.ecliptic : true;
     if (!show) { it.el.style.display = 'none'; return; }
     let v = new THREE.Vector3(); it.mesh.getWorldPosition(v); v.project(camera);
