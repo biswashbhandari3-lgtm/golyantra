@@ -292,6 +292,53 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   font-variant-numeric: tabular-nums; pointer-events: auto;
 }
 
+.playback-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 0.65rem; padding: 0.55rem var(--space-md);
+  background: var(--surface-container); border-top: var(--hairline);
+}
+.transport-group {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: var(--surface-container-low);
+  border: var(--hairline); border-radius: var(--rounded-full);
+  padding: 0.22rem 0.35rem;
+}
+.t-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; border-radius: var(--rounded-full);
+  border: 1px solid transparent; background: transparent; color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.t-btn:hover { background: var(--surface-container-high); }
+.t-btn:active { transform: scale(0.94); }
+.t-btn-play {
+  width: 44px; height: 44px;
+  background: var(--primary); color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 38%, transparent);
+}
+.t-btn-play:hover { background: color-mix(in srgb, var(--primary) 88%, var(--on-surface)); }
+.t-btn-play.is-playing {
+  background: var(--positive); color: #07140f; border-color: var(--positive);
+  box-shadow: 0 2px 12px color-mix(in srgb, var(--positive) 45%, transparent);
+}
+.t-btn-rev.is-playing {
+  background: var(--warning); color: #191003; border-color: var(--warning);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--warning) 42%, transparent);
+}
+.speed-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: var(--label-size); color: var(--on-surface-variant);
+}
+.speed-select {
+  min-height: 36px; padding: 0.25rem 0.6rem; border-radius: var(--rounded-full);
+  border: var(--hairline-strong); background: var(--surface-container-low);
+  color: var(--on-surface); font-size: var(--label-size); font-weight: 500;
+  cursor: pointer;
+}
+.speed-select:hover { background: var(--surface-container-high); }
+
 .layer-bar {
   display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: var(--space-sm) var(--space-md);
   background: var(--surface-container-low); border-top: var(--hairline);
@@ -422,7 +469,12 @@ tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, 
   .viewport-toolbar { padding: 0.45rem 0.5rem; gap: 0.4rem; }
   .btn-row { gap: 0.3rem; }
   .btn { min-height: 36px; padding: 0.3rem 0.55rem; font-size: 0.73rem; }
-  #sel-flow-speed { max-width: 122px; padding-right: 0.25rem !important; }
+  .playback-bar { padding: 0.45rem 0.5rem; gap: 0.45rem; }
+  .transport-group { gap: 0.25rem; padding: 0.18rem 0.28rem; }
+  .t-btn { width: 36px; height: 36px; }
+  .t-btn-play { width: 42px; height: 42px; }
+  .speed-pill-label { display: none; }
+  .speed-select { min-height: 36px; padding: 0.22rem 0.5rem; font-size: 0.74rem; max-width: 120px; }
   #canvas-well { height: 370px; min-height: 300px; }
   .hud-clock {
     left: 0.45rem; top: 0.45rem; max-width: calc(100% - 0.9rem);
@@ -516,21 +568,6 @@ tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, 
           <button type="button" class="btn" id="cam-ecliptic" onclick="setCameraPreset('ecliptic')">क्रान्तिवृत्त</button>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn" id="btn-flow-dir" onclick="toggleFlowDir()" title="काल प्रवाह दिशा परिवर्तन (अगाडि / पछाडि)">
-            <span id="flow-dir-label">अगाडि ▸</span>
-          </button>
-          <select id="sel-flow-speed" class="btn" onchange="setFlowSpeed(this.value)" title="काल प्रवाह गति (१ सेकेन्डमा कति समय अगाडि/पछाडि बढ्ने)" aria-label="काल प्रवाह गति" style="background:var(--surface-container-high);padding-right:0.45rem;">
-            <option value="0.0006944444">१ से. = १ मिनेट</option>
-            <option value="0.0104166667">१ से. = १५ मिनेट</option>
-            <option value="0.0416666667" selected>१ से. = १ घण्टा</option>
-            <option value="0.25">१ से. = ६ घण्टा</option>
-            <option value="1">१ से. = १ दिन</option>
-            <option value="7">१ से. = ७ दिन</option>
-            <option value="30">१ से. = ३० दिन</option>
-          </select>
-          <button type="button" class="btn btn-sky" id="btn-play" onclick="togglePlay()">
-            <i data-lucide="play" style="width:14px;height:14px;"></i> <span id="play-label">काल प्रवाह</span>
-          </button>
           <button type="button" class="btn" id="btn-now" onclick="jumpToNow()" title="वर्तमान समयको ग्रहगति तथा विवरणमा जानुहोस्">वर्तमान समय</button>
           <button type="button" class="btn" onclick="resetCameraView()">पुनः केन्द्र</button>
           <button type="button" class="btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="फुल स्क्रीन" aria-label="फुल स्क्रीन" style="min-width:36px;padding:0.35rem 0.55rem;font-size:1rem;line-height:1;">
@@ -555,6 +592,35 @@ tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, 
           <div class="hud-chip" id="hud-lagna" style="border-color:color-mix(in srgb, var(--positive) 55%, transparent);color:var(--positive);">उदयलग्न: —</div>
           <div class="hud-chip" id="hud-retro">वक्री ग्रह: —</div>
         </div>
+      </div>
+
+      <div class="playback-bar" role="group" aria-label="काल प्रवाह नियन्त्रण">
+        <div class="transport-group">
+          <button type="button" class="t-btn" id="btn-step-back" onclick="stepTime(-1)" title="एक स्टेप पछाडि" aria-label="एक स्टेप पछाडि">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.8" height="14" rx="1"/><polygon points="20,5 8.5,12 20,19"/></svg>
+          </button>
+          <button type="button" class="t-btn t-btn-rev" id="btn-rev-play" onclick="toggleReversePlay()" title="पछाडि चलाउनुहोस्" aria-label="पछाडि चलाउनुहोस्">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,5 6,12 18,19"/></svg>
+          </button>
+          <button type="button" class="t-btn t-btn-play" id="btn-play" onclick="togglePlay()" title="प्ले / पज" aria-label="प्ले / पज">
+            <svg id="play-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4.5 20,12 7,19.5"/></svg>
+          </button>
+          <button type="button" class="t-btn" id="btn-step-fwd" onclick="stepTime(1)" title="एक स्टेप अगाडि" aria-label="एक स्टेप अगाडि">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="4,5 15.5,12 4,19"/><rect x="17.2" y="5" width="2.8" height="14" rx="1"/></svg>
+          </button>
+        </div>
+        <label class="speed-pill" for="sel-flow-speed">
+          <span class="speed-pill-label">गति / स्टेप:</span>
+          <select id="sel-flow-speed" class="speed-select" onchange="setFlowSpeed(this.value)" title="प्ले गति (१ सेकेन्डमा) र स्टेप जम्प एकाइ" aria-label="काल प्रवाह गति र स्टेप">
+            <option value="0.0006944444">१ मिनेट</option>
+            <option value="0.0104166667">१५ मिनेट</option>
+            <option value="0.0416666667" selected>१ घण्टा</option>
+            <option value="0.25">६ घण्टा</option>
+            <option value="1">१ दिन</option>
+            <option value="7">७ दिन</option>
+            <option value="30">३० दिन</option>
+          </select>
+        </label>
       </div>
 
       <div class="layer-bar">
@@ -2214,10 +2280,8 @@ function syncRelFromNumber(val) {
 function jumpToNow() {
   if (state.playing) {
     state.playing = false;
-    let lbl = document.getElementById('play-label');
-    if (lbl) lbl.textContent = 'काल प्रवाह';
-    let hudDtWrap = document.getElementById('hud-datetime');
-    if (hudDtWrap) hudDtWrap.classList.remove('is-playing');
+    state.flowDir = 1;
+    syncPlaybackUI();
   }
   let now = new Date();
   let y = now.getFullYear();
@@ -2304,13 +2368,67 @@ function setCameraPreset(preset) {
 
 function resetCameraView() { setCameraPreset('full'); }
 
-function togglePlay() {
-  state.playing = !state.playing;
-  if (state.playing) lastAnimTime = performance.now();
-  let lbl = document.getElementById('play-label');
-  if (lbl) lbl.textContent = state.playing ? 'रोक्नुहोस्' : 'काल प्रवाह';
+function syncPlaybackUI() {
+  let playBtn = document.getElementById('btn-play');
+  let revBtn = document.getElementById('btn-rev-play');
+  let playSvg = document.getElementById('play-icon-svg');
   let hudDtWrap = document.getElementById('hud-datetime');
-  if (hudDtWrap) hudDtWrap.classList.toggle('is-playing', state.playing);
+  let isFwdPlaying = state.playing && state.flowDir > 0;
+  let isRevPlaying = state.playing && state.flowDir < 0;
+
+  if (playBtn) {
+    playBtn.classList.toggle('is-playing', isFwdPlaying);
+    playBtn.title = state.playing ? 'रोक्नुहोस् (पज)' : 'अगाडि चलाउनुहोस् (प्ले)';
+    playBtn.setAttribute('aria-label', playBtn.title);
+  }
+  if (revBtn) {
+    revBtn.classList.toggle('is-playing', isRevPlaying);
+    revBtn.title = isRevPlaying ? 'रोक्नुहोस् (पज)' : 'पछाडि चलाउनुहोस्';
+    revBtn.setAttribute('aria-label', revBtn.title);
+  }
+  if (playSvg) {
+    playSvg.innerHTML = state.playing
+      ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/>'
+      : '<polygon points="7,4.5 20,12 7,19.5"/>';
+  }
+  if (hudDtWrap) {
+    hudDtWrap.classList.toggle('is-playing', !!state.playing);
+    hudDtWrap.classList.toggle('is-backward', isRevPlaying);
+  }
+}
+
+function togglePlay() {
+  if (state.playing) {
+    state.playing = false;
+  } else {
+    state.flowDir = 1;
+    state.playing = true;
+    lastAnimTime = performance.now();
+  }
+  syncPlaybackUI();
+}
+
+function toggleReversePlay() {
+  if (state.playing && state.flowDir < 0) {
+    state.playing = false;
+  } else {
+    state.flowDir = -1;
+    state.playing = true;
+    lastAnimTime = performance.now();
+  }
+  syncPlaybackUI();
+}
+
+function stepTime(dir) {
+  state.relDays += dir * state.flowRateDaysPerSec;
+  let sld = document.getElementById('sld-rel-days');
+  let num = document.getElementById('num-rel-days');
+  let lblRel = document.getElementById('lbl-rel-days');
+  let dispRel = Math.round(state.relDays * 100) / 100;
+  if (sld) sld.value = Math.max(-365, Math.min(1095, Math.round(state.relDays)));
+  if (num) num.value = dispRel;
+  if (lblRel) lblRel.textContent = toDev(dispRel.toFixed(2)) + ' दिन';
+  recalcAndRender();
 }
 
 function setFlowSpeed(val) {
