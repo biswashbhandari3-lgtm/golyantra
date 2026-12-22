@@ -3,506 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="artifact-type" content="tool">
-<meta name="design-style" content="nocturne">
-<title>सूर्यसिद्धान्त ३डी डिजिटल गोलयन्त्र — वैदिक खगोल वेधशाला</title>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<title>सूर्यसिद्धान्त ३डी डिजिटल गोलयन्त्र — अन्तिम शुद्ध वेधशाला</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <style>
 :root {
   color-scheme: dark;
-  --background: #0a101d;
-  --surface-container-low: #0e1626;
-  --surface-container: #111b2e;
-  --surface-container-high: #17243c;
-  --on-surface: #f2ece1;
-  --on-surface-variant: #9ba8bf;
-  --outline: #384d73;
-  --outline-variant: #21304d;
+  --bg: #080d19;
+  --surface: #0f172a;
+  --surface-elev: #16223b;
+  --surface-glass: rgba(11, 17, 32, 0.88);
+  --on-surface: #f1ece1;
+  --on-surface-variant: #94a3b8;
+  --outline: #33486e;
+  --outline-variant: #1e2d4a;
   --primary: #dfaa5b;
-  --on-primary: #0a101d;
-  --primary-container: #2b261c;
-  --on-primary-container: #f5dcb0;
-  --secondary: #687a99;
+  --on-primary: #080d19;
+  --primary-tint: rgba(223, 170, 91, 0.15);
   --tertiary: #7cc4e8;
-  --error: #f27474;
-  --on-error: #1a0606;
-  --data-1: #dfaa5b;
-  --data-2: #7cc4e8;
-  --data-3: #52d19c;
-  --data-4: #e07a5f;
-  --data-context: #4a5d80;
+  --sky-tint: rgba(124, 196, 232, 0.14);
   --positive: #52d19c;
+  --mint-tint: rgba(82, 209, 156, 0.14);
   --warning: #eab364;
-  --focus: #dfaa5b;
-
-  --font-headline: 'Noto Sans Devanagari', 'EB Garamond', serif;
-  --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-  --font-label: 'Noto Sans Devanagari', 'JetBrains Mono', monospace;
-
-  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-  --label-size: 0.78rem;
-
-  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem;
-  --space-lg: 1.5rem; --space-xl: 2.5rem; --space-2xl: 4rem;
-
-  --rounded: 0.25rem; --rounded-lg: 0.375rem; --rounded-full: 9999px;
-  --hairline: 1px solid var(--outline-variant);
-  --hairline-strong: 1px solid var(--outline);
-  --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 5%, transparent);
-  --brass-glow: radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 48%);
-  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
-  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
-  --mint-tint: color-mix(in srgb, var(--positive) 14%, transparent);
-  --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --error: #f27474;
+  --coral-tint: rgba(242, 116, 116, 0.14);
+  --font-head: 'Noto Serif Devanagari', serif;
+  --font-body: 'Mukta', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --rounded: 8px;
+  --rounded-lg: 12px;
+  --rounded-full: 999px;
 }
-
-*, *::before, *::after { box-sizing: border-box; }
-html, body {
-  overflow-x: clip; margin: 0; padding: 0;
-  background: var(--background); color: var(--on-surface);
-  font-family: var(--font-body); font-size: var(--body-size); line-height: 1.55;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(circle at 20% 0%, #111d38 0%, var(--bg) 60%);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-x: hidden;
 }
-header { position: static !important; }
-button, input, select, textarea { font-family: inherit; color: inherit; }
+.page-shell { max-width: 1440px; margin: 0 auto; padding: 1rem 1.25rem 3rem; display: grid; gap: 1rem; }
 
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.page-shell {
-  max-width: 1420px; margin: 0 auto; padding: var(--space-md) var(--space-lg) var(--space-2xl);
-  display: grid; gap: var(--space-lg);
-}
-.page-shell * { min-width: 0; }
-
-/* Hero Header */
+/* Header */
 .hero-header {
-  background-color: var(--background);
-  background-image: var(--brass-glow);
-  border-bottom: var(--hairline);
-  padding: var(--space-lg) 0 var(--space-md);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.8rem;
+  border-bottom: 1px solid var(--outline-variant); padding-bottom: 0.8rem;
 }
-.hero-title {
-  margin: 0; font-family: var(--font-headline); font-size: var(--display-size);
-  font-weight: 600; line-height: 1.15; color: var(--on-surface);
-}
+.hero-title { font-family: var(--font-head); font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); font-weight: 700; color: var(--on-surface); }
 .hero-title em { font-style: normal; color: var(--primary); }
-.deck-brass {
-  font-family: var(--font-label); font-size: var(--label-size); color: var(--primary);
-  margin-top: var(--space-xs); letter-spacing: 0;
-}
-.hero-badges { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.deck-sub { font-size: 0.82rem; color: var(--tertiary); margin-top: 0.15rem; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .badge {
-  background: var(--sky-tint); color: var(--tertiary);
-  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
-  border-radius: var(--rounded); padding: var(--space-xs) var(--space-sm);
-  font-family: var(--font-label); font-size: var(--label-size); font-variant-numeric: tabular-nums;
+  background: var(--surface-elev); border: 1px solid var(--outline-variant); border-radius: var(--rounded-full);
+  padding: 0.25rem 0.72rem; font-size: 0.78rem; color: var(--tertiary);
 }
-.badge-brass {
-  background: var(--brass-tint); color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
-}
-.badge-mint {
-  background: var(--mint-tint); color: var(--positive);
-  border-color: color-mix(in srgb, var(--positive) 35%, transparent);
-}
+.badge strong { color: var(--primary); }
 
-/* Panels */
-.panel {
-  background: var(--surface-container); border: var(--hairline);
-  box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg);
-  padding: var(--space-lg);
+/* KPI Strip */
+.kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; }
+.kpi-tile {
+  background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg);
+  padding: 0.75rem 0.9rem; display: flex; flex-direction: column; gap: 0.18rem;
 }
-.panel-compact { padding: var(--space-md); }
-.section-head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: var(--space-sm); border-bottom: var(--hairline); padding-bottom: var(--space-sm);
-  margin-bottom: var(--space-md);
-}
-.section-head h2 {
-  margin: 0; font-family: var(--font-headline); font-size: var(--headline-size);
-  font-weight: 600; color: var(--on-surface);
-}
-.coord-label {
-  font-family: var(--font-label); font-size: var(--label-size); color: var(--tertiary);
-}
+.kpi-lbl { font-size: 0.75rem; color: var(--tertiary); }
+.kpi-val { font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; color: var(--on-surface); }
+.kpi-sub { font-size: 0.76rem; color: var(--on-surface-variant); }
+.progress-track { width: 100%; height: 4px; background: var(--bg); border-radius: var(--rounded-full); overflow: hidden; margin-top: 0.25rem; }
+.progress-fill { height: 100%; background: var(--primary); }
 
-/* Primary Workspace: 3D Observatory + Control Rail */
-.observatory-grid {
-  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
-  gap: var(--space-lg); align-items: start;
+/* Main Workspace */
+.observatory-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr); gap: 1rem; align-items: start; }
+.viewport-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--rounded-lg); overflow: hidden; display: flex; flex-direction: column; }
+.viewport-card.is-expanded { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 90; border-radius: 0; border: none; }
+.viewport-card.is-expanded #canvas-well { flex: 1 1 auto; height: auto; min-height: 0; }
+.viewport-toolbar, .playback-bar, .layer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;
+  padding: 0.5rem 0.75rem; background: #0c1322; border-bottom: 1px solid var(--outline-variant);
 }
-.viewport-card {
-  background: var(--surface-container); border: var(--hairline);
-  border-radius: var(--rounded-lg); overflow: hidden; display: flex; flex-direction: column;
-}
-.viewport-card:fullscreen,
-.viewport-card.is-expanded {
-  position: fixed !important; inset: 0 !important; z-index: 9999 !important;
-  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
-  border: none !important; border-radius: 0 !important;
-  background: var(--background) !important;
-}
-.viewport-card:fullscreen #canvas-well,
-.viewport-card.is-expanded #canvas-well {
-  flex: 1 1 auto; height: auto !important; min-height: 0 !important;
-}
-.viewport-toolbar {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-  gap: var(--space-sm); padding: var(--space-sm) var(--space-md);
-  background: var(--surface-container-low); border-bottom: var(--hairline);
-}
-.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+.playback-bar, .layer-bar { border-bottom: none; border-top: 1px solid var(--outline-variant); justify-content: center; }
+.layer-bar { justify-content: flex-start; gap: 0.7rem; font-size: 0.78rem; color: var(--on-surface-variant); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-  min-height: 36px; padding: 0.35rem 0.75rem; border-radius: var(--rounded);
-  border: var(--hairline-strong); background: transparent; color: var(--on-surface);
-  font-size: var(--label-size); font-weight: 500; cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  border: 1px solid var(--outline); background: var(--surface-elev); color: var(--on-surface);
+  border-radius: var(--rounded); padding: 0.32rem 0.68rem; font-family: inherit; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 0.3rem;
 }
-.btn:hover { background: var(--surface-container-high); }
-.btn-primary {
-  background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600;
-}
-.btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--on-surface)); }
-.btn-active {
-  background: var(--brass-tint); color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
-}
-.btn-sky {
-  background: var(--sky-tint); color: var(--tertiary);
-  border-color: color-mix(in srgb, var(--tertiary) 45%, transparent);
-}
+.btn:hover { border-color: var(--primary); color: #fff; }
+.btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 700; }
+.btn-active { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.check-pill { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.check-pill input { accent-color: var(--primary); }
 
 #canvas-well {
-  position: relative; width: 100%; height: 540px; min-height: 440px;
-  background: var(--background); overflow: hidden; cursor: grab;
-  touch-action: none; -webkit-user-select: none; user-select: none;
+  position: relative; width: 100%; height: 550px;
+  background: radial-gradient(circle at center, #0e1a33 0%, #050811 80%);
+  cursor: grab; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
 }
 #canvas-well:active { cursor: grabbing; }
 #armillary-canvas { width: 100%; height: 100%; display: block; }
-#star-labels-layer {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
+#sky-labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .sky-tag {
-  position: absolute; transform: translate(-50%, -100%);
-  font-family: var(--font-label); font-size: 0.7rem; padding: 1px 5px;
-  border-radius: var(--rounded); white-space: nowrap;
-  background: color-mix(in srgb, var(--background) 78%, transparent);
-  border: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
-  color: var(--on-surface);
+  position: absolute; transform: translate(-50%, -100%); padding: 1px 6px; border-radius: var(--rounded-full);
+  font-size: 0.7rem; white-space: nowrap; background: rgba(8, 13, 25, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.3); color: var(--on-surface); user-select: none;
 }
-.sky-tag.planet {
-  color: var(--primary);
-  border-color: color-mix(in srgb, var(--primary) 50%, transparent);
-  pointer-events: auto;
-  cursor: pointer;
-  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-}
-.sky-tag.planet:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 55%, transparent);
-}
-.sky-tag.planet.focused {
-  color: #0a101d;
-  background: var(--primary);
-  border-color: #ffe4b5;
-  font-weight: 700;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 75%, transparent);
-  z-index: 6;
-}
-.sky-tag.star { color: var(--tertiary); font-size: 0.66rem; opacity: 0.9; }
-.sky-tag.rashi {
-  color: #ffe4b5;
-  font-size: 0.68rem;
-  font-weight: 600;
-  background: color-mix(in srgb, #2b2010 82%, transparent);
-  border-color: color-mix(in srgb, #e09f3e 55%, transparent);
-  transform: translate(-50%, -50%);
-}
-.sky-tag.rashi.active {
-  color: #0a101d;
-  background: var(--positive);
-  border-color: #a7f3d0;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--positive) 65%, transparent);
-}
-.sky-tag.lagna {
-  color: #0a101d;
-  background: var(--positive);
-  border-color: #d1fae5;
-  font-weight: 700;
-  font-size: 0.72rem;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--positive) 70%, transparent);
-  z-index: 5;
-}
-.hud-overlay {
-  position: absolute; left: var(--space-md); bottom: var(--space-md); right: var(--space-md);
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-  gap: var(--space-sm); pointer-events: none;
-}
+.sky-tag.planet { pointer-events: auto; cursor: pointer; color: #fde68a; border-color: rgba(223, 170, 91, 0.6); font-weight: 600; z-index: 4; }
+.sky-tag.planet.focused { background: var(--primary); color: #080d19; z-index: 9; }
+.sky-tag.star { pointer-events: auto; cursor: pointer; color: var(--tertiary); font-size: 0.65rem; z-index: 2; }
+.sky-tag.star.sadodita { color: #a5f3fc; border-color: rgba(124, 196, 232, 0.6); }
+.sky-tag.rashi { color: #fde68a; background: rgba(43, 32, 16, 0.82); border-color: rgba(223, 170, 91, 0.45); transform: translate(-50%, -50%); font-size: 0.67rem; }
+.sky-tag.rashi.active { background: var(--positive); color: #080d19; font-weight: 700; }
+.sky-tag.lagna { background: var(--positive); color: #080d19; font-weight: 700; z-index: 6; }
+.sky-tag.pole-star { background: rgba(6, 10, 20, 0.92); border-color: #fde047; color: #fef08a; font-weight: 600; z-index: 5; }
+
 .hud-clock {
-  position: absolute; left: var(--space-md); top: var(--space-md);
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  background: color-mix(in srgb, var(--surface-container-low) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
-  border-radius: var(--rounded); padding: 0.28rem 0.65rem;
-  font-family: var(--font-label); font-size: 0.82rem; font-variant-numeric: tabular-nums;
-  color: var(--on-surface); pointer-events: none; z-index: 6;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.32);
+  position: absolute; left: 12px; top: 12px; z-index: 8; background: var(--surface-glass);
+  border: 1px solid var(--outline); border-radius: var(--rounded); padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono); font-size: 0.78rem; display: inline-flex; gap: 0.45rem; align-items: center;
 }
-.hud-clock-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--secondary); flex-shrink: 0;
-}
-.hud-clock.is-playing {
-  border-color: color-mix(in srgb, var(--positive) 65%, transparent);
-}
-.hud-clock.is-playing .hud-clock-dot {
-  background: var(--positive);
-  box-shadow: 0 0 8px var(--positive);
-  animation: clockPulse 1.1s ease-in-out infinite;
-}
-.hud-clock.is-playing.is-backward {
-  border-color: color-mix(in srgb, var(--warning) 68%, transparent);
-}
-.hud-clock.is-playing.is-backward .hud-clock-dot {
-  background: var(--warning);
-  box-shadow: 0 0 8px var(--warning);
-}
-.hud-clock-sep { color: var(--on-surface-variant); }
-.hud-clock-vara { color: var(--primary); font-weight: 600; }
-@keyframes clockPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
-}
-.hud-chip {
-  background: color-mix(in srgb, var(--surface-container-low) 86%, transparent);
-  border: var(--hairline); border-radius: var(--rounded);
-  padding: var(--space-xs) var(--space-sm); font-size: var(--label-size);
-  font-variant-numeric: tabular-nums; pointer-events: auto;
-}
+.hud-overlay { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; pointer-events: none; z-index: 8; }
+.hud-chip { background: var(--surface-glass); border: 1px solid var(--outline); border-radius: var(--rounded); padding: 0.22rem 0.6rem; font-size: 0.76rem; pointer-events: auto; }
 
-.playback-bar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 0.65rem; padding: 0.55rem var(--space-md);
-  background: var(--surface-container); border-top: var(--hairline);
-}
-.transport-group {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  background: var(--surface-container-low);
-  border: var(--hairline); border-radius: var(--rounded-full);
-  padding: 0.22rem 0.35rem;
-}
-.t-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; padding: 0; border-radius: var(--rounded-full);
-  border: 1px solid transparent; background: transparent; color: var(--on-surface);
-  cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
-}
-.t-btn:hover { background: var(--surface-container-high); }
-.t-btn:active { transform: scale(0.94); }
-.t-btn-play {
-  width: 44px; height: 44px;
-  background: var(--primary); color: var(--on-primary);
-  border-color: var(--primary);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--primary) 38%, transparent);
-}
-.t-btn-play:hover { background: color-mix(in srgb, var(--primary) 88%, var(--on-surface)); }
-.t-btn-play.is-playing {
-  background: var(--positive); color: #07140f; border-color: var(--positive);
-  box-shadow: 0 2px 12px color-mix(in srgb, var(--positive) 45%, transparent);
-}
-.t-btn-rev.is-playing {
-  background: var(--warning); color: #191003; border-color: var(--warning);
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--warning) 42%, transparent);
-}
-.speed-pill {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  font-size: var(--label-size); color: var(--on-surface-variant);
-}
-.speed-select {
-  min-height: 36px; padding: 0.25rem 0.6rem; border-radius: var(--rounded-full);
-  border: var(--hairline-strong); background: var(--surface-container-low);
-  color: var(--on-surface); font-size: var(--label-size); font-weight: 500;
-  cursor: pointer;
-}
-.speed-select:hover { background: var(--surface-container-high); }
+/* Panels & Controls */
+.panel { background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg); padding: 1rem; }
+.controls-stack { display: grid; gap: 0.85rem; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--outline-variant); padding-bottom: 0.45rem; margin-bottom: 0.75rem; }
+.section-head h2 { font-family: var(--font-head); font-size: 1.05rem; color: var(--primary); font-weight: 700; }
+.coord-label { font-size: 0.76rem; color: var(--tertiary); }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-bottom: 0.6rem; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; }
+.field label { font-size: 0.75rem; color: var(--on-surface-variant); }
+.field input, .field select { background: var(--bg); border: 1px solid var(--outline); border-radius: 6px; padding: 0.38rem 0.55rem; color: var(--on-surface); font-family: inherit; font-size: 0.84rem; }
+.mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; background: var(--bg); padding: 0.25rem; border-radius: var(--rounded); border: 1px solid var(--outline-variant); margin-bottom: 0.55rem; }
+.mode-btn { border: none; background: transparent; color: var(--on-surface-variant); padding: 0.4rem 0.3rem; border-radius: 6px; font-size: 0.76rem; cursor: pointer; }
+.mode-btn.active { background: var(--primary); color: var(--on-primary); font-weight: 700; }
 
-.layer-bar {
-  display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: var(--space-sm) var(--space-md);
-  background: var(--surface-container-low); border-top: var(--hairline);
-}
-.check-pill {
-  display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--label-size);
-  color: var(--on-surface-variant); cursor: pointer; user-select: none;
-}
-.check-pill input { accent-color: var(--primary); cursor: pointer; }
-
-/* Controls Column */
-.controls-stack { display: grid; gap: var(--space-md); }
-.control-group { display: grid; gap: var(--space-sm); }
-.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
-.field { display: flex; flex-direction: column; gap: 0.25rem; }
-.field label { font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 500; }
-.field input, .field select {
-  background: var(--background); border: var(--hairline-strong); border-radius: var(--rounded);
-  padding: 0.45rem 0.6rem; font-size: 0.88rem; min-height: 38px;
-  font-variant-numeric: tabular-nums;
-}
-.field input[type="range"] { padding: 0; border: none; background: transparent; accent-color: var(--primary); min-height: 24px; }
-
-.mode-switch {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs);
-  background: var(--background); padding: 0.25rem; border-radius: var(--rounded); border: var(--hairline);
-}
-.mode-btn {
-  border: none; background: transparent; color: var(--on-surface-variant);
-  padding: 0.45rem 0.4rem; border-radius: var(--rounded); font-size: 0.76rem;
-  font-weight: 500; cursor: pointer; text-align: center; line-height: 1.25;
-  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-}
-.mode-btn.active { background: var(--primary); color: var(--on-primary); font-weight: 600; }
-
-/* Hero KPI Strip (Panchanga Top Summary) */
-.kpi-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
-  gap: var(--space-md);
-}
-.kpi-tile {
-  background: var(--surface-container); border: var(--hairline);
-  box-shadow: var(--panel-highlight); border-radius: var(--rounded-lg);
-  padding: var(--space-md); display: flex; flex-direction: column; gap: 0.2rem;
-}
-.kpi-label { font-size: var(--label-size); color: var(--tertiary); }
-.kpi-val {
-  font-family: var(--font-headline); font-size: 1.3rem; font-weight: 600;
-  color: var(--on-surface); font-variant-numeric: tabular-nums;
-}
-.kpi-sub { font-size: 0.78rem; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
-.progress-track {
-  width: 100%; height: 4px; background: var(--background); border-radius: var(--rounded-full);
-  overflow: hidden; margin-top: 0.25rem;
-}
-.progress-fill { height: 100%; background: var(--primary); border-radius: var(--rounded-full); }
-
-/* Tables */
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table {
-  width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.88rem;
-}
-th {
-  text-align: left; font-size: var(--label-size); color: var(--tertiary); font-weight: 500;
-  padding: 0.55rem 0.6rem; border-bottom: var(--hairline-strong); white-space: nowrap;
-}
-td { padding: 0.55rem 0.6rem; border-bottom: var(--hairline); vertical-align: middle; }
-tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, transparent); }
-.num { text-align: right; font-family: var(--font-label); }
-.pill-status {
-  display: inline-block; padding: 0.12rem 0.45rem; border-radius: var(--rounded);
-  font-size: 0.74rem; font-weight: 500; white-space: nowrap;
-}
+/* Tables & Analytical Wells */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--outline-variant); border-radius: var(--rounded); }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 0.5rem 0.65rem; text-align: left; border-bottom: 1px solid var(--outline-variant); white-space: nowrap; }
+th { background: #0c1322; color: var(--tertiary); font-size: 0.78rem; }
+th.num, td.num { text-align: right; font-family: var(--font-mono); }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
+.pill-status { display: inline-block; padding: 0.1rem 0.48rem; border-radius: var(--rounded-full); font-size: 0.72rem; font-weight: 600; }
 .status-margi { background: var(--mint-tint); color: var(--positive); }
-.status-vakri { background: var(--coral-tint); color: var(--data-4); }
-.status-asta { background: var(--brass-tint); color: var(--primary); }
-
-/* Two-column Analytical Sections */
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: var(--space-lg); }
-.three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-md); }
-
-.well {
-  background: var(--background); border: var(--hairline); border-radius: var(--rounded);
-  padding: var(--space-md);
-}
-.step-row {
-  display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);
-  padding: 0.4rem 0; border-bottom: var(--hairline); font-size: 0.86rem;
-}
+.status-vakri { background: var(--coral-tint); color: var(--error); }
+.status-asta { background: var(--primary-tint); color: var(--warning); }
+.status-gati { background: var(--sky-tint); color: var(--tertiary); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1rem; }
+.three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1rem; }
+.well { background: var(--bg); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: 0.75rem; font-size: 0.84rem; }
+.step-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--outline-variant); }
 .step-row:last-child { border-bottom: none; }
-.step-val { font-family: var(--font-label); color: var(--primary); font-variant-numeric: tabular-nums; }
+.step-val { font-family: var(--font-mono); color: var(--primary); }
+.svg-well { background: var(--bg); border: 1px solid var(--outline-variant); border-radius: var(--rounded); padding: 0.5rem; display: flex; justify-content: center; margin-bottom: 0.55rem; }
+.svg-well svg { width: 100%; max-width: 300px; height: auto; }
+.sankalpa-box { background: var(--bg); border: 1px solid var(--outline); border-radius: var(--rounded); padding: 0.85rem; font-family: var(--font-head); font-size: 0.96rem; line-height: 1.75; color: #fde68a; }
+.rohini-alert { padding: 0.65rem 0.85rem; border-radius: var(--rounded); border: 1px solid var(--outline); background: var(--sky-tint); margin-bottom: 0.7rem; font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.rohini-alert.active { background: var(--coral-tint); border-color: var(--error); }
 
-.svg-well {
-  background: var(--background); border: var(--hairline); border-radius: var(--rounded);
-  padding: var(--space-sm); display: flex; flex-direction: column; align-items: center;
-  min-height: 230px; justify-content: center;
+/* Floating Draggable Kosha Popup */
+.floating-popup {
+  position: fixed; top: 80px; right: 20px; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 110px);
+  background: rgba(13, 20, 36, 0.97); border: 1px solid var(--primary); border-radius: var(--rounded-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75); display: none; flex-direction: column; z-index: 95; overflow: hidden;
 }
-.svg-well svg { width: 100%; max-width: 340px; height: auto; display: block; }
+.floating-popup.open { display: flex; }
+.gd-header { padding: 0.65rem 0.9rem; background: rgba(223, 170, 91, 0.14); border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center; cursor: move; }
+.gd-body { padding: 0.85rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.84rem; }
+.gd-shloka { background: rgba(223, 170, 91, 0.08); border: 1px solid rgba(223, 170, 91, 0.35); border-radius: var(--rounded); padding: 0.65rem; }
+.gd-shloka-sa { font-family: var(--font-head); color: #fde68a; font-size: 0.88rem; }
 
-.sankalpa-box {
-  background: var(--background); border: var(--hairline-strong); border-radius: var(--rounded);
-  padding: var(--space-md); font-family: var(--font-headline); font-size: 1.05rem;
-  line-height: 1.7; color: var(--on-primary-container);
-}
-.status-msg { font-size: var(--label-size); color: var(--positive); min-height: 1.2em; }
-
-.footer-note {
-  border-top: var(--hairline); padding-top: var(--space-md); font-size: 0.8rem;
-  color: var(--on-surface-variant); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);
-}
-
-@media (max-width: 980px) {
-  .observatory-grid { grid-template-columns: 1fr; }
-  #canvas-well { height: 420px; min-height: 360px; }
-}
+@media (max-width: 980px) { .observatory-grid { grid-template-columns: 1fr; } #canvas-well { height: 420px; } }
 @media (max-width: 640px) {
-  .page-shell { padding: 0.65rem 0.65rem 2.5rem; gap: var(--space-md); }
-  .hero-header { padding: 0.85rem 0 0.7rem; gap: 0.6rem; align-items: flex-start; }
-  .hero-badges { gap: 0.35rem; }
-  .badge { font-size: 0.7rem; padding: 0.2rem 0.45rem; }
-  .panel { padding: 0.85rem; }
+  .page-shell { padding: 0.65rem 0.65rem 2.5rem; gap: 0.75rem; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .field-grid { grid-template-columns: 1fr; }
   .mode-switch { grid-template-columns: 1fr; }
-  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .kpi-tile { padding: 0.65rem 0.7rem; }
-  .kpi-val { font-size: 1rem; }
-  .kpi-sub { font-size: 0.7rem; line-height: 1.35; }
-  .viewport-toolbar { padding: 0.45rem 0.5rem; gap: 0.4rem; }
-  .btn-row { gap: 0.3rem; }
-  .btn { min-height: 36px; padding: 0.3rem 0.55rem; font-size: 0.73rem; }
-  .playback-bar { padding: 0.45rem 0.5rem; gap: 0.45rem; }
-  .transport-group { gap: 0.25rem; padding: 0.18rem 0.28rem; }
-  .t-btn { width: 36px; height: 36px; }
-  .t-btn-play { width: 42px; height: 42px; }
-  .speed-pill-label { display: none; }
-  .speed-select { min-height: 36px; padding: 0.22rem 0.5rem; font-size: 0.74rem; max-width: 120px; }
-  #canvas-well { height: 370px; min-height: 300px; }
-  .hud-clock {
-    left: 0.45rem; top: 0.45rem; max-width: calc(100% - 0.9rem);
-    font-size: 0.71rem; padding: 0.22rem 0.48rem; gap: 0.3rem; flex-wrap: wrap;
-  }
-  .hud-overlay { left: 0.45rem; right: 0.45rem; bottom: 0.45rem; gap: 0.28rem; }
-  .hud-chip { font-size: 0.68rem; padding: 0.18rem 0.45rem; }
-  .sky-tag { font-size: 0.61rem; padding: 1px 4px; }
-  .sky-tag.rashi { font-size: 0.59rem; }
-  .sky-tag.star { font-size: 0.57rem; }
-  .layer-bar {
-    padding: 0.45rem 0.5rem; gap: 0.35rem;
-    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-  }
-  .check-pill { white-space: nowrap; flex-shrink: 0; font-size: 0.72rem; padding: 0.25rem 0.5rem; }
-  .two-col, .three-col { grid-template-columns: 1fr; gap: var(--space-md); }
-  table { font-size: 0.78rem; }
-  th, td { padding: 0.42rem 0.48rem; }
-  .footer-note { flex-direction: column; gap: 0.35rem; }
+  .layer-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .check-pill { white-space: nowrap; flex-shrink: 0; }
+  #canvas-well { height: 360px; }
+  .hud-clock { left: 8px; top: 8px; font-size: 0.7rem; padding: 0.2rem 0.45rem; }
+  .hud-overlay { left: 8px; right: 8px; bottom: 8px; }
+  .hud-chip { font-size: 0.68rem; padding: 0.18rem 0.42rem; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
-  #canvas-well { height: 330px; min-height: 270px; }
   .kpi-strip { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
-  }
+  #canvas-well { height: 320px; }
 }
 </style>
 </head>
@@ -511,53 +201,25 @@ tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, 
   <header class="hero-header">
     <div>
       <h1 class="hero-title">सूर्यसिद्धान्त <em>३डी डिजिटल गोलयन्त्र</em></h1>
-      <div class="deck-brass">त्रयोदश अध्याय आधारित खगोल वेधशाला • मन्द–शीघ्र स्पष्टीकरण, पञ्चाङ्ग र परिलेख</div>
+      <div class="deck-sub">एकीकृत वैदिक वेधशाला • चन्द्रोच्च २७०° • राहु १८०° • बार्हस्पत्य संवत्सर • अहोरात्र घूर्णन • ३५+ तारा</div>
     </div>
     <div class="hero-badges">
-      <span class="badge badge-brass" id="hdr-ahargana">अहर्गण: —</span>
-      <span class="badge" id="hdr-ayanamsha">अयनांश: —</span>
-      <span class="badge badge-mint" id="hdr-mode-badge">प्रणाली: —</span>
+      <span class="badge">कलि अहर्गण: <strong id="hdr-ahargana">—</strong></span>
+      <span class="badge">सृष्टिगत वर्ष: <strong id="hdr-srishtigata">—</strong></span>
+      <span class="badge">अयनांश: <strong id="hdr-ayanamsha">—</strong></span>
+      <span class="badge">प्रणाली: <strong id="hdr-mode-badge">—</strong></span>
     </div>
   </header>
 
-  <!-- Primary Panchanga KPI Strip -->
-  <section class="kpi-strip" aria-label="तात्कालिक पञ्चाङ्ग सारांश">
-    <div class="kpi-tile">
-      <span class="kpi-label">तिथि र पक्ष</span>
-      <span class="kpi-val" id="kpi-tithi">—</span>
-      <span class="kpi-sub" id="kpi-tithi-sub">—</span>
-      <div class="progress-track"><div class="progress-fill" id="kpi-tithi-bar" style="width:0%"></div></div>
-    </div>
-    <div class="kpi-tile">
-      <span class="kpi-label">वार (सूर्योदय आधारित)</span>
-      <span class="kpi-val" id="kpi-vara">—</span>
-      <span class="kpi-sub" id="kpi-vara-sub">—</span>
-    </div>
-    <div class="kpi-tile">
-      <span class="kpi-label">नक्षत्र र पाद</span>
-      <span class="kpi-val" id="kpi-nakshatra">—</span>
-      <span class="kpi-sub" id="kpi-nakshatra-sub">—</span>
-      <div class="progress-track"><div class="progress-fill" id="kpi-nak-bar" style="width:0%"></div></div>
-    </div>
-    <div class="kpi-tile">
-      <span class="kpi-label">योग र करण</span>
-      <span class="kpi-val" id="kpi-yoga">—</span>
-      <span class="kpi-sub" id="kpi-yoga-sub">—</span>
-      <span class="kpi-sub" id="kpi-karana">—</span>
-    </div>
-    <div class="kpi-tile">
-      <span class="kpi-label">उदयलग्न र मध्यलग्न</span>
-      <span class="kpi-val" id="kpi-lagna">—</span>
-      <span class="kpi-sub" id="kpi-mc">—</span>
-    </div>
-    <div class="kpi-tile">
-      <span class="kpi-label">सूर्योदय / दिनमान</span>
-      <span class="kpi-val" id="kpi-sunrise">—</span>
-      <span class="kpi-sub" id="kpi-dinamana">—</span>
-    </div>
+  <section class="kpi-strip">
+    <div class="kpi-tile"><span class="kpi-lbl">तिथि र पक्ष</span><span class="kpi-val" id="kpi-tithi">—</span><span class="kpi-sub" id="kpi-tithi-sub">—</span><div class="progress-track"><div class="progress-fill" id="kpi-tithi-bar"></div></div></div>
+    <div class="kpi-tile"><span class="kpi-lbl">वार (सूर्योदय नियम)</span><span class="kpi-val" id="kpi-vara">—</span><span class="kpi-sub" id="kpi-vara-sub">—</span></div>
+    <div class="kpi-tile"><span class="kpi-lbl">चन्द्र नक्षत्र (पाद)</span><span class="kpi-val" id="kpi-nakshatra">—</span><span class="kpi-sub" id="kpi-nakshatra-sub">—</span><div class="progress-track"><div class="progress-fill" id="kpi-nak-bar"></div></div></div>
+    <div class="kpi-tile"><span class="kpi-lbl">योग र करण</span><span class="kpi-val" id="kpi-yoga">—</span><span class="kpi-sub" id="kpi-karana">—</span></div>
+    <div class="kpi-tile"><span class="kpi-lbl">उदयलग्न र मध्यलग्न</span><span class="kpi-val" id="kpi-lagna">—</span><span class="kpi-sub" id="kpi-mc">—</span></div>
+    <div class="kpi-tile"><span class="kpi-lbl">सूर्योदय / दिनमान</span><span class="kpi-val" id="kpi-sunrise">—</span><span class="kpi-sub" id="kpi-dinamana">—</span></div>
   </section>
 
-  <!-- 3D Armillary Sphere & Control Console -->
   <section class="observatory-grid">
     <div class="viewport-card" id="golayantra-viewport">
       <div class="viewport-toolbar">
@@ -568,1076 +230,567 @@ tr:hover td { background: color-mix(in srgb, var(--surface-container-high) 45%, 
           <button type="button" class="btn" id="cam-ecliptic" onclick="setCameraPreset('ecliptic')">क्रान्तिवृत्त</button>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn" id="btn-now" onclick="jumpToNow()" title="वर्तमान समयको ग्रहगति तथा विवरणमा जानुहोस्">वर्तमान समय</button>
-          <button type="button" class="btn" onclick="resetCameraView()">पुनः केन्द्र</button>
-          <button type="button" class="btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="फुल स्क्रीन" aria-label="फुल स्क्रीन" style="min-width:36px;padding:0.35rem 0.55rem;font-size:1rem;line-height:1;">
-            <span id="fullscreen-label">⛶</span>
-          </button>
+          <button type="button" class="btn" onclick="jumpToNow()">वर्तमान समय</button>
+          <button type="button" class="btn" id="btn-fullscreen" onclick="toggleFullscreen()" title="फुलस्क्रीन" aria-label="फुलस्क्रीन">⛶</button>
         </div>
       </div>
-
       <div id="canvas-well">
         <canvas id="armillary-canvas"></canvas>
-        <div id="star-labels-layer"></div>
-        <div class="hud-clock" id="hud-datetime" aria-live="polite" title="काल प्रवाह अनुसार वर्तमान मिति र स्थानीय समय">
-          <span class="hud-clock-dot"></span>
-          <span id="hud-dt-date">—</span>
-          <span class="hud-clock-sep">•</span>
-          <span id="hud-dt-time">—</span>
-          <span class="hud-clock-vara" id="hud-dt-vara"></span>
-        </div>
+        <div id="sky-labels-layer"></div>
+        <div class="hud-clock" id="hud-datetime">🕒 <span id="hud-dt-str">—</span></div>
         <div class="hud-overlay">
-          <div class="hud-chip" id="hud-coords">लङ्का सापेक्ष — • अक्षांश: —</div>
-          <button type="button" class="hud-chip" id="hud-focus" onclick="clearPlanetFocus()" style="display:none;border-color:var(--primary);color:var(--primary);cursor:pointer;font-weight:600;" title="पृथ्वी केन्द्रमा फर्कनुहोस्">केन्द्र: — ✕</button>
-          <div class="hud-chip" id="hud-lagna" style="border-color:color-mix(in srgb, var(--positive) 55%, transparent);color:var(--positive);">उदयलग्न: —</div>
-          <div class="hud-chip" id="hud-retro">वक्री ग्रह: —</div>
+          <div class="hud-chip" id="hud-coords">—</div>
+          <button type="button" class="hud-chip" id="hud-focus" onclick="clearFocus()" style="display:none;color:var(--primary);cursor:pointer;">केन्द्र: — ✕</button>
+          <div class="hud-chip" id="hud-lagna" style="color:var(--positive);">उदयलग्न: —</div>
         </div>
       </div>
-
-      <div class="playback-bar" role="group" aria-label="काल प्रवाह नियन्त्रण">
-        <div class="transport-group">
-          <button type="button" class="t-btn" id="btn-step-back" onclick="stepTime(-1)" title="एक स्टेप पछाडि" aria-label="एक स्टेप पछाडि">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="2.8" height="14" rx="1"/><polygon points="20,5 8.5,12 20,19"/></svg>
-          </button>
-          <button type="button" class="t-btn t-btn-rev" id="btn-rev-play" onclick="toggleReversePlay()" title="पछाडि चलाउनुहोस्" aria-label="पछाडि चलाउनुहोस्">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="18,5 6,12 18,19"/></svg>
-          </button>
-          <button type="button" class="t-btn t-btn-play" id="btn-play" onclick="togglePlay()" title="प्ले / पज" aria-label="प्ले / पज">
-            <svg id="play-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4.5 20,12 7,19.5"/></svg>
-          </button>
-          <button type="button" class="t-btn" id="btn-step-fwd" onclick="stepTime(1)" title="एक स्टेप अगाडि" aria-label="एक स्टेप अगाडि">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="4,5 15.5,12 4,19"/><rect x="17.2" y="5" width="2.8" height="14" rx="1"/></svg>
-          </button>
-        </div>
-        <label class="speed-pill" for="sel-flow-speed">
-          <span class="speed-pill-label">गति / स्टेप:</span>
-          <select id="sel-flow-speed" class="speed-select" onchange="setFlowSpeed(this.value)" title="प्ले गति (१ सेकेन्डमा) र स्टेप जम्प एकाइ" aria-label="काल प्रवाह गति र स्टेप">
-            <option value="0.0006944444">१ मिनेट</option>
-            <option value="0.0104166667">१५ मिनेट</option>
-            <option value="0.0416666667" selected>१ घण्टा</option>
-            <option value="0.25">६ घण्टा</option>
-            <option value="1">१ दिन</option>
-            <option value="7">७ दिन</option>
-            <option value="30">३० दिन</option>
-          </select>
-        </label>
+      <div class="playback-bar">
+        <button type="button" class="btn" onclick="stepTime(-1)">⏮ पछाडि</button>
+        <button type="button" class="btn btn-primary" id="btn-play" onclick="togglePlay()">▶ चलाउनुहोस्</button>
+        <button type="button" class="btn" onclick="stepTime(1)">अगाडि ⏭</button>
+        <select id="sel-flow-speed" class="btn" onchange="state.flowRateDaysPerSec = Number(this.value)">
+          <option value="0.00069444">१ मिनेट/से.</option>
+          <option value="0.04166667" selected>१ घण्टा/से.</option>
+          <option value="1">१ दिन/से.</option>
+          <option value="15">१५ दिन/से.</option>
+        </select>
       </div>
-
       <div class="layer-bar">
-        <label class="check-pill"><input type="checkbox" id="lyr-earth" checked onchange="toggleLayer('earth', this.checked)"> भू–मण्डल</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-meridian" checked onchange="toggleLayer('meridian', this.checked)"> ध्रुव र याम्योत्तर</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-equator" checked onchange="toggleLayer('equator', this.checked)"> नाडी र ६ अहोरात्र</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-ecliptic" checked onchange="toggleLayer('ecliptic', this.checked)"> क्रान्तिवृत्त (राशि/नक्षत्र)</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-horizon" checked onchange="toggleLayer('horizon', this.checked)"> स्थानीय क्षितिज</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-stars" checked onchange="toggleLayer('stars', this.checked)"> तारापुञ्ज र योगतारा</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-orbits" checked onchange="toggleLayer('orbits', this.checked)"> कक्षा–पथ</label>
-        <label class="check-pill"><input type="checkbox" id="lyr-epicycles" checked onchange="toggleLayer('epicycles', this.checked)"> नीचोच्च र वक्र पाश</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('earth',this.checked)"> भू–मण्डल</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('meridian',this.checked)"> ध्रुव र याम्योत्तर</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('equator',this.checked)"> नाडी र ६ अहोरात्र</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('ecliptic',this.checked)"> क्रान्तिवृत्त</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('horizon',this.checked)"> स्थानीय क्षितिज</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('stars',this.checked)"> ३५+ तारा र सप्तर्षि</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('orbits',this.checked)"> ग्रह र कक्षा</label>
+        <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('epicycles',this.checked)"> वक्र पाश</label>
       </div>
     </div>
 
     <aside class="controls-stack">
-      <div class="panel panel-compact control-group">
-        <div class="section-head" style="margin-bottom:var(--space-xs);">
-          <h2 style="font-size:var(--subhead-size);">गणना प्रणाली र समन्वय</h2>
-          <span class="coord-label" id="lbl-coord-sys">निरयण</span>
+      <div class="panel">
+        <div class="section-head"><h2>गणना प्रणाली र समन्वय</h2><span class="coord-label" id="lbl-coord-sys">निरयण</span></div>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn" id="mode-ss" onclick="setCalcMode('ss')">मूल सूर्यसिद्धान्त</button>
+          <button type="button" class="mode-btn active" id="mode-bija" onclick="setCalcMode('bija')">बीज संस्कार</button>
+          <button type="button" class="mode-btn" id="mode-drik" onclick="setCalcMode('drik')">आधुनिक दृक्</button>
         </div>
-        <div class="mode-switch" role="group" aria-label="गणना मोड">
-          <button type="button" class="mode-btn active" id="mode-ss" onclick="setCalcMode('ss')">(क) मूल सूर्यसिद्धान्त</button>
-          <button type="button" class="mode-btn" id="mode-bija" onclick="setCalcMode('bija')">(ख) बीज संस्कार</button>
-          <button type="button" class="mode-btn" id="mode-drik" onclick="setCalcMode('drik')">(ग) आधुनिक दृग्गणित</button>
-        </div>
-        <div class="btn-row" style="justify-content:space-between;">
-          <button type="button" class="btn btn-active" id="btn-nirayana" onclick="setZodiacFrame('nirayana')">निरयण (Sidereal)</button>
-          <button type="button" class="btn" id="btn-sayana" onclick="setZodiacFrame('sayana')">सायन (Tropical)</button>
-          <button type="button" class="btn" onclick="resetAllDefaults()">सामान्य पुनःस्थापन</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-active" id="btn-nirayana" onclick="setZodiacFrame('nirayana')">निरयण</button>
+          <button type="button" class="btn" id="btn-sayana" onclick="setZodiacFrame('sayana')">सायन</button>
+          <button type="button" class="btn" onclick="jumpToKaliyuga()">कलियुग आरम्भ (०)</button>
         </div>
       </div>
 
-      <div class="panel panel-compact control-group">
-        <div class="section-head" style="margin-bottom:var(--space-xs);">
-          <h2 style="font-size:var(--subhead-size);">मिति, समय र अहर्गण</h2>
-          <span class="coord-label" id="lbl-jd">JD —</span>
-        </div>
+      <div class="panel">
+        <div class="section-head"><h2>मिति, समय र स्थान</h2><span class="coord-label" id="lbl-jd">JD —</span></div>
         <div class="field-grid">
-          <div class="field">
-            <label for="inp-date">इष्ट मिति (ई.सं.)</label>
-            <input type="date" id="inp-date" oninput="onDateTimeChange()">
-          </div>
-          <div class="field">
-            <label for="inp-time">स्थानीय समय</label>
-            <input type="time" id="inp-time" step="60" oninput="onDateTimeChange()">
-          </div>
+          <div class="field"><label>मिति (ई.सं.)</label><input type="date" id="inp-date" oninput="onDateTimeChange()"></div>
+          <div class="field"><label>स्थानीय समय</label><input type="time" id="inp-time" oninput="onDateTimeChange()"></div>
+          <div class="field"><label>अक्षांश (° उत्तर)</label><input type="number" id="inp-lat" step="0.01" value="27.72" oninput="onLocationChange()"></div>
+          <div class="field"><label>देशान्तर (° पूर्व)</label><input type="number" id="inp-lon" step="0.01" value="85.32" oninput="onLocationChange()"></div>
         </div>
-        <div class="field">
-          <label for="sld-rel-days">सापेक्षिक दिन (सङ्क्रान्ति र वर्ष चक्र): <strong id="lbl-rel-days">० दिन</strong></label>
-          <div style="display:flex;gap:0.5rem;align-items:center;">
-            <input type="range" id="sld-rel-days" min="-365" max="1095" value="0" step="1" style="flex:1;" oninput="syncRelFromSlider(this.value)">
-            <input type="number" id="num-rel-days" min="-3650" max="3650" value="0" style="width:84px;" oninput="syncRelFromNumber(this.value)">
-          </div>
+        <div class="field" style="margin-bottom:0.55rem;">
+          <label>सापेक्षिक दिन: <strong id="lbl-rel-days">० दिन</strong></label>
+          <input type="range" id="sld-rel-days" min="-365" max="1095" value="0" oninput="syncRel(this.value)">
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="jumpToNow()">आज र अहिले</button>
-          <button type="button" class="btn" onclick="jumpToKaliyuga()">कलियुग आरम्भ (अहर्गण = ०)</button>
+          <button type="button" class="btn" onclick="setCityPreset(0, 75.7667, 'लङ्का', 5.5)">लङ्का</button>
+          <button type="button" class="btn" onclick="setCityPreset(23.18, 75.7667, 'उज्जयिनी', 5.5)">उज्जयिनी</button>
+          <button type="button" class="btn" onclick="setCityPreset(25.32, 83.00, 'वाराणसी', 5.5)">वाराणसी</button>
+          <button type="button" class="btn btn-active" onclick="setCityPreset(27.72, 85.32, 'काठमाडौँ', 5.75)">काठमाडौँ</button>
+          <button type="button" class="btn" onclick="setCityPreset(28.21, 83.99, 'पोखरा', 5.75)">पोखरा</button>
         </div>
-      </div>
-
-      <div class="panel panel-compact control-group">
-        <div class="section-head" style="margin-bottom:var(--space-xs);">
-          <h2 style="font-size:var(--subhead-size);">स्थान, अक्षांश र देशान्तर</h2>
-          <span class="coord-label" id="lbl-deshantara">देशान्तर: —</span>
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="inp-lat">अक्षांश (+उत्तर / -दक्षिण °)</label>
-            <input type="number" id="inp-lat" step="0.01" min="-89.99" max="89.99" value="27.72" oninput="onLocationChange()">
-          </div>
-          <div class="field">
-            <label for="inp-lon">देशान्तर (+पूर्व / -पश्चिम °)</label>
-            <input type="number" id="inp-lon" step="0.01" min="-180" max="180" value="85.32" oninput="onLocationChange()">
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn" onclick="setCityPreset(0, 75.77, 'लङ्का (मध्यरेखा)')">लङ्का</button>
-          <button type="button" class="btn" onclick="setCityPreset(23.18, 75.78, 'उज्जयिनी')">उज्जयिनी</button>
-          <button type="button" class="btn" onclick="setCityPreset(29.97, 76.88, 'कुरुक्षेत्र')">कुरुक्षेत्र</button>
-          <button type="button" class="btn btn-active" onclick="setCityPreset(27.72, 85.32, 'काठमाडौँ')">काठमाडौँ</button>
-          <button type="button" class="btn" onclick="setCityPreset(28.21, 83.99, 'पोखरा')">पोखरा</button>
-          <button type="button" class="btn" onclick="setCityPreset(89.90, 75.77, 'उत्तर ध्रुव')">उत्तर ध्रुव</button>
-        </div>
-        <div class="well" style="padding:var(--space-sm);font-size:0.82rem;" id="loc-summary">—</div>
+        <div class="well" style="margin-top:0.55rem;" id="loc-summary">—</div>
       </div>
     </aside>
   </section>
 
-  <!-- Planet Ephemeris & 3-Mode Comparison -->
   <section class="panel">
     <div class="section-head">
-      <h2>सूर्यादि नवग्रह स्पष्ट सारणी र त्रि–प्रणाली तुलना</h2>
-      <span class="coord-label" id="ephem-subtitle">कलियुग अहर्गण र चन्द्रोच्च ९०° बाट</span>
+      <h2>नवग्रह स्पष्ट सारणी (अष्टविध गति, दोहोरो कालांश र दृक् तुलना)</h2>
+      <span class="coord-label">ग्रहमा क्लिक गरी शास्त्रीय कोश र ३डी केन्द्र हेर्नुहोस्</span>
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>ग्रह</th>
-            <th>मध्यम (लङ्का)</th>
-            <th>स्पष्ट (चयनित मोड)</th>
-            <th>राशि र अंशादि</th>
-            <th>नक्षत्र (पाद)</th>
-            <th class="num">गति (°/दिन)</th>
-            <th>अवस्था (वक्री/अस्त)</th>
-            <th class="num">आधुनिक दृक् तुलना</th>
-            <th class="num">अन्तर (दृक् − सिद्धान्त)</th>
-          </tr>
-        </thead>
+        <thead><tr><th>ग्रह</th><th>मध्यम (लङ्का)</th><th>स्पष्ट (चयनित)</th><th>राशि–अंशादि</th><th>नक्षत्र (पाद)</th><th class="num">गति (°/दि)</th><th>अष्टविध गति र उदयास्त</th><th class="num">आधुनिक दृक्</th></tr></thead>
         <tbody id="planets-tbody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- 4-Step Manda-Shighra Calculator + Chara/Deshantara/Lagna -->
   <section class="two-col">
     <div class="panel">
       <div class="section-head">
-        <h2>४–चरणीय मन्द–शीघ्र स्फुट र भुजान्तर विश्लेषण</h2>
-        <div class="field" style="min-width:140px;">
-          <select id="sel-sphuta-planet" aria-label="विश्लेषणका लागि ग्रह छान्नुहोस्" onchange="renderSphutaPanel()">
-            <option value="mars">मङ्गल (भौम)</option>
-            <option value="mercury">बुध (सौम्य)</option>
-            <option value="jupiter">गुरु (बृहस्पति)</option>
-            <option value="venus">शुक्र (भार्गव)</option>
-            <option value="saturn">शनि (शनैश्चर)</option>
-            <option value="sun">सूर्य (मन्द मात्र)</option>
-            <option value="moon">चन्द्र (मन्द मात्र)</option>
-          </select>
-        </div>
+        <h2>४–चरणीय मन्द–शीघ्र स्फुट विश्लेषण</h2>
+        <div class="field"><select id="sel-sphuta-planet" onchange="renderSphutaPanel()">
+          <option value="mars">मङ्गल</option><option value="mercury">बुध</option><option value="jupiter">गुरु</option>
+          <option value="venus">शुक्र</option><option value="saturn">शनि</option><option value="sun">सूर्य</option><option value="moon">चन्द्र</option>
+        </select></div>
       </div>
       <div class="well" id="sphuta-steps-box"></div>
-      <div style="margin-top:var(--space-sm);font-size:0.83rem;color:var(--on-surface-variant);" id="sphuta-retro-note"></div>
     </div>
-
     <div class="panel">
-      <div class="section-head">
-        <h2>देशान्तर, चर संस्कार र पञ्चाङ्ग शोधन विवरण</h2>
-        <span class="coord-label">उज्जयिनी मध्यरेखा ७५°४६′ पूर्व</span>
-      </div>
+      <div class="section-head"><h2>बार्हस्पत्य संवत्सर, अयन र संस्कार विवरण</h2><span class="coord-label">अध्याय १.५५ र १४.२</span></div>
       <div class="well" id="panchanga-detail-box"></div>
-      <div class="well" style="margin-top:var(--space-md);" id="adhimasa-box"></div>
     </div>
   </section>
 
-  <!-- Eclipse Parilekha + Chandrashringonnati + Shanku & Yantras -->
   <section class="three-col">
     <div class="panel">
-      <div class="section-head">
-        <h2>ग्रहण खोज र परिलेख (Parilekha)</h2>
-        <span class="coord-label" id="eclipse-next-lbl">—</span>
-      </div>
-      <div class="btn-row" style="margin-bottom:var(--space-sm);">
-        <button type="button" class="btn btn-sky" onclick="jumpToNextEclipse('lunar')">आगामी चन्द्रग्रहण</button>
-        <button type="button" class="btn btn-active" onclick="jumpToNextEclipse('solar')">आगामी सूर्यग्रहण</button>
-      </div>
+      <div class="section-head"><h2>ग्रहण परिलेख</h2><span class="coord-label" id="eclipse-lbl">—</span></div>
       <div class="svg-well" id="parilekha-svg-wrap"></div>
-      <div style="margin-top:var(--space-sm);font-size:0.82rem;color:var(--on-surface-variant);" id="eclipse-info">—</div>
+      <div class="well" id="eclipse-info" style="margin-bottom:0.5rem;">—</div>
+      <div class="btn-row"><button type="button" class="btn" onclick="jumpToNextEclipse('solar')">आगामी सूर्यग्रहण</button><button type="button" class="btn" onclick="jumpToNextEclipse('lunar')">आगामी चन्द्रग्रहण</button></div>
     </div>
-
     <div class="panel">
-      <div class="section-head">
-        <h2>चन्द्रशृङ्गोन्नति र उदयास्त (कालांश)</h2>
-        <span class="coord-label" id="shringa-lbl">—</span>
-      </div>
+      <div class="section-head"><h2>चन्द्रशृङ्गोन्नति र उदयास्त</h2><span class="coord-label" id="shringa-lbl">—</span></div>
       <div class="svg-well" id="shringa-svg-wrap"></div>
-      <div class="well" style="margin-top:var(--space-sm);font-size:0.82rem;" id="udayasta-box"></div>
+      <div class="well" id="udayasta-box">—</div>
     </div>
-
     <div class="panel">
-      <div class="section-head">
-        <h2>शङ्कु–छाया र प्राचीन सह–यन्त्रहरू</h2>
-        <span class="coord-label">द्वादशाङ्गुल शङ्कु</span>
-      </div>
+      <div class="section-head"><h2>१२ अङ्गुल शङ्कु–छाया यन्त्र</h2><span class="coord-label">त्रिप्रश्नाधिकार</span></div>
       <div class="svg-well" id="shanku-svg-wrap"></div>
-      <div class="well" style="margin-top:var(--space-sm);font-size:0.82rem;" id="yantras-box"></div>
+      <div class="well" id="yantras-box">—</div>
     </div>
   </section>
 
-  <!-- Mahapata / Grahayuti + 9 Kalamana + Sankalpa Generator -->
-  <section class="two-col">
-    <div class="panel">
-      <div class="section-head">
-        <h2>महापात, ग्रहयुति र ९ कालमान</h2>
-        <span class="coord-label">त्रुटिदेखि कल्पसम्म</span>
-      </div>
-      <div class="well" id="yuti-mahapata-box" style="margin-bottom:var(--space-md);"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>कालमान</th><th>परिभाषा / आधार</th><th class="num">मान / अवधि</th></tr></thead>
-          <tbody id="kalamana-tbody"></tbody>
-        </table>
+  <section class="panel">
+    <div class="section-head">
+      <h2>३५ स्थिर तारा र रोहिणीशकट भेद सारणी (अध्याय ८–९)</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-active" id="tf-all" onclick="setTaraFilter('all')">सबै (३५)</button>
+        <button type="button" class="btn" id="tf-nakshatra" onclick="setTaraFilter('nakshatra')">२८ नक्षत्र</button>
+        <button type="button" class="btn" id="tf-major" onclick="setTaraFilter('major')">७ प्रमुख</button>
+        <button type="button" class="btn" id="tf-sadodita" onclick="setTaraFilter('sadodita')">सदोदित</button>
       </div>
     </div>
-
-    <div class="panel">
-      <div class="section-head">
-        <h2>शास्त्रीय वैदिक सङ्कल्प जनरेटर</h2>
-        <button type="button" class="btn btn-primary" onclick="copySankalpa()">सङ्कल्प प्रतिलिपि</button>
-      </div>
-      <div class="sankalpa-box" id="sankalpa-text">—</div>
-      <div class="status-msg" id="copy-status" style="margin-top:var(--space-xs);"></div>
-      <div class="well" style="margin-top:var(--space-md);font-size:0.84rem;" id="bija-notes-box">
-        <strong>बीज संस्कार सारांश (भगण संशोधन):</strong> चन्द्रोच्च −४, राहु +४, बुध −१६, शुक्र −१२, गुरु −८, शनि +१२ प्रति महायुग (४३,२०,००० सौर्य वर्ष)। कलियुग आरम्भ (३१०२ ई.पू. १८ फेब्रुअरी मध्यरात्रि उज्जयिनी, अहर्गण = ०) मा चन्द्रोच्चको आरम्भिक मान ९०° (कर्क आरम्भ) बाट गणना गरिएको छ।
-      </div>
+    <div class="rohini-alert" id="rohini-bheda-card">—</div>
+    <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+      <table>
+        <thead><tr><th>तारा / नक्षत्र</th><th>वर्ग</th><th>ध्रुवक</th><th>विक्षेप (शर)</th><th class="num">कालांश</th><th class="num">सूर्य–अन्तर</th><th>स्थिति</th></tr></thead>
+        <tbody id="tara-tbody"></tbody>
+      </table>
     </div>
   </section>
 
-  <footer class="footer-note">
-    <span>आधार ग्रन्थ: सूर्यसिद्धान्त (त्रयोदश गोलयन्त्राध्याय, स्पष्टाधिकार, त्रिप्रश्नाधिकार र ग्रहणाधिकार), ई. बर्जेस टीका र वैदिक पञ्चाङ्ग गणित।</span>
-    <span>सबै गणनाहरू स्थानीय ब्राउजरमा तत्काल सम्पन्न हुन्छन्।</span>
-  </footer>
+  <section class="panel">
+    <div class="section-head"><h2>शास्त्रीय वैदिक सङ्कल्प जनरेटर</h2><button type="button" class="btn btn-primary" onclick="copySankalpa()">📋 कपी गर्नुहोस्</button></div>
+    <div class="sankalpa-box" id="sankalpa-text">—</div>
+  </section>
 </div>
 
-<api-shim></api-shim>
+<aside class="floating-popup" id="kosha-drawer">
+  <div class="gd-header" id="kosha-drag">
+    <div><strong id="kd-title" style="color:var(--primary);font-size:1.05rem;">—</strong><div id="kd-sub" style="font-size:0.75rem;color:var(--on-surface-variant);">—</div></div>
+    <button type="button" class="btn" onclick="document.getElementById('kosha-drawer').classList.remove('open')">✕</button>
+  </div>
+  <div class="gd-body" id="kd-body"></div>
+</aside>
+
 <script>
-// ======================== DEVANAGARI & FORMAT HELPERS ========================
 const DEV_DIGITS = ['०','१','२','३','४','५','६','७','८','९'];
-function toDev(val) {
-  return String(val).replace(/[0-9]/g, d => DEV_DIGITS[Number(d)]);
-}
-function norm360(x) {
-  let r = x % 360;
-  return r < 0 ? r + 360 : r;
-}
-function norm180(x) {
-  let r = norm360(x);
-  return r > 180 ? r - 360 : r;
-}
-function rad(d) { return d * Math.PI / 180; }
-function deg(r) { return r * 180 / Math.PI; }
+const toDev = v => String(v).replace(/[0-9]/g, d => DEV_DIGITS[+d]);
+const rad = d => d * Math.PI / 180;
+const deg = r => r * 180 / Math.PI;
+const norm360 = x => ((x % 360) + 360) % 360;
+const norm180 = x => { let r = norm360(x); return r > 180 ? r - 360 : r; };
 
 const RASHIS = ['मेष','वृष','मिथुन','कर्कट','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुम्भ','मीन'];
-const NAKSHATRAS = [
-  'अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा',
-  'मघा','पूर्वफाल्गुनी','उत्तरफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा',
-  'मूल','पूर्वाषाढा','उत्तराषाढा','श्रवण','धनिष्ठा','शतभिषा','पूर्वभाद्रपदा','उत्तरभाद्रपदा','रेवती'
-];
-const TITHIS = [
-  'प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी',
-  'एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा',
-  'प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी',
-  'एकादशी','द्वादशी','त्रयोर्दशी','चतुर्दशी','अमावस्या'
-];
-const VARAS = ['आइतबार (रविवार)','सोमबार (चन्द्रवार)','मङ्गलबार (भौमवार)','बुधबार (सौम्यवार)','बिहीबार (गुरुवार)','शुक्रबार (भृगुवार)','शनिबार (शनिवार)'];
-const YOGAS = [
-  'विष्कुम्भ','प्रीति','आयुष्मान्','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड',
-  'वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान्','परिघ','शिव',
-  'सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इन्द्र','वैधृति'
-];
+const NAKSHATRAS = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वफाल्गुनी','उत्तरफाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढा','उत्तराषाढा','श्रवण','धनिष्ठा','शतभिषा','पूर्वभाद्रपदा','उत्तरभाद्रपदा','रेवती'];
+const TITHIS = ['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पञ्चमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावास्या'];
+const VARAS = ['रविवार','सोमवार','मङ्गलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+const YOGAS = ['विष्कम्भ','प्रीति','आयुष्मान्','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान्','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इन्द्र','वैधृति'];
 const CHAR_KARANAS = ['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि (भद्रा)'];
-const MONTHS_LUNAR = ['चैत्र','वैशाख','ज्येष्ठ','आषाढ','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुण'];
-const RITUS = ['वसन्त','ग्रीष्म','वर्षा','शरद्','हेमन्त','शिशिर'];
-const SAMVATSARAS = [
-  'प्रभव','विभव','शुक्ल','प्रमोद','प्रजापति','अङ्गिरा','श्रीमुख','भाव','युवा','धाता',
-  'ईश्वर','बहुधान्य','प्रमाथी','विक्रम','वृष','चित्रभानु','स्वभानु','तारण','पार्थिव','व्यय',
-  'सर्वजित्','सर्वधारी','विरोधी','विकृति','खर','नन्दन','विजय','जय','मन्मथ','दुर्मुख',
-  'हेमलम्ब','विलम्बी','विकारी','शार्वरी','प्लव','शुभकृत्','शोभन','क्रोधी','विश्वावसु','पराभव',
-  'प्लवङ्ग','कीलक','सौम्य','साधारण','विरोधकृत्','परिधावी','प्रमादी','आनन्द','राक्षस','नल',
-  'पिङ्गल','कालयुक्त','सिद्धार्थ','रौद्र','दुर्मति','दुन्दुभि','रुधिरोद्गारी','रक्ताक्ष','क्रोधन','क्षय'
+
+const VIJAYADI_SAMVATSARAS = [
+  'विजय','जय','मन्मथ','दुर्मुख','हेमलम्ब','विलम्ब','विकारी','शर्वरी','प्लव','शुभकृत्',
+  'शोभन','क्रोधी','विश्वावसु','पराभव','प्लवङ्ग','कीलक','सौम्य','साधारण','विरोधकृत्','परिधावी',
+  'प्रमादी','आनन्द','राक्षस','नल','पिङ्गल','कालयुक्त','सिद्धार्थी','रौद्र','दुर्मति','दुन्दुभि',
+  'रुधिरोद्गारी','रक्ताक्ष','क्रोधन','क्षय','प्रभव','विभव','शुक्ल','प्रमोद','प्रजापति','अङ्गिरा',
+  'श्रीमुख','भाव','युवा','धाता','ईश्वर','बहुधान्य','प्रमाथी','विक्रम','वृष','चित्रभानु',
+  'सुभानु','तारण','पार्थिव','व्यय','सर्वजित्','सर्वधारी','विरोधी','विकृत','खर','नन्दन'
 ];
 
-function fmtDMS(d) {
-  let neg = d < 0;
-  let a = Math.abs(d);
-  let dg = Math.floor(a);
-  let mF = (a - dg) * 60;
-  let mn = Math.floor(mF);
-  let sc = Math.round((mF - mn) * 60);
-  if (sc >= 60) { sc = 0; mn++; }
-  if (mn >= 60) { mn = 0; dg++; }
-  return (neg ? '−' : '') + toDev(dg) + '°' + toDev(String(mn).padStart(2,'0')) + '′' + toDev(String(sc).padStart(2,'0')) + '″';
-}
-function fmtRashi(lon) {
-  let L = norm360(lon);
-  let rIdx = Math.floor(L / 30);
-  let rem = L - rIdx * 30;
-  let dg = Math.floor(rem);
-  let mn = Math.floor((rem - dg) * 60);
-  return RASHIS[rIdx] + ' ' + toDev(String(dg).padStart(2,'0')) + '°' + toDev(String(mn).padStart(2,'0')) + '′';
-}
-function fmtTimeHM(hours) {
-  let h = ((hours % 24) + 24) % 24;
-  let hh = Math.floor(h);
-  let mm = Math.floor((h - hh) * 60);
-  return toDev(String(hh).padStart(2,'0')) + ':' + toDev(String(mm).padStart(2,'0'));
-}
-
-// ======================== ASTRONOMICAL CONSTANTS & ENGINE ========================
 const MAHAYUGA_DAYS = 1577917828;
-const MAHAYUGA_LUNAR_MONTHS = 53433336;
-const MAHAYUGA_SOLAR_MONTHS = 51840000;
-const MAHAYUGA_ADHIMASA = 1593336;
-const MAHAYUGA_TITHIS = 1603000080;
-const MAHAYUGA_AVAMA = 25082252;
-const JD_KALI_EPOCH = 588465.289537; // 3102 BCE Feb 18, 00:00 Ujjain (75°46'E)
+const JD_KALI_EPOCH = 588465.289537;
 const UJJAIN_LON = 75.7667;
-const SS_OBLIQUITY = 24.0; // Surya Siddhanta paramakranti 24°
+const SRISHTI_KALI_YEARS = 1955880000;
+const SRISHTI_KALI_DAYS = 714402296627;
 
-// Surya Siddhanta Planet Parameters
-// Kaliyuga Epoch (Ahargana = 0): Sun=0, Moon=0, Candrocca=90° (Karka start!), Rahu=180° (retrograde)
 const SS_PLANETS = [
-  { id:'sun', name:'सूर्य', color:0xffb020, bhag:4320000, bija:0, ep0:0, mandaCirc:14, mandaEven:13.6667, shighraCirc:0, mandaApex:77.29, kalaLim:0 },
-  { id:'moon', name:'चन्द्र', color:0xf1f5f9, bhag:57753336, bija:0, ep0:0, mandaCirc:32, mandaEven:31.6667, shighraCirc:0, mandaApex:90.0, kalaLim:12 },
-  { id:'mars', name:'मङ्गल', color:0xff4d3b, bhag:2296832, bija:0, ep0:0, mandaCirc:75, mandaEven:72, shighraCirc:235, shighraEven:232, mandaApex:130.0, retroLimit:164, kalaLim:17 },
-  { id:'mercury', name:'बुध', color:0x2dd4bf, bhag:17937060, bija:-16, ep0:0, mandaCirc:30, mandaEven:28, shighraCirc:133, shighraEven:132, mandaApex:220.45, retroLimit:144, kalaLim:13 },
-  { id:'jupiter', name:'गुरु', color:0xfacc15, bhag:364220, bija:-8, ep0:0, mandaCirc:33, mandaEven:32, shighraCirc:70, shighraEven:72, mandaApex:171.3, retroLimit:130, kalaLim:11 },
-  { id:'venus', name:'शुक्र', color:0xfbcfe8, bhag:7022376, bija:-12, ep0:0, mandaCirc:12, mandaEven:11, shighraCirc:262, shighraEven:260, mandaApex:79.85, retroLimit:163, kalaLim:9 },
-  { id:'saturn', name:'शनि', color:0x8196c7, bhag:146568, bija:12, ep0:0, mandaCirc:49, mandaEven:48, shighraCirc:39, shighraEven:40, mandaApex:236.6, retroLimit:115, kalaLim:15 },
-  { id:'rahu', name:'राहु', color:0x9b5de5, bhag:-232238, bija:4, ep0:180, mandaCirc:0, mandaEven:0, shighraCirc:0, mandaApex:0, kalaLim:0 }
+  { id:'sun', name:'सूर्य', color:0xf5b74c, bhag:4320000, bija:0, ep0:0, mEven:14, mOdd:13.6667, sEven:0, sOdd:0, apex:77.29, orbitR:4.3, size:0.36, meanSpd:0.9856, shloka:'प्रकाशात्मा तमोहन्ता महानित्येष विश्रुतः । (१२.१७)' },
+  { id:'moon', name:'चन्द्र', color:0xe2e8f0, bhag:57753336, bija:0, ep0:0, mEven:32, mOdd:31.6667, sEven:0, sOdd:0, apex:270.0, orbitR:2.3, size:0.22, meanSpd:13.1764, shloka:'स्वल्पयाऽतो बहून् भुङ्क्ते भगणान् शीतदीधितिः । (१२.७७)' },
+  { id:'mars', name:'मङ्गल', color:0xef6a5b, bhag:2296832, bija:0, ep0:0, mEven:75, mOdd:72, sEven:235, sOdd:232, apex:130.0, retroLim:164, orbitR:5.1, size:0.20, meanSpd:0.5240, shloka:'भौमादयोऽल्पमूर्तित्वाच्छीघ्रमन्दोच्चसंज्ञकैः । (२.१०)' },
+  { id:'mercury', name:'बुध', color:0x38bdf8, bhag:17937060, bija:-16, ep0:0, mEven:30, mOdd:28, sEven:133, sOdd:132, apex:220.45, retroLim:144, orbitR:3.0, size:0.17, meanSpd:0.9856, shloka:'भौमादयोऽल्पमूर्तित्वात्... (२.१०) • कालांश १४°/१२° (९.६)' },
+  { id:'jupiter', name:'बृहस्पति', color:0xfacc15, bhag:364220, bija:-8, ep0:0, mEven:33, mOdd:32, sEven:70, sOdd:72, apex:171.3, retroLim:130, orbitR:5.8, size:0.30, meanSpd:0.0831, shloka:'द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः... (१.५५)' },
+  { id:'venus', name:'शुक्र', color:0xfbcfe8, bhag:7022376, bija:-12, ep0:0, mEven:12, mOdd:11, sEven:262, sOdd:260, apex:79.85, retroLim:163, orbitR:3.65, size:0.22, meanSpd:0.9856, shloka:'उदक्स्थो दक्षिणस्थो वा भार्गवः प्रायशो जयी । (७.२३)' },
+  { id:'saturn', name:'शनि', color:0xc9b282, bhag:146568, bija:12, ep0:0, mEven:49, mOdd:48, sEven:39, sOdd:40, apex:236.6, retroLim:115, orbitR:6.5, size:0.27, meanSpd:0.0335, shloka:'महत्या कक्षया गच्छन् ततः स्वल्पं शनैश्चरः । (१२.७७)' },
+  { id:'rahu', name:'राहु', color:0x9b5de5, bhag:-232238, bija:4, ep0:180, mEven:0, mOdd:0, sEven:0, sOdd:0, apex:0, orbitR:2.3, size:0.15, meanSpd:-0.05295, shloka:'मकरादौ शशाङ्कोच्चं तत्पातस्तु तुलादिगः । (१.५८)' }
 ];
-const BIJA_CANDROCCA = -4;
-const CANDROCCA_BHAG = 488203;
 
-// App State
+const STARS_DATA = [
+  { id:'ashwini', name:'अश्विनी', cat:'nakshatra', lon:8, lat:10, kala:14, sadodita:false, ref:'८.१६' },
+  { id:'bharani', name:'भरणी', cat:'nakshatra', lon:20, lat:12, kala:21, sadodita:false, ref:'८.१८' },
+  { id:'krittika', name:'कृत्तिका', cat:'nakshatra', lon:37.5, lat:5, kala:15, sadodita:false, ref:'८.१८' },
+  { id:'rohini', name:'रोहिणी', cat:'nakshatra', lon:49.5, lat:-5, kala:14, sadodita:false, ref:'८.१३' },
+  { id:'mrigashira', name:'मृगशिरा', cat:'nakshatra', lon:63, lat:-10, kala:21, sadodita:false, ref:'८.१६' },
+  { id:'ardra', name:'आर्द्रा', cat:'nakshatra', lon:67.33, lat:-9, kala:15, sadodita:false, ref:'८.१९' },
+  { id:'punarvasu', name:'पुनर्वसु', cat:'nakshatra', lon:93, lat:6, kala:13, sadodita:false, ref:'८.१९' },
+  { id:'pushya', name:'पुष्य', cat:'nakshatra', lon:106, lat:0, kala:21, sadodita:false, ref:'८.१८' },
+  { id:'ashlesha', name:'आश्लेषा', cat:'nakshatra', lon:109, lat:-7, kala:15, sadodita:false, ref:'८.१९' },
+  { id:'magha', name:'मघा', cat:'nakshatra', lon:129, lat:0, kala:14, sadodita:false, ref:'८.१८' },
+  { id:'pphalguni', name:'पूर्वाफाल्गुनी', cat:'nakshatra', lon:144, lat:12, kala:14, sadodita:false, ref:'८.१६' },
+  { id:'uphalguni', name:'उत्तराफाल्गुनी', cat:'nakshatra', lon:155, lat:13, kala:14, sadodita:false, ref:'८.१६' },
+  { id:'hasta', name:'हस्त', cat:'nakshatra', lon:170, lat:-11, kala:14, sadodita:false, ref:'८.१७' },
+  { id:'chitra', name:'चित्रा', cat:'nakshatra', lon:180, lat:-2, kala:13, sadodita:false, ref:'८.१९' },
+  { id:'swati', name:'स्वाती', cat:'nakshatra', lon:199, lat:37, kala:13, sadodita:true, ref:'९.१८' },
+  { id:'vishakha', name:'विशाखा', cat:'nakshatra', lon:213, lat:-1.5, kala:14, sadodita:false, ref:'८.१६' },
+  { id:'anuradha', name:'अनुराधा', cat:'nakshatra', lon:224, lat:-3, kala:15, sadodita:false, ref:'८.१८' },
+  { id:'jyeshtha', name:'ज्येष्ठा', cat:'nakshatra', lon:229, lat:-4, kala:13, sadodita:false, ref:'८.१८' },
+  { id:'mula', name:'मूल', cat:'nakshatra', lon:241, lat:-9, kala:15, sadodita:false, ref:'८.१९' },
+  { id:'pashadha', name:'पूर्वाषाढा', cat:'nakshatra', lon:254, lat:-5.5, kala:15, sadodita:false, ref:'८.१६' },
+  { id:'uashadha', name:'उत्तराषाढा', cat:'nakshatra', lon:260, lat:-5, kala:15, sadodita:false, ref:'८.१६' },
+  { id:'abhijit', name:'अभिजित्', cat:'nakshatra', lon:266.67, lat:60, kala:13, sadodita:true, ref:'९.१८' },
+  { id:'shravana', name:'श्रवण', cat:'nakshatra', lon:280, lat:30, kala:14, sadodita:true, ref:'९.१८' },
+  { id:'dhanishtha', name:'धनिष्ठा', cat:'nakshatra', lon:290, lat:36, kala:14, sadodita:true, ref:'९.१८' },
+  { id:'shatabhisha', name:'शतभिषा', cat:'nakshatra', lon:320, lat:-0.5, kala:17, sadodita:false, ref:'८.१९' },
+  { id:'pbhadra', name:'पूर्वाभाद्रपदा', cat:'nakshatra', lon:326, lat:24, kala:17, sadodita:false, ref:'८.१६' },
+  { id:'ubhadra', name:'उत्तराभाद्रपदा', cat:'nakshatra', lon:333, lat:26, kala:17, sadodita:true, ref:'९.१८' },
+  { id:'revati', name:'रेवती', cat:'nakshatra', lon:359.83, lat:0, kala:17, sadodita:false, ref:'८.१८' },
+  { id:'agastya', name:'अगस्त्य', cat:'major', lon:90, lat:-80, kala:13, sadodita:false, ref:'८.१०' },
+  { id:'mrigavyadha', name:'मृगव्याध', cat:'major', lon:80, lat:-40, kala:13, sadodita:false, ref:'८.११' },
+  { id:'hutabhuk', name:'हुतभुक्', cat:'major', lon:52, lat:8, kala:17, sadodita:false, ref:'८.११' },
+  { id:'brahmahridaya', name:'ब्रह्महृदय', cat:'major', lon:52, lat:30, kala:13, sadodita:true, ref:'९.१८' },
+  { id:'prajapati', name:'प्रजापति', cat:'major', lon:57, lat:38, kala:17, sadodita:false, ref:'८.२०' },
+  { id:'apamvatsa', name:'अपांवत्स', cat:'major', lon:180, lat:3, kala:17, sadodita:false, ref:'८.२१' },
+  { id:'apah', name:'आपः', cat:'major', lon:180, lat:9, kala:17, sadodita:false, ref:'८.२१' }
+];
+
 const state = {
-  mode: 'ss', // 'ss' | 'bija' | 'drik'
-  frame: 'nirayana', // 'nirayana' | 'sayana'
-  dateStr: '',
-  timeStr: '',
-  relDays: 0,
-  lat: 27.72,
-  lon: 85.32,
-  cityName: 'काठमाडौँ',
-  playing: false,
-  flowDir: 1, // 1 = forward, -1 = backward
-  flowRateDaysPerSec: 1 / 24,
-  activeRashiIdx: -1,
-  camPreset: 'full',
-  layers: {
-    earth: true, meridian: true, equator: true, ecliptic: true,
-    horizon: true, stars: true, orbits: true, epicycles: true
-  },
+  mode: 'bija', frame: 'nirayana', relDays: 0,
+  lat: 27.72, lon: 85.32, tz: 5.75, cityName: 'काठमाडौँ',
+  playing: false, flowRateDaysPerSec: 1 / 24, taraFilter: 'all',
+  layers: { earth:true, meridian:true, equator:true, ecliptic:true, horizon:true, stars:true, orbits:true, epicycles:true },
   lastCalc: null
 };
 
-// Julian Day from calendar Date (UT)
-function dateToJD(y, m, d, utHours) {
+const fmtDMS = d => {
+  let neg = d < 0, a = Math.abs(d), D = Math.floor(a), M = Math.floor((a - D) * 60);
+  return (neg ? '−' : '') + toDev(D) + '°' + toDev(String(M).padStart(2,'0')) + '′';
+};
+const fmtRashi = lon => {
+  let a = norm360(lon), r = Math.floor(a / 30), rem = a - r * 30, D = Math.floor(rem), M = Math.floor((rem - D) * 60);
+  return `${RASHIS[r]} ${toDev(String(D).padStart(2,'0'))}°${toDev(String(M).padStart(2,'0'))}′`;
+};
+const fmtTimeHM = h => {
+  let a = ((h % 24) + 24) % 24, hh = Math.floor(a), mm = Math.floor((a - hh) * 60);
+  return `${toDev(String(hh).padStart(2,'0'))}:${toDev(String(mm).padStart(2,'0'))}`;
+};
+const fmtNepInt = n => toDev(Math.floor(n).toLocaleString('en-US'));
+
+function dateToJD(y, m, d, utH) {
   if (m <= 2) { y -= 1; m += 12; }
-  let A = Math.floor(y / 100);
-  let B = (y > 1582 || (y === 1582 && (m > 10 || (m === 10 && d >= 15)))) ? 2 - A + Math.floor(A / 4) : 0;
-  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + utHours / 24 + B - 1524.5;
+  let A = Math.floor(y / 100), B = (y > 1582 || (y === 1582 && (m > 10 || (m === 10 && d >= 15)))) ? 2 - A + Math.floor(A / 4) : 0;
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + utH / 24 + B - 1524.5;
+}
+function jdToLocal(jd, tz) {
+  let jl = jd + tz / 24 + 0.5, Z = Math.floor(jl), F = jl - Z, A = Z;
+  if (Z >= 2299161) { let al = Math.floor((Z - 1867216.25) / 36524.25); A = Z + 1 + al - Math.floor(al / 4); }
+  let B = A + 1524, C = Math.floor((B - 122.1) / 365.25), D = Math.floor(365.25 * C), E = Math.floor((B - D) / 30.6001);
+  let day = B - D - Math.floor(30.6001 * E), month = E < 14 ? E - 1 : E - 13, year = month > 2 ? C - 4716 : C - 4715;
+  let sec = Math.min(86399, Math.round(F * 86400));
+  return { year, month, day, hh: Math.floor(sec/3600), mm: Math.floor((sec%3600)/60), ss: sec%60 };
 }
 
-// Convert Julian Day + timezone offset (hours) to local Gregorian date & time (Meeus)
-function jdToLocalDateTime(jd, tzHours) {
-  let jdLocal = jd + tzHours / 24 + 0.5;
-  let Z = Math.floor(jdLocal);
-  let F = jdLocal - Z;
-  let A = Z;
-  if (Z >= 2299161) {
-    let alpha = Math.floor((Z - 1867216.25) / 36524.25);
-    A = Z + 1 + alpha - Math.floor(alpha / 4);
-  }
-  let B = A + 1524;
-  let C = Math.floor((B - 122.1) / 365.25);
-  let D = Math.floor(365.25 * C);
-  let E = Math.floor((B - D) / 30.6001);
-  let day = B - D - Math.floor(30.6001 * E);
-  let month = E < 14 ? E - 1 : E - 13;
-  let year = month > 2 ? C - 4716 : C - 4715;
-  let totalSec = Math.round(F * 86400);
-  if (totalSec >= 86400) totalSec = 86399;
-  let hh = Math.floor(totalSec / 3600);
-  let mm = Math.floor((totalSec % 3600) / 60);
-  let ss = totalSec % 60;
-  return { year, month, day, hh, mm, ss };
+function calcManda(kendra, pE, pO) {
+  let c = pE - (pE - pO) * Math.abs(Math.sin(rad(kendra)));
+  return deg(Math.asin(Math.max(-1, Math.min(1, (c / 360) * Math.sin(rad(kendra))))));
+}
+function calcShighra(sk, pE, pO) {
+  let c = pE - (pE - pO) * Math.abs(Math.sin(rad(sk))), r = c / 360;
+  return deg(Math.atan2(r * Math.sin(rad(sk)), 1 + r * Math.cos(rad(sk))));
 }
 
-// Compute Local Time Zone approx offset in hours from longitude (or Nepal +5:45 when near Kathmandu/Pokhara)
-function getTzOffsetHours(lon) {
-  if (Math.abs(lon - 85.32) < 3 && Math.abs(state.lat - 27.72) < 3) return 5.75; // Nepal Standard Time
-  if (Math.abs(lon - 75.77) < 8) return 5.5; // IST / Ujjain
-  return Math.round(lon / 15 * 4) / 4;
+function getAyanamshaSS(ahar) {
+  let yrs = (ahar / MAHAYUGA_DAYS) * 4320000 - 3600;
+  let ph = ((yrs % 7200) + 7200) % 7200;
+  if (ph <= 1800) return ph * 0.015;
+  if (ph <= 5400) return 27 - (ph - 1800) * 0.015;
+  return -27 + (ph - 5400) * 0.015;
 }
-
-// Surya Siddhanta Ayanamsha (Ch. III, 9-10: 600 revolutions/mahayuga, 27° libration, 0 at 499 CE / Kaliyuga 3600)
-function getAyanamshaSS(ahargana) {
-  let yearsSinceKali = (ahargana / MAHAYUGA_DAYS) * 4320000;
-  let yearsFrom499 = yearsSinceKali - 3600; // Kali 3600 = 499 CE
-  // 54 arcsec/year = 0.015 deg/yr; in 2026 CE (yearsFrom499 = 1527), 1527 * 54 / 3600 = +22.905°
-  let raw = yearsFrom499 * 0.015;
-  // Oscillatory model in SS: max +/- 27 deg, period 7200 yrs (1800 yrs quarter)
-  // For standard purna-bhramana / practical panchang range, use linear 54"/yr within cycle or oscillatory triangle
-  let phase = ((yearsFrom499 % 7200) + 7200) % 7200;
-  if (phase <= 1800) return phase * 0.015;
-  if (phase <= 5400) return 27 - (phase - 1800) * 0.015;
-  return -27 + (phase - 5400) * 0.015;
-}
-
-// Lahiri Chitrapaksha Ayanamsha (~24.24° in Dec 2026)
 function getAyanamshaLahiri(jd) {
-  let T = (jd - 2451545.0) / 36525.0; // centuries from J2000
+  let T = (jd - 2451545.0) / 36525.0;
   return 23.857092 + 1.396042 * T + 0.000308 * T * T;
 }
 
-// Surya Siddhanta Equation of Center (Manda) & Conjunction (Shighra)
-function calcMandaPhala(kendraDeg, pCirc, pEven) {
-  let s = Math.abs(Math.sin(rad(kendraDeg)));
-  let circ = pCirc - (pCirc - pEven) * s;
-  let bhujaphala = deg(Math.asin(Math.min(1, (circ / 360) * Math.sin(rad(kendraDeg)))));
-  return bhujaphala;
-}
-
-function calcShighraPhala(shighraKendraDeg, pCirc, pEven) {
-  let s = Math.abs(Math.sin(rad(shighraKendraDeg)));
-  let circ = pCirc - (pCirc - pEven) * s;
-  let r = circ / 360;
-  let skR = rad(shighraKendraDeg);
-  let y = r * Math.sin(skR);
-  let x = 1 + r * Math.cos(skR);
-  let karna = Math.sqrt(x * x + y * y);
-  let phala = deg(Math.atan2(y, x));
-  return { phala, karna, circ };
-}
-
-// 4-step Sphuta for Taragrahas (SS Ch. II, 43-45)
-function computeSSPlanet(p, ahargana, sunMandaPhala, isBija) {
+function computeSSPlanet(p, ahar, sunManda, isBija) {
   let bhag = p.bhag + (isBija ? p.bija : 0);
-  let meanLanka = norm360(p.ep0 + (ahargana * bhag / MAHAYUGA_DAYS) * 360);
-  let meanSun = norm360((ahargana * 4320000 / MAHAYUGA_DAYS) * 360);
+  let meanLanka = norm360(p.ep0 + (ahar * bhag / MAHAYUGA_DAYS) * 360);
+  let meanSun = norm360((ahar * 4320000 / MAHAYUGA_DAYS) * 360);
   let dailyMotion = (bhag / MAHAYUGA_DAYS) * 360;
+  let bhuj = (p.id === 'sun' || p.id === 'rahu') ? 0 : (sunManda * 60 * (dailyMotion * 60)) / 21600 / 60;
 
-  // Deshantara correction applied after base, tracked separately
-  if (p.id === 'rahu') {
-    return { id: p.id, name: p.name, meanLanka, sphuta: meanLanka, dailyMotion, isRetro: false, shighraKendra: 0, steps: [] };
-  }
+  if (p.id === 'rahu') return { meanLanka, sphuta: meanLanka, isRetro: true, steps: [] };
   if (p.id === 'sun' || p.id === 'moon') {
-    let apex = p.mandaApex;
-    if (p.id === 'moon') {
-      let cBhag = CANDROCCA_BHAG + (isBija ? BIJA_CANDROCCA : 0);
-      apex = norm360(90.0 + (ahargana * cBhag / MAHAYUGA_DAYS) * 360);
-    }
-    // kendra = apex - mean (SS: mandocca - graha; positive sin adds)
+    let apex = p.id === 'moon' ? norm360(270.0 + (ahar * (488203 + (isBija ? -4 : 0)) / MAHAYUGA_DAYS) * 360) : p.apex;
     let kendra = norm360(apex - meanLanka);
-    let mPhala = calcMandaPhala(kendra, p.mandaCirc, p.mandaEven);
-    let bhujantara = (p.id === 'sun') ? 0 : (sunMandaPhala * 60 * (dailyMotion * 60)) / 21600 / 60;
-    let sphuta = norm360(meanLanka + mPhala + bhujantara);
+    let mPh = calcManda(kendra, p.mEven, p.mOdd);
+    let sphuta = norm360(meanLanka + mPh + bhuj);
     return {
-      id: p.id, name: p.name, meanLanka, sphuta, dailyMotion, isRetro: false,
-      mandaApex: apex, mandaPhala: mPhala, bhujantara, shighraKendra: 0,
+      meanLanka, sphuta, mandaPhala: mPh, isRetro: false,
       steps: [
-        { label: 'मध्यम ग्रह (लङ्का)', val: fmtDMS(meanLanka) },
-        { label: 'मन्दोच्च स्थान', val: fmtDMS(apex) },
-        { label: 'मन्द केन्द्र (मन्दोच्च − मध्यम)', val: fmtDMS(kendra) },
-        { label: 'मन्दफल संस्कार', val: (mPhala >= 0 ? '+' : '') + fmtDMS(mPhala) },
-        { label: 'भुजान्तर संस्कार', val: (bhujantara >= 0 ? '+' : '') + fmtDMS(bhujantara) },
-        { label: 'अन्तिम स्पष्ट ग्रह', val: fmtDMS(sphuta) }
+        { l: 'मध्यम (लङ्का)', v: fmtDMS(meanLanka) },
+        { l: 'मन्दोच्च', v: fmtDMS(apex) },
+        { l: 'मन्दफल', v: (mPh>=0?'+':'') + fmtDMS(mPh) },
+        { l: 'भुजान्तर', v: (bhuj>=0?'+':'') + fmtDMS(bhuj) },
+        { l: 'अन्तिम स्पष्ट', v: fmtDMS(sphuta) }
       ]
     };
   }
-
-  // Taragrahas: Mars, Jupiter, Saturn have Sun as Shighrocca; Mercury, Venus have themselves as Shighrocca & Sun as Mean!
-  let isInferior = (p.id === 'mercury' || p.id === 'venus');
-  let grahaMean = isInferior ? meanSun : meanLanka;
-  let shighrocca = isInferior ? meanLanka : meanSun;
-  let apex = p.mandaApex;
-
-  // Step 1: Half Shighra on Mean
-  let sk1 = norm360(shighrocca - grahaMean);
-  let sp1 = calcShighraPhala(sk1, p.shighraCirc, p.shighraEven || p.shighraCirc);
-  let g1 = norm360(grahaMean + sp1.phala * 0.5);
-
-  // Step 2: Half Manda on g1
-  let mk2 = norm360(apex - g1);
-  let mp2 = calcMandaPhala(mk2, p.mandaCirc, p.mandaEven);
+  let isInf = (p.id === 'mercury' || p.id === 'venus');
+  let gMean = norm360((isInf ? meanSun : meanLanka) + bhuj);
+  let shighrocca = isInf ? meanLanka : meanSun;
+  let sp1 = calcShighra(norm360(shighrocca - gMean), p.sEven, p.sOdd);
+  let g1 = norm360(gMean + sp1 * 0.5);
+  let mp2 = calcManda(norm360(p.apex - g1), p.mEven, p.mOdd);
   let g2 = norm360(g1 + mp2 * 0.5);
-
-  // Step 3: Full Manda from g2 applied to original Mean!
-  let mk3 = norm360(apex - g2);
-  let mp3 = calcMandaPhala(mk3, p.mandaCirc, p.mandaEven);
-  let g3 = norm360(grahaMean + mp3);
-
-  // Step 4: Full Shighra from g3 applied to g3
+  let mp3 = calcManda(norm360(p.apex - g2), p.mEven, p.mOdd);
+  let g3 = norm360(gMean + mp3);
   let sk4 = norm360(shighrocca - g3);
-  let sp4 = calcShighraPhala(sk4, p.shighraCirc, p.shighraEven || p.shighraCirc);
-  let sphuta = norm360(g3 + sp4.phala);
-
-  let isRetro = (sk4 >= p.retroLimit && sk4 <= (360 - p.retroLimit));
+  let sp4 = calcShighra(sk4, p.sEven, p.sOdd);
+  let sphuta = norm360(g3 + sp4);
   return {
-    id: p.id, name: p.name, meanLanka: grahaMean, shighrocca, sphuta,
-    dailyMotion, isRetro, shighraKendra: sk4, karna: sp4.karna,
-    mandaPhala: mp3, shighraPhala: sp4.phala,
+    meanLanka: gMean, sphuta, shighraKendra: sk4, isRetro: sk4 >= p.retroLim && sk4 <= (360 - p.retroLim),
     steps: [
-      { label: 'मध्यम ग्रह / शीघ्रोच्च', val: fmtDMS(grahaMean) + ' / ' + fmtDMS(shighrocca) },
-      { label: 'चरण १: अर्ध शीघ्रफल (+½)', val: (sp1.phala*0.5>=0?'+':'') + fmtDMS(sp1.phala*0.5) },
-      { label: 'चरण २: अर्ध मन्दफल (+½)', val: (mp2*0.5>=0?'+':'') + fmtDMS(mp2*0.5) },
-      { label: 'चरण ३: पूर्ण मन्दफल (मन्दस्पष्ट)', val: (mp3>=0?'+':'') + fmtDMS(mp3) + ' → ' + fmtDMS(g3) },
-      { label: 'चरण ४: पूर्ण शीघ्रफल (केन्द्र ' + toDev(sk4.toFixed(1)) + '°)', val: (sp4.phala>=0?'+':'') + fmtDMS(sp4.phala) },
-      { label: 'स्पष्ट ग्रह (निरयण)', val: fmtDMS(sphuta) }
+      { l: 'मध्यम (+भुजान्तर)', v: fmtDMS(gMean) },
+      { l: 'चरण १: अर्ध शीघ्र', v: fmtDMS(sp1 * 0.5) },
+      { l: 'चरण २: अर्ध मन्द', v: fmtDMS(mp2 * 0.5) },
+      { l: 'चरण ३: पूर्ण मन्द', v: fmtDMS(mp3) + ' → ' + fmtDMS(g3) },
+      { l: 'चरण ४: पूर्ण शीघ्र', v: fmtDMS(sp4) },
+      { l: 'अन्तिम स्पष्ट', v: fmtDMS(sphuta) }
     ]
   };
 }
 
-// Modern Drik (Simplified VSOP87/Keplerian J2000 geocentric ecliptic longitudes, accurate to ~0.02° for panchang comparison)
-function computeDrikLongitudes(jd) {
-  let d = jd - 2451545.0; // days since J2000.0
-  // Sun
-  let M_sun = norm360(357.52911 + 0.98560028 * d);
-  let L0_sun = norm360(280.46646 + 0.98564736 * d);
-  let C_sun = (1.914602 - 0.0000131 * d/36525) * Math.sin(rad(M_sun)) + 0.019993 * Math.sin(rad(2*M_sun)) + 0.000289 * Math.sin(rad(3*M_sun));
-  let tropSun = norm360(L0_sun + C_sun);
-
-  // Moon
-  let Lp = norm360(218.3165 + 13.17639648 * d);
-  let Mm = norm360(134.9634 + 13.06499295 * d);
-  let Ms = M_sun;
-  let D  = norm360(297.8502 + 12.19074912 * d);
-  let F  = norm360(93.2720 + 13.22935024 * d);
-  let tropMoon = norm360(Lp
-    + 6.28877 * Math.sin(rad(Mm))
-    + 1.27402 * Math.sin(rad(2*D - Mm))
-    + 0.65831 * Math.sin(rad(2*D))
-    + 0.21362 * Math.sin(rad(2*Mm))
-    - 0.18511 * Math.sin(rad(Ms))
-    - 0.11433 * Math.sin(rad(2*F))
-  );
-  let moonLat = 5.128 * Math.sin(rad(F)) + 0.28 * Math.sin(rad(Mm + F));
-  let tropRahu = norm360(125.04452 - 0.05295377 * d);
-
-  // Heliocentric Kepler solver for planets
-  const elem = {
-    mercury: { N:48.3313, i:7.0047, w:29.1241, a:0.387098, e:0.205635, M0:168.6562, n:4.0923344368 },
-    venus:   { N:76.6799, i:3.3946, w:54.8910, a:0.723330, e:0.006773, M0:48.0052,  n:1.6021302244 },
-    mars:    { N:49.5574, i:1.8497, w:286.5016,a:1.523688, e:0.093405, M0:18.6021,  n:0.5240207766 },
-    jupiter: { N:100.4542,i:1.3030, w:273.8777,a:5.20256,  e:0.048498, M0:19.8950,  n:0.0830853001 },
-    saturn:  { N:113.6634,i:2.4886, w:339.3939,a:9.55475,  e:0.055546, M0:316.9670, n:0.0334442282 }
+function computeDrik(jd) {
+  let d = jd - 2451545.0;
+  let Ms = norm360(357.52911 + 0.98560028 * d), Ls = norm360(280.46646 + 0.98564736 * d + 1.9146 * Math.sin(rad(Ms)) + 0.02 * Math.sin(rad(2*Ms)));
+  let Lp = norm360(218.3165 + 13.17639648 * d), Mm = norm360(134.9634 + 13.06499295 * d), D = norm360(297.8502 + 12.19074912 * d), F = norm360(93.272 + 13.22935024 * d);
+  let Lm = norm360(Lp + 6.2888 * Math.sin(rad(Mm)) + 1.274 * Math.sin(rad(2*D - Mm)) + 0.6583 * Math.sin(rad(2*D)));
+  let mLat = 5.128 * Math.sin(rad(F)) + 0.28 * Math.sin(rad(Mm + F)), rahu = norm360(125.0445 - 0.05295377 * d);
+  const el = {
+    mercury: { N:48.331, i:7.005, w:29.124, a:0.3871, e:0.2056, M0:168.656, n:4.0923344 },
+    venus:   { N:76.680, i:3.395, w:54.891, a:0.7233, e:0.0068, M0:48.005,  n:1.6021302 },
+    mars:    { N:49.557, i:1.850, w:286.502,a:1.5237, e:0.0934, M0:18.602,  n:0.5240208 },
+    jupiter: { N:100.454,i:1.303, w:273.878,a:5.2026, e:0.0485, M0:19.895,  n:0.0830853 },
+    saturn:  { N:113.663,i:2.489, w:339.394,a:9.5548, e:0.0555, M0:316.967, n:0.0334442 }
   };
-  let R_earth = 1.00014 - 0.01671 * Math.cos(rad(M_sun)) - 0.00014 * Math.cos(rad(2*M_sun));
-  let lonE = rad(tropSun + 180);
-  let xe = R_earth * Math.cos(lonE), ye = R_earth * Math.sin(lonE);
-
-  let res = { sun: tropSun, moon: tropMoon, rahu: tropRahu, moonLat };
-  for (let k in elem) {
-    let el = elem[k];
-    let M = norm360(el.M0 + el.n * d);
-    let E = rad(M) + el.e * Math.sin(rad(M)) * (1 + el.e * Math.cos(rad(M)));
-    E = E - (E - el.e * Math.sin(E) - rad(M)) / (1 - el.e * Math.cos(E));
-    let xv = el.a * (Math.cos(E) - el.e);
-    let yv = el.a * Math.sqrt(1 - el.e*el.e) * Math.sin(E);
-    let v = Math.atan2(yv, xv);
-    let r = Math.sqrt(xv*xv + yv*yv);
-    let N = rad(el.N), w = rad(el.w), inc = rad(el.i);
+  let re = 1.00014 - 0.01671 * Math.cos(rad(Ms)), xe = re * Math.cos(rad(Ls + 180)), ye = re * Math.sin(rad(Ls + 180));
+  let out = { sun: Ls, moon: Lm, rahu, moonLat: mLat };
+  for (let k in el) {
+    let q = el[k], M = rad(norm360(q.M0 + q.n * d)), E = M + q.e * Math.sin(M);
+    for (let j=0; j<3; j++) E -= (E - q.e * Math.sin(E) - M) / (1 - q.e * Math.cos(E));
+    let xv = q.a * (Math.cos(E) - q.e), yv = q.a * Math.sqrt(1 - q.e*q.e) * Math.sin(E);
+    let v = Math.atan2(yv, xv), r = Math.hypot(xv, yv), N = rad(q.N), w = rad(q.w), inc = rad(q.i);
     let xh = r * (Math.cos(N)*Math.cos(v+w) - Math.sin(N)*Math.sin(v+w)*Math.cos(inc));
     let yh = r * (Math.sin(N)*Math.cos(v+w) + Math.cos(N)*Math.sin(v+w)*Math.cos(inc));
-    let zh = r * (Math.sin(v+w)*Math.sin(inc));
-    let xg = xh - xe, yg = yh - ye, zg = zh;
-    res[k] = norm360(deg(Math.atan2(yg, xg)));
-    res[k + '_lat'] = deg(Math.atan2(zg, Math.sqrt(xg*xg + yg*yg)));
+    let zh = r * Math.sin(v+w) * Math.sin(inc);
+    out[k] = norm360(deg(Math.atan2(yh - ye, xh - xe)));
+    out[k + '_lat'] = deg(Math.atan2(zh, Math.hypot(xh - xe, yh - ye)));
   }
-  return res;
+  return out;
 }
 
-// Master Calculation for any (jd, lat, lon, mode, frame)
+function classifyGati(id, spd, prevSpd, meanSpd) {
+  if (id === 'sun' || id === 'moon') return Math.abs(spd - meanSpd) < 0.015 * meanSpd ? { l:'समा', c:'status-margi', v:false } : (spd > meanSpd ? { l:'शीघ्रा', c:'status-gati', v:false } : { l:'मन्दा', c:'status-margi', v:false });
+  if (id === 'rahu' || id === 'ketu') return { l:'विलोमगामी', c:'status-vakri', v:true };
+  let acc = spd - prevSpd;
+  if (Math.abs(spd) < 0.025) return { l:'कुटिला', c:'status-asta', v:false };
+  if (spd < 0) return { l: acc < 0 ? 'अतिवक्रा' : 'वक्रा', c:'status-vakri', v:true };
+  if (Math.abs(spd - meanSpd) < 0.08 * Math.max(0.05, meanSpd)) return { l:'समा', c:'status-margi', v:false };
+  if (spd < meanSpd) return { l: acc < 0 ? 'मन्दतरा' : 'मन्दा', c:'status-margi', v:false };
+  return { l: acc > 0 ? 'अतिशीघ्रा' : 'शीघ्रा', c:'status-gati', v:false };
+}
+
+function getDualKalansha(id, isVakri) {
+  if (id === 'moon') return 12; if (id === 'mars') return 17;
+  if (id === 'mercury') return isVakri ? 12 : 14;
+  if (id === 'jupiter') return 11;
+  if (id === 'venus') return isVakri ? 8 : 10;
+  if (id === 'saturn') return 15;
+  return 0;
+}
+
 function computeAll(jd, lat, lon, mode, frame) {
-  let ahargana = jd - JD_KALI_EPOCH; // Ujjain midnight Ahargana
-  let isBija = (mode === 'bija');
-  let ayanSS = getAyanamshaSS(ahargana);
-  let ayanLahiri = getAyanamshaLahiri(jd);
-  let ayanamsha = (mode === 'drik') ? ayanLahiri : ayanSS;
-
-  // Deshantara in degrees from Ujjain (east = negative correction in time/longitude of planet at local midnight)
-  let deshDeg = lon - UJJAIN_LON;
-  let deshFrac = -deshDeg / 360.0; // East gets earlier sunrise -> subtract daily motion * (east/360)
-
-  // Compute Sun first for Bhujantara
-  let sunSS = computeSSPlanet(SS_PLANETS[0], ahargana + deshFrac, 0, isBija);
-  let sunSSPrev = computeSSPlanet(SS_PLANETS[0], ahargana + deshFrac - 1, 0, isBija);
-  let sunMandaPhala = sunSS.mandaPhala;
-
-  // Compute Drik for comparison & for Drik mode
-  let drikNow = computeDrikLongitudes(jd);
-  let drikPrev = computeDrikLongitudes(jd - 1);
+  let ahargana = jd - JD_KALI_EPOCH, isBija = mode === 'bija';
+  let ayan = mode === 'drik' ? getAyanamshaLahiri(jd) : getAyanamshaSS(ahargana);
+  let obliq = mode === 'drik' ? 23.437 : 24.0;
+  let deshFrac = -(lon - UJJAIN_LON) / 360.0;
+  let sunBase = computeSSPlanet(SS_PLANETS[0], ahargana + deshFrac, 0, isBija);
+  let d0 = computeDrik(jd), d1 = computeDrik(jd - 1);
 
   let planets = SS_PLANETS.map(p => {
-    let ssP = computeSSPlanet(p, ahargana + deshFrac, sunMandaPhala, isBija);
-    let ssPPrev = computeSSPlanet(p, ahargana + deshFrac - 1, sunMandaPhala, isBija);
-    let ssSpeed = norm180(ssP.sphuta - ssPPrev.sphuta);
-
-    let drikNir = norm360(drikNow[p.id] - ayanLahiri);
-    let drikPrevNir = norm360(drikPrev[p.id] - ayanLahiri);
-    let drikSpeed = norm180(drikNir - drikPrevNir);
-
-    let activeNir = (mode === 'drik') ? drikNir : ssP.sphuta;
-    let activeSpeed = (mode === 'drik') ? drikSpeed : ssSpeed;
-    let activeSayana = norm360(activeNir + ayanamsha);
-    let displayLon = (frame === 'sayana') ? activeSayana : activeNir;
-    let drikDisplay = (frame === 'sayana') ? drikNow[p.id] : drikNir;
-
-    let isRetro = (p.id !== 'sun' && p.id !== 'moon' && p.id !== 'rahu') ? (activeSpeed < 0 || (mode !== 'drik' && ssP.isRetro)) : false;
-
+    let s0 = computeSSPlanet(p, ahargana + deshFrac, sunBase.mandaPhala, isBija);
+    let s1 = computeSSPlanet(p, ahargana + deshFrac - 1, sunBase.mandaPhala, isBija);
+    let s2 = computeSSPlanet(p, ahargana + deshFrac - 2, sunBase.mandaPhala, isBija);
+    let dNir = norm360(d0[p.id] - getAyanamshaLahiri(jd));
+    let dPrev = norm360(d1[p.id] - getAyanamshaLahiri(jd - 1));
+    let nir = mode === 'drik' ? dNir : s0.sphuta;
+    let spd = mode === 'drik' ? norm180(dNir - dPrev) : norm180(s0.sphuta - s1.sphuta);
+    let pSpd = mode === 'drik' ? spd : norm180(s1.sphuta - s2.sphuta);
+    let gati = classifyGati(p.id, spd, pSpd, p.meanSpd);
+    let say = norm360(nir + ayan);
     return {
-      id: p.id, name: p.name, color: p.color, kalaLim: p.kalaLim,
-      meanLanka: ssP.meanLanka,
-      nirayana: activeNir,
-      sayana: activeSayana,
-      displayLon,
-      drikDisplay,
-      diffFromDrik: norm180(drikDisplay - displayLon),
-      speed: activeSpeed,
-      isRetro,
-      steps: ssP.steps,
-      shighraKendra: ssP.shighraKendra || 0,
-      mandaPhala: ssP.mandaPhala || 0,
-      shighraPhala: ssP.shighraPhala || 0,
-      bhujantara: ssP.bhujantara || 0
+      ...p, meanLanka: s0.meanLanka, nirayana: nir, sayana: say,
+      displayLon: frame === 'sayana' ? say : nir, drikNir: dNir,
+      speed: spd, gati, isRetro: gati.v, steps: s0.steps, shighraKendra: s0.shighraKendra || 0
     };
   });
 
-  // Add Ketu
-  let rahuP = planets.find(x => x.id === 'rahu');
+  let rahu = planets.find(x => x.id === 'rahu');
   planets.push({
-    id:'ketu', name:'केतु', color:0x687a99, kalaLim:0,
-    meanLanka: norm360(rahuP.meanLanka + 180),
-    nirayana: norm360(rahuP.nirayana + 180),
-    sayana: norm360(rahuP.sayana + 180),
-    displayLon: norm360(rahuP.displayLon + 180),
-    drikDisplay: norm360(rahuP.drikDisplay + 180),
-    diffFromDrik: rahuP.diffFromDrik,
-    speed: rahuP.speed, isRetro: false, steps: []
+    id:'ketu', name:'केतु', color:0x687a99, orbitR:2.3, size:0.15,
+    meanLanka: norm360(rahu.meanLanka + 180), nirayana: norm360(rahu.nirayana + 180),
+    sayana: norm360(rahu.sayana + 180), displayLon: norm360(rahu.displayLon + 180),
+    drikNir: norm360(rahu.drikNir + 180), speed: rahu.speed, gati: rahu.gati, isRetro: true, steps: [], shloka: rahu.shloka
   });
 
-  let sun = planets.find(x => x.id === 'sun');
-  let moon = planets.find(x => x.id === 'moon');
-
-  // Combust (अस्त) check based on Kalansha distance from Sun
+  let sun = planets[0], moon = planets[1];
   planets.forEach(p => {
-    if (p.kalaLim > 0 && p.id !== 'sun') {
-      let sep = Math.abs(norm180(p.nirayana - sun.nirayana));
-      p.isAsta = sep < p.kalaLim;
-      p.sunSep = sep;
-    } else { p.isAsta = false; p.sunSep = 0; }
+    p.kalansha = getDualKalansha(p.id, p.isRetro);
+    p.sunSep = Math.abs(norm180(p.nirayana - sun.nirayana));
+    p.isAsta = p.kalansha > 0 && p.sunSep < p.kalansha;
   });
 
-  // Solar Declination (क्रान्ति), Chara (चर), Sunrise, Dinamana
-  let obliq = (mode === 'drik') ? 23.437 : SS_OBLIQUITY;
-  let sinDec = Math.sin(rad(obliq)) * Math.sin(rad(sun.sayana));
-  let decl = deg(Math.asin(Math.max(-1, Math.min(1, sinDec))));
-  let tanProd = Math.tan(rad(Math.max(-89.5, Math.min(89.5, lat)))) * Math.tan(rad(decl));
-  let polarState = '';
-  let charaDeg = 0;
-  if (tanProd >= 1) { charaDeg = 90; polarState = 'सूर्य अस्ताउँदैन (६ महिने दिन)'; }
-  else if (tanProd <= -1) { charaDeg = -90; polarState = 'सूर्य उदाउँदैन (६ महिने रात)'; }
-  else { charaDeg = deg(Math.asin(tanProd)); }
+  let jupBhag = 364220 + (isBija ? -8 : 0);
+  let srishtiAhar = SRISHTI_KALI_DAYS + ahargana;
+  let jupTotalRevs = (srishtiAhar * jupBhag) / MAHAYUGA_DAYS;
+  let jupDoneRevs = Math.floor(jupTotalRevs);
+  let jupCurrRasi = Math.floor((jupTotalRevs - jupDoneRevs) * 12);
+  let vijayadiIdx = ((jupDoneRevs * 12 + jupCurrRasi) % 60) + 1;
+  let prabhavadiIdx = ((vijayadiIdx + 25) % 60) + 1;
+  let samvatsara = VIJAYADI_SAMVATSARAS[vijayadiIdx - 1];
 
-  let charaMin = charaDeg * 4; // 1° = 4 minutes
-  let tzHours = getTzOffsetHours(lon);
-  let solarNoonLocal = 12.0 + tzHours - lon / 15.0 - (sun.mandaPhala * 4 / 60); // Equation of time approx
-  let dayHalfHours = 6.0 + charaDeg / 15.0;
-  let sunriseLocal = solarNoonLocal - dayHalfHours;
-  let sunsetLocal = solarNoonLocal + dayHalfHours;
-  let dinamanaHours = dayHalfHours * 2;
-  let ghatisDay = dinamanaHours * 2.5; // 24h = 60 ghati -> 1h = 2.5 ghati
+  let elong = norm360(moon.nirayana - sun.nirayana), tithiIdx = Math.floor(elong / 12);
+  let nakIdx = Math.floor(moon.nirayana / (360 / 27)), nakPada = Math.floor((moon.nirayana % (360 / 27)) / (360 / 108)) + 1;
+  let yogaIdx = Math.floor(norm360(sun.nirayana + moon.nirayana) / (360 / 27));
+  let kNum = Math.floor(elong / 6);
+  let karanaName = kNum === 0 ? 'किंस्तुघ्न' : kNum === 57 ? 'शकुनि' : kNum === 58 ? 'चतुष्पद' : kNum === 59 ? 'नाग' : CHAR_KARANAS[(kNum - 1) % 7];
 
-  // Vara strictly from LOCAL SUNRISE (If localTime < sunrise, previous weekday!)
-  let utMidnightJD = Math.floor(jd - 0.5) + 0.5;
-  let localHours = ((jd - utMidnightJD) * 24 + tzHours + 24) % 24;
-  // Base weekday at JD_KALI_EPOCH = Friday (index 5 in VARAS: 0=Sun..5=Fri)
-  let baseDayCount = Math.floor(jd + tzHours / 24 + 0.5);
-  let rawWeekday = ((baseDayCount + 1) % 7 + 7) % 7; // Verify: J2000 2451545.0 is Jan 1, 2000 Saturday -> (2451545+1)%7 = 6 (Saturday)!
-  let effectiveVaraIdx = (localHours < sunriseLocal && !polarState) ? (rawWeekday + 6) % 7 : rawWeekday;
+  let decl = deg(Math.asin(Math.max(-1, Math.min(1, Math.sin(rad(obliq)) * Math.sin(rad(sun.sayana))))));
+  let tanP = Math.tan(rad(lat)) * Math.tan(rad(decl));
+  let charaDeg = tanP >= 1 ? 90 : (tanP <= -1 ? -90 : deg(Math.asin(tanP)));
+  let dayHrs = 12 + (2 * charaDeg) / 15;
+  let solarNoon = 12 + state.tz - lon / 15;
+  let sunrise = solarNoon - dayHrs / 2, sunset = solarNoon + dayHrs / 2;
+  let utMid = Math.floor(jd - 0.5) + 0.5, localHrs = ((jd - utMid) * 24 + state.tz + 24) % 24;
+  let rawVara = (Math.floor(jd + state.tz / 24 + 0.5) + 1) % 7;
+  let varaIdx = localHrs < sunrise ? (rawVara + 6) % 7 : rawVara;
 
-  // Panchanga Elements (always Sidereal Nirayana difference!)
-  let tithiDeg = norm360(moon.nirayana - sun.nirayana);
-  let tithiIdx = Math.floor(tithiDeg / 12);
-  let tithiRemDeg = 12 - (tithiDeg % 12);
-  let tithiRemPct = (tithiRemDeg / 12) * 100;
-  let tithiSpeed = Math.max(0.1, moon.speed - sun.speed);
-  let tithiRemGhati = (tithiRemDeg / tithiSpeed) * 60;
-  let paksha = tithiIdx < 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
+  let lst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + lon);
+  let lagnaSay = norm360(deg(Math.atan2(Math.cos(rad(lst)), -(Math.sin(rad(lst))*Math.cos(rad(obliq)) + Math.tan(rad(lat))*Math.sin(rad(obliq))))));
+  let mcSay = norm360(deg(Math.atan2(Math.sin(rad(lst)), Math.cos(rad(lst))*Math.cos(rad(obliq)))));
+  let lagnaDisp = frame === 'sayana' ? lagnaSay : norm360(lagnaSay - ayan);
+  let mcDisp = frame === 'sayana' ? mcSay : norm360(mcSay - ayan);
 
-  const NAK_SPAN = 360 / 27;
-  let nakDeg = moon.nirayana;
-  let nakIdx = Math.floor(nakDeg / NAK_SPAN);
-  let nakPada = Math.floor((nakDeg % NAK_SPAN) / (360 / 108)) + 1;
-  let nakRemDeg = NAK_SPAN - (nakDeg % NAK_SPAN);
-  let nakRemPct = (nakRemDeg / NAK_SPAN) * 100;
-  let nakSpeed = Math.max(0.1, moon.speed);
-  let nakRemGhati = (nakRemDeg / nakSpeed) * 60;
-
-  let yogaDeg = norm360(sun.nirayana + moon.nirayana);
-  let yogaIdx = Math.floor(yogaDeg / NAK_SPAN);
-  let yogaRemDeg = NAK_SPAN - (yogaDeg % NAK_SPAN);
-  let yogaSpeed = Math.max(0.1, sun.speed + moon.speed);
-  let yogaRemGhati = (yogaRemDeg / yogaSpeed) * 60;
-
-  let karanaNum = Math.floor(tithiDeg / 6); // 0..59
-  let karanaRemDeg = 6 - (tithiDeg % 6);
-  let karanaRemGhati = (karanaRemDeg / tithiSpeed) * 60;
-  let karanaName = '';
-  if (karanaNum === 0) karanaName = 'किंस्तुघ्न';
-  else if (karanaNum === 57) karanaName = 'शकुनि';
-  else if (karanaNum === 58) karanaName = 'चतुष्पद';
-  else if (karanaNum === 59) karanaName = 'नाग';
-  else karanaName = CHAR_KARANAS[(karanaNum - 1) % 7];
-
-  // Ayana & Ritu
-  let ayana = (sun.sayana < 90 || sun.sayana >= 270) ? 'उत्तरायण' : 'दक्षिणायन';
-  let rituIdx = Math.floor(sun.sayana / 60);
-
-  // Lunar Month & Adhimasa / Avama check
-  let sunRashiAtNewMoon = Math.floor(norm360(sun.nirayana - (tithiDeg / 13.176) * 0.9856) / 30);
-  let sunRashiAtNextNewMoon = Math.floor(norm360(sun.nirayana + ((360 - tithiDeg) / 12.19) * 0.9856) / 30);
-  let isAdhimasa = (sunRashiAtNewMoon === sunRashiAtNextNewMoon);
-  let lunarMonthIdx = (sunRashiAtNewMoon + 1) % 12;
-
-  // Avama (Omitted Lunar Days in Ahargana)
-  let elapsedTithis = ahargana * (MAHAYUGA_TITHIS / MAHAYUGA_DAYS);
-  let elapsedAvama = ahargana * (MAHAYUGA_AVAMA / MAHAYUGA_DAYS);
-  let elapsedAdhimasa = (ahargana / 30) * (MAHAYUGA_ADHIMASA / (MAHAYUGA_SOLAR_MONTHS / 12));
-
-  // Lagna (Ascendant) & Madhyalagna (MC)
-  let gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
-  let lst = norm360(gmst + lon); // Local Sidereal Time in degrees (RAMC)
-  let ramc = rad(lst), eps = rad(obliq), phi = rad(lat);
-  let mcSayana = norm360(deg(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps))));
-  let lagnaSayana = norm360(deg(Math.atan2(Math.cos(ramc), -(Math.sin(ramc)*Math.cos(eps) + Math.tan(phi)*Math.sin(eps)))));
-  let lagnaDisp = (frame === 'sayana') ? lagnaSayana : norm360(lagnaSayana - ayanamsha);
-  let mcDisp = (frame === 'sayana') ? mcSayana : norm360(mcSayana - ayanamsha);
-
-  // Shanku (12-angula Gnomon shadow at current local time)
-  let haDeg = norm180(lst - (sun.sayana > 0 ? deg(Math.atan2(Math.sin(rad(sun.sayana))*Math.cos(eps), Math.cos(rad(sun.sayana)))) : 0));
-  let sinAlt = Math.sin(phi)*Math.sin(rad(decl)) + Math.cos(phi)*Math.cos(rad(decl))*Math.cos(rad(haDeg));
-  let altDeg = deg(Math.asin(Math.max(-1, Math.min(1, sinAlt))));
-  let shadowAngula = altDeg > 0.5 ? (12 / Math.tan(rad(altDeg))) : 999;
-
-  // Moon Latitude & Eclipse Geometry
-  let moonNodeDist = norm180(moon.nirayana - rahuP.nirayana);
-  let moonLat = (mode === 'drik') ? drikNow.moonLat : (4.5 * Math.sin(rad(moonNodeDist))); // SS max Moon lat = 270' = 4.5°
+  let sunRA = deg(Math.atan2(Math.sin(rad(sun.sayana))*Math.cos(rad(obliq)), Math.cos(rad(sun.sayana))));
+  let sunAlt = deg(Math.asin(Math.max(-1, Math.min(1, Math.sin(rad(lat))*Math.sin(rad(decl)) + Math.cos(rad(lat))*Math.cos(rad(decl))*Math.cos(rad(norm180(lst - sunRA)))))));
+  let moonLat = mode === 'drik' ? d0.moonLat : 4.5 * Math.sin(rad(moon.nirayana - rahu.nirayana));
+  let kalyabda = Math.floor(ahargana / 365.258756), srishtigata = SRISHTI_KALI_YEARS + kalyabda;
 
   return {
-    jd, ahargana, ayanamsha, ayanSS, ayanLahiri, deshDeg, deshFrac,
-    planets, sun, moon, rahu: rahuP,
-    decl, charaDeg, charaMin, polarState,
-    sunriseLocal, sunsetLocal, dinamanaHours, ghatisDay, localHours,
-    varaIdx: effectiveVaraIdx,
-    tithiIdx, tithiRemPct, tithiRemGhati, paksha,
-    nakIdx, nakPada, nakRemPct, nakRemGhati,
-    yogaIdx, yogaRemGhati, karanaName, karanaRemGhati,
-    ayana, rituIdx, lunarMonthIdx, isAdhimasa,
-    elapsedTithis, elapsedAvama, elapsedAdhimasa,
-    lagnaDisp, mcDisp, altDeg, shadowAngula, moonLat, moonNodeDist, tithiDeg,
-    lst, obliq
+    jd, ahargana, srishtiAhar, ayan, obliq, planets, sun, moon, rahu, elong, tithiIdx,
+    paksha: tithiIdx < 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष', nakIdx, nakPada, yogaIdx, karanaName,
+    varaIdx, sunrise, sunset, dayHrs, localHrs, decl, lst, lagnaSay, lagnaDisp, mcDisp,
+    sunAlt, moonLat, kalyabda, srishtigata, samvatsara, vijayadiIdx, prabhavadiIdx, d0
   };
 }
 
-// ======================== THREE.JS 3D ARMILLARY SPHERE ========================
-let scene, camera, renderer, rootGroup;
+let scene, camera, renderer, fixedGroup, celestialGroup;
 let lyrEarth, lyrMeridian, lyrEquator, lyrEcliptic, lyrHorizon, lyrStars, lyrOrbits, lyrEpicycles;
-let planetMeshes = {}, epicycleRings = {}, starSpriteList = [];
-let lagnaGroup, lagnaOrb, lagnaHalo, lastAnimTime = null;
-let camSph = { theta: 0.72, phi: 1.12, r: 17.5 };
-let targetCam = { theta: 0.72, phi: 1.12, r: 17.5 };
-let camTarget = null, focusPlanetId = null, raycaster = null;
-let isDragging = false, prevPtr = { x:0, y:0 }, downPtr = { x:0, y:0 };
+let planetMeshes = {}, orbitRings = [], eclRingMesh = null, epicycles = {}, starMeshes = {}, spriteList = [], lagnaGrp;
+let camSph = { th: 0.72, ph: 1.12, r: 17.5 }, targetCam = { th: 0.72, ph: 1.12, r: 17.5 };
+let focusId = null, lastTime = null, dragging = false, prevP = { x:0, y:0 };
 
-const MAJOR_STARS = [
-  { name:'अश्विनी', lon:8, lat:10 },
-  { name:'रोहिणी', lon:49.5, lat:-5.5 },
-  { name:'मृगव्याध (Sirius)', lon:80, lat:-39.6 },
-  { name:'ब्रह्महृदय (Capella)', lon:58, lat:22.8 },
-  { name:'अगस्त्य (Canopus)', lon:91, lat:-75.8 },
-  { name:'पुष्य', lon:106, lat:0 },
-  { name:'मघा', lon:129, lat:0.5 },
-  { name:'चित्रा (Spica)', lon:180, lat:-2.0 },
-  { name:'स्वाती (Arcturus)', lon:199, lat:30.8 },
-  { name:'ज्येष्ठा (Antares)', lon:229, lat:-4.5 },
-  { name:'अभिजित् (Vega)', lon:265, lat:61.7 },
-  { name:'श्रवण', lon:280, lat:29.3 }
-];
-
-function createEarthTexture() {
-  let c = document.createElement('canvas');
-  c.width = 512; c.height = 256;
-  let ctx = c.getContext('2d');
-  ctx.fillStyle = '#0e2444';
-  ctx.fillRect(0, 0, 512, 256);
-  // Stylized continents
-  ctx.fillStyle = '#2d5a4c';
-  const blobs = [
-    [130, 80, 42, 34], [155, 148, 24, 38], // Americas
-    [262, 65, 32, 22], [272, 128, 30, 38], // Europe + Africa
-    [350, 78, 68, 38], [335, 108, 18, 22], // Asia + India
-    [405, 165, 26, 18] // Australia
-  ];
-  blobs.forEach(([x,y,rx,ry]) => {
-    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0.2, 0, Math.PI*2); ctx.fill();
-  });
-  // Lat/Lon Graticule Grid
-  ctx.strokeStyle = 'rgba(124, 196, 232, 0.32)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 12; i++) {
-    let x = i * (512 / 12);
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
-  }
-  for (let j = 1; j < 6; j++) {
-    let y = j * (256 / 6);
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
-  }
-  // Ujjain Prime Meridian highlight
-  ctx.strokeStyle = 'rgba(223, 170, 91, 0.75)';
-  ctx.lineWidth = 2;
-  let ux = ((UJJAIN_LON + 180) / 360) * 512;
-  ctx.beginPath(); ctx.moveTo(ux, 0); ctx.lineTo(ux, 256); ctx.stroke();
-  return new THREE.CanvasTexture(c);
+function makeRing(R, tube, color, op) {
+  return new THREE.Mesh(new THREE.TorusGeometry(R, tube, 12, 110), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.5, transparent: op < 1, opacity: op }));
 }
 
-function makeRing(radius, tube, color, opacity) {
-  let geo = new THREE.TorusGeometry(radius, tube, 14, 120);
-  let mat = new THREE.MeshStandardMaterial({
-    color,
-    emissive: color,
-    emissiveIntensity: 0.55,
-    metalness: 0.2,
-    roughness: 0.35,
-    transparent: opacity < 1,
-    opacity
-  });
-  return new THREE.Mesh(geo, mat);
+function eclToVec(lon, lat, R, obliqDeg) {
+  let b = rad(lat), l = rad(lon), e = rad(obliqDeg);
+  let x0 = R * Math.cos(b) * Math.cos(l), y0 = R * Math.sin(b), z0 = -R * Math.cos(b) * Math.sin(l);
+  return new THREE.Vector3(x0, y0 * Math.cos(e) - z0 * Math.sin(e), y0 * Math.sin(e) + z0 * Math.cos(e));
 }
 
 function initThree() {
-  let canvas = document.getElementById('armillary-canvas');
-  let well = document.getElementById('canvas-well');
-  if (!canvas || !well || typeof THREE === 'undefined') return;
-
+  let canvas = document.getElementById('armillary-canvas'), well = document.getElementById('canvas-well');
   scene = new THREE.Scene();
-  camTarget = new THREE.Vector3(0, 0, 0);
-  raycaster = new THREE.Raycaster();
   camera = new THREE.PerspectiveCamera(45, well.clientWidth / well.clientHeight, 0.1, 200);
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(well.clientWidth, well.clientHeight, false);
+  scene.add(new THREE.AmbientLight(0xdbeafe, 1.05));
+  let dl = new THREE.DirectionalLight(0xffe4b5, 1.35); dl.position.set(10, 12, 8); scene.add(dl);
 
-  scene.add(new THREE.AmbientLight(0xd8e4f7, 1.15));
-  let pLight = new THREE.PointLight(0xffe4b5, 2.2, 60);
-  pLight.position.set(10, 12, 10);
-  scene.add(pLight);
-
-  rootGroup = new THREE.Group();
-  scene.add(rootGroup);
-
-  // 1. Earth Layer with real satellite texture + cloud overlay
   const texLoader = new THREE.TextureLoader();
-  const loadSRGB = (url) => {
+  const loadTex = url => {
     let t = texLoader.load(url);
-    if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
     return t;
   };
+
+  fixedGroup = new THREE.Group(); scene.add(fixedGroup);
   lyrEarth = new THREE.Group();
-  let earthMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(1.45, 48, 36),
-    new THREE.MeshStandardMaterial({
-      map: loadSRGB('textures/earth.jpg'),
-      roughness: 0.62, metalness: 0.05
-    })
-  );
-  lyrEarth.add(earthMesh);
-  rootGroup.add(lyrEarth);
+  lyrEarth.add(new THREE.Mesh(
+    new THREE.SphereGeometry(1.35, 48, 36),
+    new THREE.MeshStandardMaterial({ map: loadTex('textures/earth.jpg'), roughness: 0.62, metalness: 0.05 })
+  ));
+  fixedGroup.add(lyrEarth);
 
-  // 2. Polar Axis (Merudanda) + Meridian (Yamyottara) + Unmandala
   lyrMeridian = new THREE.Group();
-  let axisMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.045, 0.045, 13.4, 12),
-    new THREE.MeshStandardMaterial({
-      color: 0xe8ba6a, emissive: 0xdfaa5b, emissiveIntensity: 0.45,
-      metalness: 0.25, roughness: 0.3
-    })
-  );
-  lyrMeridian.add(axisMesh);
-  let yamyottara = makeRing(6.5, 0.065, 0xe8ba6a, 0.98); // Vertical XZ plane
-  yamyottara.rotation.y = Math.PI / 2;
-  lyrMeridian.add(yamyottara);
-  let unmandala = makeRing(6.42, 0.05, 0xd48b48, 0.92); // Six-hour circle
-  lyrMeridian.add(unmandala);
-  rootGroup.add(lyrMeridian);
+  lyrMeridian.add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 14.4, 12), new THREE.MeshBasicMaterial({ color: 0xe8ba6a })));
+  let yam = makeRing(6.8, 0.055, 0xe8ba6a, 0.9); yam.rotation.y = Math.PI / 2; lyrMeridian.add(yam);
+  fixedGroup.add(lyrMeridian);
 
-  // 3. Celestial Equator (Nadi Vritta) + 6 Diurnal Circles (6 Ahoratra Vrittas)
-  lyrEquator = new THREE.Group();
-  let eqRing = makeRing(6.35, 0.06, 0x7cc4e8, 0.98);
-  eqRing.rotation.x = Math.PI / 2;
-  lyrEquator.add(eqRing);
-  const ahoratraDecs = [-24, -16, -8, 8, 16, 24];
-  ahoratraDecs.forEach(d => {
-    let r = 6.35 * Math.cos(rad(d));
-    let y = 6.35 * Math.sin(rad(d));
-    let isTropic = Math.abs(d) === 24;
-    let ring = makeRing(r, isTropic ? 0.022 : 0.017, isTropic ? 0x93daf8 : 0x62b0db, isTropic ? 0.8 : 0.72);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = y;
-    lyrEquator.add(ring);
-  });
-  rootGroup.add(lyrEquator);
-
-  // 4. Ecliptic (Krantivritta tilted 24° from Equator) with 12 Rashi & 27 Nakshatra ticks
-  lyrEcliptic = new THREE.Group();
-  lyrEcliptic.rotation.z = rad(24.0);
-  let ecBand = makeRing(6.2, 0.072, 0xf0b04c, 0.98);
-  ecBand.rotation.x = Math.PI / 2;
-  lyrEcliptic.add(ecBand);
-  for (let i = 0; i < 12; i++) {
-    let a = rad(i * 30);
-    let tick = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 0.35, 0.05),
-      new THREE.MeshBasicMaterial({ color: 0xffe4b5 })
-    );
-    tick.position.set(6.2 * Math.cos(a), 0, -6.2 * Math.sin(a));
-    lyrEcliptic.add(tick);
-
-    // Rashi name anchor at midpoint (i * 30 + 15°) along the ecliptic
-    let midA = rad(i * 30 + 15);
-    let rashiAnchor = new THREE.Object3D();
-    rashiAnchor.position.set(6.85 * Math.cos(midA), 0.12, -6.85 * Math.sin(midA));
-    lyrEcliptic.add(rashiAnchor);
-    starSpriteList.push({ name: RASHIS[i], mesh: rashiAnchor, type: 'rashi', rashiIdx: i });
-  }
-  for (let j = 0; j < 27; j++) {
-    let a = rad(j * (360 / 27));
-    let nTick = new THREE.Mesh(
-      new THREE.SphereGeometry(0.045, 8, 8),
-      new THREE.MeshBasicMaterial({ color: 0x7cc4e8 })
-    );
-    nTick.position.set(6.2 * Math.cos(a), 0.14, -6.2 * Math.sin(a));
-    lyrEcliptic.add(nTick);
-  }
-
-  // Rotating Lagna (Ascendant / उदयलग्न) indicator on the Ecliptic
-  lagnaGroup = new THREE.Group();
-  lagnaOrb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.2, 20, 20),
-    new THREE.MeshBasicMaterial({ color: 0x52d19c })
-  );
-  lagnaOrb.position.set(6.2, 0, 0);
-  lagnaGroup.add(lagnaOrb);
-
-  lagnaHalo = new THREE.Mesh(
-    new THREE.TorusGeometry(0.36, 0.035, 12, 32),
-    new THREE.MeshBasicMaterial({ color: 0x9ef0cb, transparent: true, opacity: 0.9 })
-  );
-  lagnaHalo.position.set(6.2, 0, 0);
-  lagnaHalo.rotation.x = Math.PI / 2;
-  lagnaGroup.add(lagnaHalo);
-
-  let rayGeo = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(6.2, 0, 0)
-  ]);
-  let lagnaRay = new THREE.Line(
-    rayGeo,
-    new THREE.LineBasicMaterial({ color: 0x52d19c, transparent: true, opacity: 0.78 })
-  );
-  lagnaGroup.add(lagnaRay);
-
-  lyrEcliptic.add(lagnaGroup);
-  rootGroup.add(lyrEcliptic);
-
-  // 5. Local Horizon Ring (Kshitija Vritta)
   lyrHorizon = new THREE.Group();
-  let horRing = makeRing(6.65, 0.045, 0x52d19c, 0.78);
-  horRing.material.depthWrite = false;
-  horRing.rotation.x = Math.PI / 2;
-  lyrHorizon.add(horRing);
-  // Subtle translucent horizon disc (depthWrite:false so it never occludes axes, orbits, or rings)
-  let horDisc = new THREE.Mesh(
-    new THREE.RingGeometry(1.65, 6.63, 64),
-    new THREE.MeshBasicMaterial({
-      color: 0x52d19c, side: THREE.DoubleSide,
-      transparent: true, opacity: 0.035, depthWrite: false
-    })
-  );
-  horDisc.rotation.x = Math.PI / 2;
-  horDisc.renderOrder = -2;
-  lyrHorizon.add(horDisc);
-  rootGroup.add(lyrHorizon);
+  let hor = makeRing(6.95, 0.042, 0x52d19c, 0.72);
+  hor.material.depthWrite = false;
+  hor.rotation.x = Math.PI / 2;
+  lyrHorizon.add(hor);
+  fixedGroup.add(lyrHorizon);
 
-  // 6. Starfield + Major Yogataras
-  lyrStars = new THREE.Group();
-  let starGeo = new THREE.BufferGeometry();
-  let posArr = [];
-  for (let i = 0; i < 900; i++) {
-    let u = Math.random(), v = Math.random();
-    let th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
-    let R = 28 + Math.random() * 14;
-    posArr.push(R * Math.sin(ph) * Math.cos(th), R * Math.cos(ph), R * Math.sin(ph) * Math.sin(th));
-  }
-  starGeo.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
-  lyrStars.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xdce6f7, size: 0.14, transparent: true, opacity: 0.85 })));
-  MAJOR_STARS.forEach(st => {
-    let b = rad(st.lat), l = rad(st.lon);
-    let R = 9.2;
-    // Transform ecliptic lon/lat into scene coords (rotated 24° around Z)
-    let x0 = R * Math.cos(b) * Math.cos(l);
-    let y0 = R * Math.sin(b);
-    let z0 = -R * Math.cos(b) * Math.sin(l);
-    let eps = rad(24);
-    let x = x0 * Math.cos(eps) - y0 * Math.sin(eps);
-    let y = x0 * Math.sin(eps) + y0 * Math.cos(eps);
-    let z = z0;
-    let m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), new THREE.MeshBasicMaterial({ color: 0x7cc4e8 }));
-    m.position.set(x, y, z);
-    lyrStars.add(m);
-    starSpriteList.push({ name: st.name, mesh: m, type: 'star' });
+  celestialGroup = new THREE.Group(); scene.add(celestialGroup);
+  lyrEquator = new THREE.Group();
+  let eq = makeRing(6.6, 0.05, 0x7cc4e8, 0.92); eq.rotation.x = Math.PI / 2; lyrEquator.add(eq);
+  [-24, -12, 12, 24].forEach(d => {
+    let r = 6.6 * Math.cos(rad(d)), y = 6.6 * Math.sin(rad(d));
+    let rg = makeRing(r, 0.017, 0x62b0db, 0.65); rg.rotation.x = Math.PI / 2; rg.position.y = y; lyrEquator.add(rg);
   });
-  rootGroup.add(lyrStars);
+  celestialGroup.add(lyrEquator);
 
-  // 7. Orbits & Planets + Epicycles + Retrograde Loops
-  lyrOrbits = new THREE.Group();
-  lyrOrbits.rotation.z = rad(24.0);
-  lyrEpicycles = new THREE.Group();
-  lyrEpicycles.rotation.z = rad(24.0);
-  rootGroup.add(lyrOrbits);
-  rootGroup.add(lyrEpicycles);
+  lyrEcliptic = new THREE.Group();
+  eclRingMesh = makeRing(6.45, 0.06, 0xf5b74c, 0.95); eclRingMesh.rotation.x = Math.PI / 2 + rad(24.0); lyrEcliptic.add(eclRingMesh);
+  for (let i = 0; i < 12; i++) {
+    let anc = new THREE.Object3D(); anc.position.copy(eclToVec(i * 30 + 15, 0, 6.9, 24.0));
+    lyrEcliptic.add(anc); spriteList.push({ name: RASHIS[i], mesh: anc, type: 'rashi', idx: i });
+  }
+  lagnaGrp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x52d19c }));
+  lyrEcliptic.add(lagnaGrp); spriteList.push({ name: 'उदयलग्न', mesh: lagnaGrp, type: 'lagna' });
+  celestialGroup.add(lyrEcliptic);
 
-  const ORBIT_RADII = { moon: 2.35, mercury: 3.05, venus: 3.65, sun: 4.35, mars: 5.05, jupiter: 5.65, saturn: 6.15, rahu: 2.35, ketu: 2.35 };
-  const PLANET_SIZE = { sun: 0.42, moon: 0.25, mercury: 0.19, venus: 0.24, mars: 0.23, jupiter: 0.34, saturn: 0.30, rahu: 0.17, ketu: 0.17 };
+  lyrStars = new THREE.Group();
+  let nPole = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+  nPole.position.set(0, 7.2, 0); lyrStars.add(nPole);
+  spriteList.push({ name: 'ध्रुवतारा', mesh: nPole, type: 'pole-star' });
+  STARS_DATA.forEach(st => {
+    let m = new THREE.Mesh(new THREE.SphereGeometry(st.kala <= 13 ? 0.11 : 0.08, 10, 10), new THREE.MeshBasicMaterial({ color: st.sadodita ? 0x38bdf8 : 0xfef08a }));
+    lyrStars.add(m); starMeshes[st.id] = m;
+    spriteList.push({ name: st.name, mesh: m, type: 'star', id: st.id, sadodita: st.sadodita });
+  });
+  celestialGroup.add(lyrStars);
 
-  const PLANET_TEXTURES = {
+  const PLANET_TEX = {
     sun: 'textures/sun_map.jpg',
     moon: 'textures/mercury.jpg',
     mercury: 'textures/mercury.jpg',
@@ -1646,996 +799,307 @@ function initThree() {
     jupiter: 'textures/jupiter.jpg',
     saturn: 'textures/saturn.jpg'
   };
-  const saturnRingTex = loadSRGB('textures/saturn_ring.png');
+  const satRingTex = loadTex('textures/saturn_ring.png');
 
-  SS_PLANETS.concat([{ id:'ketu', name:'केतु', color:0x94a3b8 }]).forEach(p => {
-    let radO = ORBIT_RADII[p.id];
+  lyrOrbits = new THREE.Group(); lyrEpicycles = new THREE.Group();
+  SS_PLANETS.concat([{ id:'ketu', name:'केतु', color:0x687a99, orbitR:2.3, size:0.15 }]).forEach(p => {
     if (p.id !== 'rahu' && p.id !== 'ketu') {
-      let orb = makeRing(radO, 0.022, p.color, 0.62);
-      orb.rotation.x = Math.PI / 2;
-      lyrOrbits.add(orb);
+      let orb = makeRing(p.orbitR, 0.02, p.color, 0.55); orb.rotation.x = Math.PI / 2 + rad(24.0);
+      lyrOrbits.add(orb); orbitRings.push(orb);
     }
-    let sphere;
+    let m;
     if (p.id === 'sun') {
-      sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(PLANET_SIZE.sun, 40, 32),
-        new THREE.MeshBasicMaterial({ map: loadSRGB(PLANET_TEXTURES.sun) })
+      m = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size, 36, 28),
+        new THREE.MeshBasicMaterial({ map: loadTex(PLANET_TEX.sun) })
       );
-      let sunHalo = new THREE.Mesh(
-        new THREE.SphereGeometry(PLANET_SIZE.sun * 1.24, 28, 24),
-        new THREE.MeshBasicMaterial({
-          color: 0xffb732, transparent: true, opacity: 0.2, depthWrite: false
-        })
+      let halo = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size * 1.24, 24, 20),
+        new THREE.MeshBasicMaterial({ color: 0xffb732, transparent: true, opacity: 0.2, depthWrite: false })
       );
-      sphere.add(sunHalo);
-    } else if (PLANET_TEXTURES[p.id]) {
+      m.add(halo);
+    } else if (PLANET_TEX[p.id]) {
       let isMoon = p.id === 'moon';
-      let pTex = loadSRGB(PLANET_TEXTURES[p.id]);
-      sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(PLANET_SIZE[p.id], 32, 32),
+      m = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size, 28, 22),
         new THREE.MeshStandardMaterial({
-          map: pTex,
+          map: loadTex(PLANET_TEX[p.id]),
           color: isMoon ? 0xf8fafc : 0xffffff,
           emissive: isMoon ? 0x475569 : p.color,
           emissiveIntensity: isMoon ? 0.28 : 0.14,
-          roughness: isMoon ? 0.85 : 0.62,
-          metalness: 0.04
+          roughness: isMoon ? 0.85 : 0.62, metalness: 0.04
         })
       );
     } else {
-      sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(PLANET_SIZE[p.id], 24, 24),
-        new THREE.MeshStandardMaterial({
-          color: p.color, emissive: p.color, emissiveIntensity: 0.65,
-          metalness: 0.15, roughness: 0.35
-        })
+      m = new THREE.Mesh(
+        new THREE.SphereGeometry(p.size, 20, 16),
+        new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.45 })
       );
     }
     if (p.id === 'saturn') {
-      let ringSize = PLANET_SIZE.saturn * 4.35;
+      let rs = p.size * 4.2;
       let sRing = new THREE.Mesh(
-        new THREE.PlaneGeometry(ringSize, ringSize),
-        new THREE.MeshBasicMaterial({
-          map: saturnRingTex,
-          side: THREE.DoubleSide,
-          transparent: true,
-          depthWrite: false
-        })
+        new THREE.PlaneGeometry(rs, rs),
+        new THREE.MeshBasicMaterial({ map: satRingTex, side: THREE.DoubleSide, transparent: true, depthWrite: false })
       );
       sRing.rotation.x = Math.PI / 2.55;
-      sphere.add(sRing);
+      m.add(sRing);
     }
-    lyrOrbits.add(sphere);
-    planetMeshes[p.id] = { mesh: sphere, r: radO, name: p.name };
-    starSpriteList.push({ name: p.name, mesh: sphere, type: 'planet', id: p.id });
+    lyrOrbits.add(m); planetMeshes[p.id] = { mesh: m, r: p.orbitR, name: p.name };
+    spriteList.push({ name: p.name, mesh: m, type: 'planet', id: p.id });
 
-    // Epicycle ring + Retrograde loop indicator for Taragrahas
     if (['mars','mercury','jupiter','venus','saturn'].includes(p.id)) {
-      let epGrp = new THREE.Group();
-      let epRing = makeRing(0.55, 0.018, 0xe07a5f, 0.75);
-      epRing.rotation.x = Math.PI / 2;
-      epGrp.add(epRing);
-      // Small retrograde loop figure-8 / arc cue
-      let pts = [];
-      for (let t = -1.2; t <= 1.2; t += 0.1) {
-        pts.push(new THREE.Vector3(0.55 * Math.cos(t), 0.12 * Math.sin(2*t), 0.55 * Math.sin(t)));
-      }
-      let loopGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      let loopLine = new THREE.Line(loopGeo, new THREE.LineBasicMaterial({ color: 0xdfaa5b }));
-      epGrp.add(loopLine);
-      lyrEpicycles.add(epGrp);
-      epicycleRings[p.id] = { grp: epGrp, r: radO };
+      let ep = makeRing(0.45, 0.018, 0xf27474, 0.8); ep.rotation.x = Math.PI / 2 + rad(24.0);
+      lyrEpicycles.add(ep); epicycles[p.id] = ep;
     }
   });
+  celestialGroup.add(lyrOrbits); celestialGroup.add(lyrEpicycles);
 
-  // Pointer controls + click-to-focus planet raycasting + mobile 2-finger pinch zoom
-  let activePinchDist = null;
+  let pinchDist = null;
   well.addEventListener('touchstart', e => {
     if (e.touches.length === 2) {
-      isDragging = false;
-      activePinchDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
+      dragging = false;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
     }
   }, { passive: true });
   well.addEventListener('touchmove', e => {
-    if (e.touches.length === 2 && activePinchDist !== null) {
+    if (e.touches.length === 2 && pinchDist !== null) {
       e.preventDefault();
-      let newDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      let delta = activePinchDist - newDist;
-      activePinchDist = newDist;
-      let minR = focusPlanetId ? 2.0 : 8.0;
-      targetCam.r = Math.max(minR, Math.min(34, targetCam.r + delta * 0.045));
+      let nd = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      targetCam.r = Math.max(2.2, Math.min(30, targetCam.r + (pinchDist - nd) * 0.045));
+      pinchDist = nd;
     }
   }, { passive: false });
-  well.addEventListener('touchend', e => {
-    if (e.touches.length < 2) activePinchDist = null;
-  }, { passive: true });
+  well.addEventListener('touchend', e => { if (e.touches.length < 2) pinchDist = null; }, { passive: true });
 
-  well.addEventListener('pointerdown', e => {
-    if (activePinchDist !== null) return;
-    if (e.target.closest('.sky-tag, .hud-chip, .hud-clock')) return;
-    isDragging = true;
-    prevPtr = { x: e.clientX, y: e.clientY };
-    downPtr = { x: e.clientX, y: e.clientY };
-  });
-  window.addEventListener('pointerup', e => {
-    if (isDragging) {
-      let dist = Math.hypot(e.clientX - downPtr.x, e.clientY - downPtr.y);
-      if (dist < 6 && raycaster && camera && state.layers.orbits) {
-        let rect = renderer.domElement.getBoundingClientRect();
-        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-          let ndc = new THREE.Vector2(
-            ((e.clientX - rect.left) / rect.width) * 2 - 1,
-            -((e.clientY - rect.top) / rect.height) * 2 + 1
-          );
-          raycaster.setFromCamera(ndc, camera);
-          let planetEntries = Object.entries(planetMeshes);
-          let hits = raycaster.intersectObjects(planetEntries.map(([, v]) => v.mesh), true);
-          if (hits.length > 0) {
-            let hitObj = hits[0].object;
-            let matched = planetEntries.find(([, v]) => v.mesh === hitObj || v.mesh.children.includes(hitObj));
-            if (matched) focusOnPlanet(matched[0]);
-          }
-        }
-      }
-    }
-    isDragging = false;
-  });
+  well.addEventListener('pointerdown', e => { if (pinchDist === null) { dragging = true; prevP = { x: e.clientX, y: e.clientY }; } });
   window.addEventListener('pointermove', e => {
-    if (!isDragging) return;
-    let dx = e.clientX - prevPtr.x, dy = e.clientY - prevPtr.y;
-    prevPtr = { x: e.clientX, y: e.clientY };
-    targetCam.theta -= dx * 0.007;
-    targetCam.phi = Math.max(0.15, Math.min(Math.PI - 0.15, targetCam.phi - dy * 0.007));
+    if (!dragging) return;
+    targetCam.th -= (e.clientX - prevP.x) * 0.007;
+    targetCam.ph = Math.max(0.15, Math.min(Math.PI - 0.15, targetCam.ph - (e.clientY - prevP.y) * 0.007));
+    prevP = { x: e.clientX, y: e.clientY };
   });
-  well.addEventListener('wheel', e => {
-    e.preventDefault();
-    let minR = focusPlanetId ? 2.0 : 8.0;
-    targetCam.r = Math.max(minR, Math.min(34, targetCam.r + e.deltaY * 0.012));
-  }, { passive: false });
-
+  window.addEventListener('pointerup', () => dragging = false);
+  well.addEventListener('wheel', e => { e.preventDefault(); targetCam.r = Math.max(2.2, Math.min(30, targetCam.r + e.deltaY * 0.012)); }, { passive: false });
   window.addEventListener('resize', () => {
-    if (!well || !renderer || !camera) return;
-    camera.aspect = well.clientWidth / well.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(well.clientWidth, well.clientHeight, false);
+    let w = well.clientWidth, h = well.clientHeight;
+    if (w > 0 && h > 0) { camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false); }
   });
-
-  animateThree();
+  animate();
 }
 
-function animateThree() {
-  requestAnimationFrame(animateThree);
-  let now = performance.now();
-  let dt = lastAnimTime === null ? 0 : Math.min((now - lastAnimTime) / 1000, 0.1);
-  lastAnimTime = now;
+function updateThreeScene(calc) {
+  if (!celestialGroup) return;
+  lyrHorizon.rotation.z = rad(90 - state.lat);
+  celestialGroup.rotation.y = -rad(calc.lst);
+  let tilt = Math.PI / 2 + rad(calc.obliq);
+  if (eclRingMesh) eclRingMesh.rotation.x = tilt;
+  orbitRings.forEach(o => o.rotation.x = tilt);
 
+  calc.planets.forEach(p => {
+    let pm = planetMeshes[p.id];
+    let pLat = p.id === 'moon' ? calc.moonLat : 0;
+    if (pm) pm.mesh.position.copy(eclToVec(p.sayana, pLat, pm.r, calc.obliq));
+    if (epicycles[p.id]) {
+      epicycles[p.id].rotation.x = tilt;
+      epicycles[p.id].position.copy(eclToVec(p.meanLanka + calc.ayan, 0, pm.r, calc.obliq));
+      epicycles[p.id].visible = state.layers.epicycles && p.isRetro;
+    }
+  });
+  lagnaGrp.position.copy(eclToVec(calc.lagnaSay, 0, 6.45, calc.obliq));
+  STARS_DATA.forEach(st => {
+    if (starMeshes[st.id]) starMeshes[st.id].position.copy(eclToVec(st.lon + calc.ayan, st.lat, 7.6, calc.obliq));
+  });
+}
+
+function animate(now = 0) {
+  requestAnimationFrame(animate);
+  let dt = lastTime === null ? 0 : Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
   if (state.playing && dt > 0) {
-    state.relDays += state.flowDir * state.flowRateDaysPerSec * dt;
-    let sld = document.getElementById('sld-rel-days');
-    let num = document.getElementById('num-rel-days');
-    let lblRel = document.getElementById('lbl-rel-days');
-    let dispRel = Math.round(state.relDays * 100) / 100;
-    if (sld) sld.value = Math.max(-365, Math.min(1095, Math.round(state.relDays)));
-    if (num) num.value = dispRel;
-    if (lblRel) lblRel.textContent = toDev(dispRel.toFixed(2)) + ' दिन';
-    recalcAndRender(false);
-  }
-
-  // Gentle pulse on Lagna halo & live self-rotation of Earth clouds + textured planets
-  if (lagnaHalo) {
-    let pulse = 1 + 0.18 * Math.sin(now * 0.005);
-    lagnaHalo.scale.set(pulse, pulse, pulse);
+    state.relDays += state.flowRateDaysPerSec * dt;
+    document.getElementById('sld-rel-days').value = Math.round(state.relDays);
+    document.getElementById('lbl-rel-days').textContent = toDev(state.relDays.toFixed(2)) + ' दिन';
+    recalcAndRender();
   }
   ['sun','mercury','venus','mars','jupiter','saturn','moon'].forEach(id => {
     if (planetMeshes[id] && planetMeshes[id].mesh) {
       planetMeshes[id].mesh.rotation.y += dt * (id === 'jupiter' ? 0.35 : id === 'saturn' ? 0.28 : id === 'sun' ? 0.12 : 0.16);
     }
   });
+  camSph.th += (targetCam.th - camSph.th) * 0.12; camSph.ph += (targetCam.ph - camSph.ph) * 0.12; camSph.r += (targetCam.r - camSph.r) * 0.12;
+  let tgt = new THREE.Vector3(0, 0, 0);
+  if (focusId && planetMeshes[focusId]) planetMeshes[focusId].mesh.getWorldPosition(tgt);
+  camera.position.set(tgt.x + camSph.r*Math.sin(camSph.ph)*Math.cos(camSph.th), tgt.y + camSph.r*Math.cos(camSph.ph), tgt.z + camSph.r*Math.sin(camSph.ph)*Math.sin(camSph.th));
+  camera.lookAt(tgt);
+  renderer.render(scene, camera);
 
-  camSph.theta += (targetCam.theta - camSph.theta) * 0.12;
-  camSph.phi   += (targetCam.phi   - camSph.phi)   * 0.12;
-  camSph.r     += (targetCam.r     - camSph.r)     * 0.12;
-
-  if (camTarget) {
-    let desired = new THREE.Vector3(0, 0, 0);
-    if (focusPlanetId && planetMeshes[focusPlanetId]) {
-      planetMeshes[focusPlanetId].mesh.getWorldPosition(desired);
-    }
-    camTarget.lerp(desired, 0.12);
-    camera.position.set(
-      camTarget.x + camSph.r * Math.sin(camSph.phi) * Math.cos(camSph.theta),
-      camTarget.y + camSph.r * Math.cos(camSph.phi),
-      camTarget.z + camSph.r * Math.sin(camSph.phi) * Math.sin(camSph.theta)
-    );
-    camera.lookAt(camTarget);
-  } else {
-    camera.position.set(
-      camSph.r * Math.sin(camSph.phi) * Math.cos(camSph.theta),
-      camSph.r * Math.cos(camSph.phi),
-      camSph.r * Math.sin(camSph.phi) * Math.sin(camSph.theta)
-    );
-    camera.lookAt(0, 0, 0);
-  }
-  if (renderer && scene) renderer.render(scene, camera);
-  projectLabels();
-}
-
-function updateThreeScene(calc) {
-  if (!scene) return;
-  // Earth rotation according to Local Sidereal Time
-  if (lyrEarth) lyrEarth.rotation.y = rad(calc.lst);
-  // Tilt local horizon according to observer latitude (at 90°N, horizon coincides with equator)
-  if (lyrHorizon) lyrHorizon.rotation.z = rad(90 - state.lat);
-  // Position Lagna marker strictly according to the current calculated time's Lagna
-  if (lagnaGroup) lagnaGroup.rotation.y = rad(calc.lagnaDisp);
-  state.activeRashiIdx = Math.floor(norm360(calc.lagnaDisp) / 30) % 12;
-  let hudLagna = document.getElementById('hud-lagna');
-  if (hudLagna) hudLagna.textContent = 'उदयलग्न: ' + fmtRashi(calc.lagnaDisp);
-
-  let retroNames = [];
-  calc.planets.forEach(p => {
-    let entry = planetMeshes[p.id];
-    if (!entry) return;
-    let ang = rad(p.displayLon);
-    entry.mesh.position.set(entry.r * Math.cos(ang), 0, -entry.r * Math.sin(ang));
-    if (epicycleRings[p.id]) {
-      let ep = epicycleRings[p.id];
-      let mAng = rad(p.meanLanka);
-      ep.grp.position.set(ep.r * Math.cos(mAng), 0, -ep.r * Math.sin(mAng));
-      ep.grp.visible = state.layers.epicycles && p.isRetro;
-      if (p.isRetro) retroNames.push(p.name);
-    }
-  });
-  let retroEl = document.getElementById('hud-retro');
-  if (retroEl) retroEl.textContent = 'वक्री ग्रह: ' + (retroNames.length ? retroNames.join(', ') : 'कुनै छैन (सबै मार्गी)');
-}
-
-function projectLabels() {
-  let layer = document.getElementById('star-labels-layer');
-  let well = document.getElementById('canvas-well');
-  if (!layer || !well || !camera) return;
+  let layer = document.getElementById('sky-labels-layer'), well = document.getElementById('canvas-well');
   let w = well.clientWidth, h = well.clientHeight;
-  starSpriteList.forEach(item => {
-    if (!item.el) {
-      let el = document.createElement('div');
-      el.className = 'sky-tag ' + item.type;
-      el.textContent = item.name;
-      if (item.type === 'planet') {
-        el.title = item.name + ' मा केन्द्रित / जुम गर्नुहोस्';
-        el.addEventListener('click', e => {
-          e.stopPropagation();
-          focusOnPlanet(item.id);
-        });
-      }
-      layer.appendChild(el);
-      item.el = el;
+  spriteList.forEach(it => {
+    if (!it.el) {
+      let el = document.createElement('div'); el.className = `sky-tag ${it.type} ${it.sadodita?'sadodita':''}`; el.textContent = it.name;
+      if (it.type === 'planet') el.onclick = e => { e.stopPropagation(); openKosha(it.id); };
+      else if (it.type === 'star') el.onclick = e => { e.stopPropagation(); openTaraKosha(it.id); };
+      layer.appendChild(el); it.el = el;
     }
-    let visibleLayer =
-      (item.type === 'star' && state.layers.stars) ||
-      (item.type === 'planet' && state.layers.orbits) ||
-      (item.type === 'rashi' && state.layers.ecliptic);
-    if (!visibleLayer) {
-      item.el.style.display = 'none';
-      return;
-    }
-    let v = new THREE.Vector3();
-    item.mesh.getWorldPosition(v);
-    v.project(camera);
+    let show =
+      (it.type === 'star' || it.type === 'pole-star') ? state.layers.stars :
+      it.type === 'planet' ? state.layers.orbits :
+      (it.type === 'rashi' || it.type === 'lagna') ? state.layers.ecliptic : true;
+    if (!show) { it.el.style.display = 'none'; return; }
+    let v = new THREE.Vector3(); it.mesh.getWorldPosition(v); v.project(camera);
     if (v.z < 1 && v.z > -1) {
-      let x = (v.x * 0.5 + 0.5) * w;
-      let y = (-v.y * 0.5 + 0.5) * h - (item.type === 'rashi' ? 0 : 8);
-      if (x > 16 && x < w - 16 && y > 14 && y < h - 14) {
-        item.el.style.display = '';
-        item.el.style.left = x.toFixed(1) + 'px';
-        item.el.style.top = y.toFixed(1) + 'px';
-        if (item.type === 'rashi') {
-          item.el.classList.toggle('active', item.rashiIdx === state.activeRashiIdx);
-        } else if (item.type === 'planet') {
-          item.el.classList.toggle('focused', item.id === focusPlanetId);
-        }
-        return;
-      }
+      let x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h - 6;
+      if (x > 14 && x < w - 14 && y > 14 && y < h - 14) { it.el.style.display = ''; it.el.style.left = x+'px'; it.el.style.top = y+'px'; return; }
     }
-    item.el.style.display = 'none';
+    it.el.style.display = 'none';
   });
 }
 
-// ======================== SVG DIAGRAMS (PARILEKHA, SHRINGA, SHANKU) ========================
-function renderParilekhaSVG(calc) {
-  let wrap = document.getElementById('parilekha-svg-wrap');
-  let info = document.getElementById('eclipse-info');
-  let lbl = document.getElementById('eclipse-next-lbl');
-  if (!wrap || !info || !lbl) return;
+function recalcAndRender() {
+  let dVal = document.getElementById('inp-date').value || '2026-12-22', tVal = document.getElementById('inp-time').value || '12:00';
+  let [Y,M,D] = dVal.split('-').map(Number), [hh,mm] = tVal.split(':').map(Number);
+  let jd = dateToJD(Y, M, D, hh + mm / 60 - state.tz) + state.relDays;
+  let c = computeAll(jd, state.lat, state.lon, state.mode, state.frame);
+  state.lastCalc = c;
 
-  let sun = calc.sun.nirayana, moon = calc.moon.nirayana;
-  let sep = Math.abs(norm180(moon - sun));
-  let opp = Math.abs(norm180(moon - (sun + 180)));
-  let isSolarNear = sep < 18 && Math.abs(calc.moonLat) < 1.6;
-  let isLunarNear = opp < 18 && Math.abs(calc.moonLat) < 1.6;
+  document.getElementById('hdr-ahargana').textContent = fmtNepInt(c.ahargana);
+  document.getElementById('hdr-srishtigata').textContent = fmtNepInt(c.srishtigata) + ' वर्ष';
+  document.getElementById('hdr-ayanamsha').textContent = fmtDMS(c.ayan);
+  document.getElementById('hdr-mode-badge').textContent = state.mode === 'ss' ? 'मूल सूर्यसिद्धान्त' : (state.mode === 'bija' ? 'बीज संस्कार' : 'आधुनिक दृक्');
 
-  let statusTxt = 'ग्रहणको अवस्था बाहिर';
-  let cx1 = 150, cy1 = 100, r1 = 44; // Target body (Sun or Earth shadow)
-  let cx2 = 150 + (isSolarNear ? norm180(moon - sun) : norm180(moon - (sun + 180))) * 7;
-  let cy2 = 100 - calc.moonLat * 26;
-  let r2 = 34;
+  document.getElementById('kpi-tithi').textContent = TITHIS[c.tithiIdx];
+  document.getElementById('kpi-tithi-sub').textContent = c.paksha;
+  document.getElementById('kpi-tithi-bar').style.width = ((c.elong % 12) / 12 * 100).toFixed(1) + '%';
+  document.getElementById('kpi-vara').textContent = VARAS[c.varaIdx];
+  document.getElementById('kpi-vara-sub').textContent = `${c.samvatsara} संवत्सर (वि.${toDev(c.vijayadiIdx)} / प्र.${toDev(c.prabhavadiIdx)})`;
+  document.getElementById('kpi-nakshatra').textContent = NAKSHATRAS[c.nakIdx];
+  document.getElementById('kpi-nakshatra-sub').textContent = `पाद ${toDev(c.nakPada)} • ${fmtRashi(c.moon.nirayana)}`;
+  document.getElementById('kpi-nak-bar').style.width = ((c.moon.nirayana % (360/27)) / (360/27) * 100).toFixed(1) + '%';
+  document.getElementById('kpi-yoga').textContent = YOGAS[c.yogaIdx];
+  document.getElementById('kpi-karana').textContent = `करण: ${c.karanaName}`;
+  document.getElementById('kpi-lagna').textContent = fmtRashi(c.lagnaDisp);
+  document.getElementById('kpi-mc').textContent = `मध्यलग्न: ${fmtRashi(c.mcDisp)}`;
+  document.getElementById('kpi-sunrise').textContent = `${fmtTimeHM(c.sunrise)} / ${fmtTimeHM(c.sunset)}`;
+  document.getElementById('kpi-dinamana').textContent = `दिनमान: ${toDev((c.dayHrs*2.5).toFixed(1))} घटी`;
 
-  if (isSolarNear) {
-    statusTxt = Math.abs(calc.moonLat) < 0.55 ? 'सूर्यग्रहण योग (सम्भव)' : 'आंशिक सूर्यग्रहण सामीप्य';
-    lbl.textContent = 'सूर्यग्रहण परिलेख';
-    wrap.innerHTML = `<svg viewBox="0 0 300 200" aria-label="सूर्यग्रहण परिलेख">
-      <line x1="20" y1="100" x2="280" y2="100" stroke="var(--outline)" stroke-dasharray="3 3"/>
-      <line x1="150" y1="15" x2="150" y2="185" stroke="var(--outline)" stroke-dasharray="3 3"/>
-      <circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="var(--primary)" opacity="0.88"/>
-      <circle cx="${cx2.toFixed(1)}" cy="${cy2.toFixed(1)}" r="${r2}" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"/>
-      <text x="150" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">${statusTxt}</text>
-    </svg>`;
-  } else {
-    if (isLunarNear) statusTxt = Math.abs(calc.moonLat) < 0.6 ? 'पूर्ण चन्द्रग्रहण योग' : 'खण्डग्रास चन्द्रग्रहण योग';
-    lbl.textContent = isLunarNear ? 'चन्द्रग्रहण परिलेख' : 'ग्रहण ज्यामिति (निरीक्षण)';
-    wrap.innerHTML = `<svg viewBox="0 0 300 200" aria-label="चन्द्रग्रहण परिलेख">
-      <line x1="20" y1="100" x2="280" y2="100" stroke="var(--outline)" stroke-dasharray="3 3"/>
-      <line x1="150" y1="15" x2="150" y2="185" stroke="var(--outline)" stroke-dasharray="3 3"/>
-      <circle cx="150" cy="100" r="48" fill="var(--data-4)" opacity="0.24" stroke="var(--data-4)" stroke-width="1.5"/>
-      <circle cx="${Math.max(45, Math.min(255, cx2)).toFixed(1)}" cy="${Math.max(35, Math.min(165, cy2)).toFixed(1)}" r="22" fill="var(--on-surface)" opacity="0.9"/>
-      <text x="150" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">भूच्छाया केन्द्र र चन्द्रमा (${statusTxt})</text>
-    </svg>`;
-  }
-  info.innerHTML = `चन्द्र अक्षांश (शर): <strong>${fmtDMS(calc.moonLat)}</strong> • राहुबाट अन्तर: <strong>${toDev(Math.abs(calc.moonNodeDist).toFixed(1))}°</strong> • सूर्य–चन्द्र कोण: <strong>${toDev(calc.tithiDeg.toFixed(1))}°</strong>`;
-}
+  let locD = jdToLocal(c.jd, state.tz);
+  document.getElementById('hud-dt-str').textContent = `${toDev(locD.year)}-${toDev(String(locD.month).padStart(2,'0'))}-${toDev(String(locD.day).padStart(2,'0'))} ${toDev(String(locD.hh).padStart(2,'0'))}:${toDev(String(locD.mm).padStart(2,'0'))} • ${VARAS[c.varaIdx]}`;
+  document.getElementById('hud-coords').textContent = `${state.cityName} (${toDev(state.lat.toFixed(1))}°, ${toDev(state.lon.toFixed(1))}°)`;
+  document.getElementById('hud-lagna').textContent = `उदयलग्न: ${fmtRashi(c.lagnaDisp)}`;
+  document.getElementById('lbl-jd').textContent = `JD ${toDev(c.jd.toFixed(2))}`;
+  document.getElementById('loc-summary').innerHTML = `स्थान: <strong>${state.cityName}</strong> • सूर्यक्रान्ति: <strong>${fmtDMS(c.decl)}</strong> • कलि–अब्द: <strong>${fmtNepInt(c.kalyabda)}</strong>`;
 
-function renderShringaAndUdayasta(calc) {
-  let wrap = document.getElementById('shringa-svg-wrap');
-  let lbl = document.getElementById('shringa-lbl');
-  let uBox = document.getElementById('udayasta-box');
-  if (!wrap || !lbl || !uBox) return;
-
-  let phase = calc.tithiDeg; // 0=New, 180=Full
-  let illum = (1 - Math.cos(rad(phase))) * 50;
-  lbl.textContent = 'प्रकाशित कला: ' + toDev(illum.toFixed(1)) + '%';
-
-  // Crescent SVG orientation
-  let dir = phase <= 180 ? 1 : -1;
-  let k = Math.cos(rad(phase));
-  let rx = Math.abs(k) * 44;
-  let sweep1 = dir > 0 ? 1 : 0;
-  let sweep2 = (k > 0 ? (dir > 0 ? 0 : 1) : (dir > 0 ? 1 : 0));
-  wrap.innerHTML = `<svg viewBox="0 0 240 170" aria-label="चन्द्रशृङ्गोन्नति">
-    <line x1="25" y1="145" x2="215" y2="145" stroke="var(--positive)" stroke-width="1.5"/>
-    <circle cx="120" cy="80" r="44" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1"/>
-    <path d="M 120 36 A 44 44 0 0 ${sweep1} 120 124 A ${rx.toFixed(1)} 44 0 0 ${sweep2} 120 36 Z" fill="var(--on-surface)"/>
-    <text x="120" y="162" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">${calc.paksha} • शृङ्ग कोण: ${toDev(Math.abs(calc.moonLat).toFixed(1))}°</text>
-  </svg>`;
-
-  let astaList = calc.planets.filter(p => p.kalaLim > 0 && p.id !== 'sun').map(p =>
-    `${p.name}: <strong>${p.isAsta ? 'अस्त' : 'उदित'}</strong> (${toDev(p.sunSep.toFixed(1))}° / सीमा ${toDev(p.kalaLim)}°)`
-  );
-  uBox.innerHTML = `<strong>ग्रह उदयास्त (कालांश अनुसार):</strong><br>` + astaList.join(' • ');
-}
-
-function renderShankuYantras(calc) {
-  let wrap = document.getElementById('shanku-svg-wrap');
-  let yBox = document.getElementById('yantras-box');
-  if (!wrap || !yBox) return;
-
-  let sh = Math.min(36, calc.shadowAngula);
-  let isDay = calc.altDeg > 0.5;
-  let pxShadow = isDay ? Math.min(110, sh * 4.5) : 0;
-  wrap.innerHTML = `<svg viewBox="0 0 260 170" aria-label="शङ्कु छाया यन्त्र">
-    <line x1="20" y1="140" x2="240" y2="140" stroke="var(--outline-strong, var(--outline))" stroke-width="2"/>
-    <line x1="75" y1="140" x2="75" y2="75" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
-    ${isDay ? `<line x1="75" y1="140" x2="${75 + pxShadow}" y2="140" stroke="var(--tertiary)" stroke-width="4"/>
-    <line x1="75" y1="75" x2="${75 + pxShadow}" y2="140" stroke="var(--warning)" stroke-dasharray="3 3" stroke-width="1.2"/>
-    <circle cx="42" cy="40" r="10" fill="var(--primary)"/>` : `<text x="160" y="95" fill="var(--on-surface-variant)" font-size="11">रात्रि काल (सूर्य क्षितिज तल)</text>`}
-    <text x="130" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">शङ्कु (१२ अङ्गुल) • उन्नतांश: ${toDev(calc.altDeg.toFixed(1))}°</text>
-  </svg>`;
-
-  let chhayaTxt = isDay ? (toDev(calc.shadowAngula.toFixed(2)) + ' अङ्गुल') : 'रात्रि (छाया अनुपस्थित)';
-  let ghatiNow = ((calc.localHours - calc.sunriseLocal + 24) % 24) * 2.5;
-  let g = Math.floor(ghatiNow), pal = Math.floor((ghatiNow - g) * 60);
-  yBox.innerHTML = `<strong>तात्कालिक छाया:</strong> ${chhayaTxt} • <strong>इष्ट घटी–पला:</strong> ${toDev(g)} घटी ${toDev(pal)} पला<br>
-    <strong>प्राचीन सह–यन्त्र:</strong> चक्रयन्त्र (उन्नतांश ${toDev(Math.max(0,calc.altDeg).toFixed(1))}°), धनुर्यन्त्र (चाप), कपाल (जल–घटी), यष्टि र गोलयन्त्र।`;
-}
-
-// ======================== DOM UPDATES & EVENT HANDLERS ========================
-function recalcAndRender(saveState = true) {
-  let dEl = document.getElementById('inp-date');
-  let tEl = document.getElementById('inp-time');
-  let baseDate = dEl && dEl.value ? dEl.value : '2026-12-20';
-  let baseTime = tEl && tEl.value ? tEl.value : '12:00';
-  let partsD = baseDate.split('-').map(Number);
-  let partsT = baseTime.split(':').map(Number);
-  let tzHours = getTzOffsetHours(state.lon);
-  let utHours = (partsT[0] || 0) + (partsT[1] || 0) / 60 - tzHours;
-  let jd = dateToJD(partsD[0], partsD[1], partsD[2], utHours) + state.relDays;
-
-  let calc = computeAll(jd, state.lat, state.lon, state.mode, state.frame);
-  state.lastCalc = calc;
-
-  // Header Badges
-  let hAhar = document.getElementById('hdr-ahargana');
-  let hAyan = document.getElementById('hdr-ayanamsha');
-  let hMode = document.getElementById('hdr-mode-badge');
-  if (hAhar) hAhar.textContent = 'अहर्गण: ' + toDev(Math.round(calc.ahargana).toLocaleString('en-US'));
-  if (hAyan) hAyan.textContent = 'अयनांश: ' + fmtDMS(calc.ayanamsha);
-  const modeNames = { ss:'मूल सूर्यसिद्धान्त', bija:'बीज संस्कार', drik:'आधुनिक दृग्गणित' };
-  if (hMode) hMode.textContent = 'प्रणाली: ' + modeNames[state.mode];
-
-  // KPI Strip
-  const fmtGhatiPala = (totalGhati) => {
-    let g = Math.floor(Math.max(0, totalGhati));
-    let p = Math.round((Math.max(0, totalGhati) - g) * 60);
-    if (p >= 60) { p -= 60; g += 1; }
-    return toDev(String(g).padStart(2, '0')) + ' घटी ' + toDev(String(p).padStart(2, '0')) + ' पला';
-  };
-
-  document.getElementById('kpi-tithi').textContent = TITHIS[calc.tithiIdx];
-  document.getElementById('kpi-tithi-sub').textContent = calc.paksha + ' • शेष ' + fmtGhatiPala(calc.tithiRemGhati);
-  document.getElementById('kpi-tithi-bar').style.width = (100 - calc.tithiRemPct).toFixed(1) + '%';
-
-  document.getElementById('kpi-vara').textContent = VARAS[calc.varaIdx];
-  document.getElementById('kpi-vara-sub').textContent = 'स्थानीय समय ' + fmtTimeHM(calc.localHours) + ' (सूर्योदय नियम)';
-
-  document.getElementById('kpi-nakshatra').textContent = NAKSHATRAS[calc.nakIdx];
-  document.getElementById('kpi-nakshatra-sub').textContent = 'पाद ' + toDev(calc.nakPada) + ' • शेष ' + fmtGhatiPala(calc.nakRemGhati);
-  document.getElementById('kpi-nak-bar').style.width = (100 - calc.nakRemPct).toFixed(1) + '%';
-
-  document.getElementById('kpi-yoga').textContent = YOGAS[calc.yogaIdx] + ' योग';
-  document.getElementById('kpi-yoga-sub').textContent = 'शेष ' + fmtGhatiPala(calc.yogaRemGhati);
-  document.getElementById('kpi-karana').textContent = 'करण: ' + calc.karanaName + ' • शेष ' + fmtGhatiPala(calc.karanaRemGhati);
-
-  document.getElementById('kpi-lagna').textContent = fmtRashi(calc.lagnaDisp);
-  document.getElementById('kpi-mc').textContent = 'मध्यलग्न (MC): ' + fmtRashi(calc.mcDisp);
-
-  document.getElementById('kpi-sunrise').textContent = calc.polarState ? 'ध्रुवीय स्थिति' : fmtTimeHM(calc.sunriseLocal) + ' / ' + fmtTimeHM(calc.sunsetLocal);
-  document.getElementById('kpi-dinamana').textContent = calc.polarState || ('दिनमान: ' + toDev(calc.ghatisDay.toFixed(2)) + ' घटी');
-
-  // Live Flowing Date/Time Indicator on the 3D Viewport
-  let dtLocal = jdToLocalDateTime(calc.jd, getTzOffsetHours(state.lon));
-  let hudDtWrap = document.getElementById('hud-datetime');
-  let hudDtDate = document.getElementById('hud-dt-date');
-  let hudDtTime = document.getElementById('hud-dt-time');
-  let hudDtVara = document.getElementById('hud-dt-vara');
-  if (hudDtWrap) {
-    hudDtWrap.classList.toggle('is-playing', !!state.playing);
-    hudDtWrap.classList.toggle('is-backward', state.flowDir < 0);
-  }
-  if (hudDtDate) hudDtDate.textContent = toDev(dtLocal.year) + '-' + toDev(String(dtLocal.month).padStart(2,'0')) + '-' + toDev(String(dtLocal.day).padStart(2,'0'));
-  if (hudDtTime) hudDtTime.textContent = toDev(String(dtLocal.hh).padStart(2,'0')) + ':' + toDev(String(dtLocal.mm).padStart(2,'0')) + ':' + toDev(String(dtLocal.ss).padStart(2,'0'));
-  if (hudDtVara) hudDtVara.textContent = VARAS[calc.varaIdx];
-
-  // Side Labels
-  document.getElementById('lbl-jd').textContent = 'JD ' + toDev(calc.jd.toFixed(2));
-  document.getElementById('lbl-deshantara').textContent = 'देशान्तर: ' + toDev(calc.deshDeg.toFixed(2)) + '°';
-  document.getElementById('lbl-coord-sys').textContent = state.frame === 'sayana' ? 'सायन (Tropical)' : 'निरयण (Sidereal)';
-  document.getElementById('loc-summary').innerHTML = `<strong>स्थान:</strong> ${state.cityName} (${toDev(state.lat.toFixed(2))}°, ${toDev(state.lon.toFixed(2))}°) • <strong>सूर्य क्रान्ति:</strong> ${fmtDMS(calc.decl)} • <strong>चर:</strong> ${toDev(calc.charaMin.toFixed(1))} मिनेट`;
-  document.getElementById('hud-coords').textContent = `${state.cityName} • अक्षांश ${toDev(state.lat.toFixed(1))}° • अयन: ${calc.ayana}`;
-
-  // Planets Ephemeris Table
-  let tbody = document.getElementById('planets-tbody');
-  if (tbody) {
-    let rows = '';
-    calc.planets.forEach(p => {
-      let nakI = Math.floor(p.nirayana / (360 / 27));
-      let padaI = Math.floor((p.nirayana % (360 / 27)) / (360 / 108)) + 1;
-      let statusHtml = `<span class="pill-status status-margi">मार्गी</span>`;
-      if (p.isRetro) statusHtml = `<span class="pill-status status-vakri">वक्री</span>`;
-      if (p.isAsta) statusHtml += ` <span class="pill-status status-asta">अस्त</span>`;
-      if (p.id === 'rahu' || p.id === 'ketu') statusHtml = `<span class="pill-status status-vakri">सदैव वक्री</span>`;
-      rows += `<tr>
-        <td><strong>${p.name}</strong></td>
-        <td class="num">${fmtDMS(p.meanLanka)}</td>
-        <td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td>
-        <td>${fmtRashi(p.displayLon)}</td>
-        <td>${NAKSHATRAS[nakI]} (${toDev(padaI)})</td>
-        <td class="num">${toDev(p.speed.toFixed(3))}</td>
-        <td>${statusHtml}</td>
-        <td class="num">${fmtDMS(p.drikDisplay)}</td>
-        <td class="num">${(p.diffFromDrik>=0?'+':'') + fmtDMS(p.diffFromDrik)}</td>
-      </tr>`;
-    });
-    tbody.innerHTML = rows;
-  }
-
-  // Detail & Adhimasa Boxes
-  let pdBox = document.getElementById('panchanga-detail-box');
-  if (pdBox) {
-    pdBox.innerHTML = `
-      <div class="step-row"><span>चन्द्र मास र अयन</span><span class="step-val">${MONTHS_LUNAR[calc.lunarMonthIdx]} • ${calc.ayana}</span></div>
-      <div class="step-row"><span>ऋतु (सूर्य सायन आधारित)</span><span class="step-val">${RITUS[calc.rituIdx]} ऋतु</span></div>
-      <div class="step-row"><span>सूर्यसिद्धान्तीय अयनांश (५४″/वर्ष)</span><span class="step-val">${fmtDMS(calc.ayanSS)}</span></div>
-      <div class="step-row"><span>आधुनिक लाहिरी (चित्रपक्ष) अयनांश</span><span class="step-val">${fmtDMS(calc.ayanLahiri)}</span></div>
-      <div class="step-row"><span>देशान्तर संस्कार (मध्यरेखा सापेक्ष)</span><span class="step-val">${toDev((calc.deshDeg * 4).toFixed(1))} मिनेट (${calc.deshDeg>=0?'पूर्व':'पश्चिम'})</span></div>
-    `;
-  }
-  let adBox = document.getElementById('adhimasa-box');
-  if (adBox) {
-    adBox.innerHTML = `<strong>अधिकमास र अवम (क्षय तिथि) स्थिति:</strong><br>
-      वर्तमान मास अवस्था: <strong>${calc.isAdhimasa ? 'अधिकमास (मलमास योग)' : 'शुद्ध चान्द्रमास'}</strong> •
-      कलियुग गत कुल तिथि: ${toDev(Math.floor(calc.elapsedTithis).toLocaleString('en-US'))} •
-      क्षय (अवम) दिन: ${toDev(Math.floor(calc.elapsedAvama).toLocaleString('en-US'))} •
-      गत अधिकमास: ${toDev(Math.floor(calc.elapsedAdhimasa).toLocaleString('en-US'))}`;
-  }
+  document.getElementById('planets-tbody').innerHTML = c.planets.map(p => {
+    let nI = Math.floor(p.nirayana / (360/27)), pd = Math.floor((p.nirayana % (360/27)) / (360/108)) + 1;
+    let asta = p.isAsta ? `<span class="pill-status status-asta">अस्त (${toDev(p.kalansha)}°)</span>` : (p.kalansha ? ` का.${toDev(p.kalansha)}°` : '');
+    return `<tr class="clickable" onclick="openKosha('${p.id}')"><td><strong>${p.name}</strong></td><td class="num">${fmtDMS(p.meanLanka)}</td><td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td><td>${fmtRashi(p.displayLon)}</td><td>${NAKSHATRAS[nI]} (${toDev(pd)})</td><td class="num">${toDev(p.speed.toFixed(3))}</td><td><span class="pill-status ${p.gati.c}">${p.gati.l}</span>${asta}</td><td class="num">${fmtDMS(p.drikNir)}</td></tr>`;
+  }).join('');
 
   renderSphutaPanel();
-  renderParilekhaSVG(calc);
-  renderShringaAndUdayasta(calc);
-  renderShankuYantras(calc);
-  renderYutiMahapataKalamana(calc);
-  renderSankalpa(calc);
-  updateThreeScene(calc);
+  document.getElementById('panchanga-detail-box').innerHTML = `
+    <div class="step-row"><span>बार्हस्पत्य संवत्सर (बृहस्पति गति)</span><span class="step-val">${c.samvatsara} (वि.${toDev(c.vijayadiIdx)} / प्र.${toDev(c.prabhavadiIdx)})</span></div>
+    <div class="step-row"><span>सूर्यसिद्धान्तीय अयनांश</span><span class="step-val">${fmtDMS(getAyanamshaSS(c.ahargana))}</span></div>
+    <div class="step-row"><span>लाहिरी (चित्रपक्ष) अयनांश</span><span class="step-val">${fmtDMS(getAyanamshaLahiri(c.jd))}</span></div>
+    <div class="step-row"><span>सृष्ट्यारम्भ अहर्गण</span><span class="step-val">${fmtNepInt(c.srishtiAhar)} दिन</span></div>`;
 
-  if (saveState) persistState();
+  let sep = Math.abs(norm180(c.elong)), opp = Math.abs(norm180(c.elong - 180)), isLun = opp < sep;
+  let dy = Math.max(-30, Math.min(30, c.moonLat * 7)), dx = Math.max(-50, Math.min(50, (isLun ? norm180(c.elong - 180) : norm180(c.elong)) * 12));
+  document.getElementById('parilekha-svg-wrap').innerHTML = `<svg viewBox="0 0 280 140"><line x1="20" y1="70" x2="260" y2="70" stroke="#334155" stroke-dasharray="3 3"/><circle cx="140" cy="70" r="${isLun?34:22}" fill="${isLun?'#334155':'#dfaa5b'}"/><circle cx="${(140+dx).toFixed(1)}" cy="${(70-dy).toFixed(1)}" r="18" fill="${isLun?'#e2e8f0':'#080d19'}" stroke="#7cc4e8"/></svg>`;
+  document.getElementById('eclipse-info').textContent = `शर: ${fmtDMS(c.moonLat)} • पात–अन्तर: ${toDev(Math.min(Math.abs(norm180(c.moon.nirayana-c.rahu.nirayana)), Math.abs(norm180(c.moon.nirayana-c.rahu.nirayana-180))).toFixed(1))}°`;
+
+  let illum = (1 - Math.cos(rad(c.elong))) * 50, rx = Math.abs(Math.cos(rad(c.elong))) * 30;
+  document.getElementById('shringa-svg-wrap').innerHTML = `<svg viewBox="0 0 240 130"><circle cx="120" cy="65" r="30" fill="#1e293b" stroke="#475569"/><path d="M 120 35 A 30 30 0 0 ${c.elong<180?1:0} 120 95 A ${rx.toFixed(1)} 30 0 0 ${(c.elong<90||(c.elong>180&&c.elong<270))?0:1} 120 35 Z" fill="#f8fafc"/></svg>`;
+  document.getElementById('shringa-lbl').textContent = `शुक्लता: ${toDev(illum.toFixed(1))}%`;
+  let astas = c.planets.filter(p => p.isAsta).map(p => p.name);
+  document.getElementById('udayasta-box').textContent = astas.length ? `अस्त ग्रह: ${astas.join(', ')}` : 'सबै ताराग्रह उदित (दृश्य) छन्।';
+
+  let isDay = c.sunAlt > 0.5, shAng = isDay ? (12 / Math.tan(rad(c.sunAlt))) : 0, shPx = isDay ? Math.min(100, shAng * 4) : 0;
+  document.getElementById('shanku-svg-wrap').innerHTML = `<svg viewBox="0 0 260 130"><line x1="20" y1="100" x2="240" y2="100" stroke="#64748b" stroke-width="2"/><line x1="90" y1="100" x2="90" y2="50" stroke="#dfaa5b" stroke-width="4"/>${isDay?`<line x1="90" y1="100" x2="${(90+shPx).toFixed(1)}" y2="100" stroke="#7cc4e8" stroke-width="4"/>`:''}</svg>`;
+  document.getElementById('yantras-box').textContent = isDay ? `उन्नतांश: ${toDev(c.sunAlt.toFixed(1))}° • छाया: ${toDev(shAng.toFixed(2))} अङ्गुल` : 'रात्रि काल (सूर्य क्षितिज तल)';
+
+  renderTaraSection(c);
+  document.getElementById('sankalpa-text').textContent = `ॐ तत्सत् श्रीब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे सृष्टिगत ${fmtNepInt(c.srishtigata)} तमे वर्षे कल्यब्दे ${fmtNepInt(c.kalyabda)} श्रीमत् ${c.samvatsara} नामसंवत्सरे ${c.decl>=0?'उत्तरायणे':'दक्षिणायने'} ${c.paksha}े ${TITHIS[c.tithiIdx]} तिथौ ${VARAS[c.varaIdx]}े ${NAKSHATRAS[c.nakIdx]} नक्षत्रे ${YOGAS[c.yogaIdx]} योगे ${c.karanaName} करणे ${fmtRashi(c.lagnaDisp)} लग्ने ${state.cityName} क्षेत्रे शुभसङ्कल्पः।`;
+  updateThreeScene(c);
 }
 
 function renderSphutaPanel() {
-  let calc = state.lastCalc;
-  let sel = document.getElementById('sel-sphuta-planet');
-  let box = document.getElementById('sphuta-steps-box');
-  let note = document.getElementById('sphuta-retro-note');
-  if (!calc || !sel || !box || !note) return;
-  let p = calc.planets.find(x => x.id === sel.value);
-  if (!p) return;
-  let html = '';
-  p.steps.forEach(s => {
-    html += `<div class="step-row"><span>${s.label}</span><span class="step-val">${s.val}</span></div>`;
-  });
-  box.innerHTML = html || '<div class="step-row"><span>आधुनिक दृक् प्रणालीमा सीधा केप्लर/VSOP मान प्रयोग गरिएको छ।</span></div>';
-  note.textContent = p.isRetro
-    ? `${p.name} हाल वक्री अवस्थामा छ (चतुर्थ शीघ्र केन्द्र: ${toDev(p.shighraKendra.toFixed(1))}°)। ३डी गोलयन्त्रमा नीचोच्च वृत्त र वक्र पाश सक्रिय छ।`
-    : `${p.name} हाल मार्गी (प्रत्यक्ष) गतिमा छ। दैनिक गति: ${toDev(p.speed.toFixed(3))}°/दिन।`;
+  if (!state.lastCalc) return;
+  let p = state.lastCalc.planets.find(x => x.id === document.getElementById('sel-sphuta-planet').value);
+  if (p) document.getElementById('sphuta-steps-box').innerHTML = p.steps.map(s => `<div class="step-row"><span>${s.l}</span><span class="step-val">${s.v}</span></div>`).join('');
 }
 
-function renderYutiMahapataKalamana(calc) {
-  let ymBox = document.getElementById('yuti-mahapata-box');
-  let kmBody = document.getElementById('kalamana-tbody');
-  if (ymBox) {
-    // Find closest taragraha conjunction
-    let taras = calc.planets.filter(x => ['mars','mercury','jupiter','venus','saturn'].includes(x.id));
-    let minSep = 999, pair = '';
-    for (let i = 0; i < taras.length; i++) {
-      for (let j = i + 1; j < taras.length; j++) {
-        let s = Math.abs(norm180(taras[i].nirayana - taras[j].nirayana));
-        if (s < minSep) { minSep = s; pair = `${taras[i].name} – ${taras[j].name}`; }
-      }
-    }
-    let mahapataSum = norm360(calc.sun.sayana + calc.moon.sayana);
-    let isVyatipata = Math.abs(mahapataSum - 180) < 12;
-    let isVaidhriti = Math.abs(norm180(mahapataSum)) < 12;
-    let pataTxt = isVyatipata ? 'व्यतीपात महापात सामीप्य' : (isVaidhriti ? 'वैधृति महापात सामीप्य' : 'सामान्य (महापात बाहिर)');
-    ymBox.innerHTML = `<strong>निकटतम ग्रहयुति / समागम:</strong> ${pair} (${toDev(minSep.toFixed(2))}° अन्तर${minSep<1?' — युति/युद्ध अवस्था':''})<br>
-      <strong>महापात परीक्षण:</strong> सूर्य+चन्द्र सायन योग ${toDev(mahapataSum.toFixed(1))}° → <strong>${pataTxt}</strong>`;
-  }
-  if (kmBody) {
-    let kaliYr = Math.floor((calc.ahargana / MAHAYUGA_DAYS) * 4320000);
-    const kRows = [
-      ['१. ब्राह्म मान', '१००० महायुग (सृष्टिकाल/कल्प)', '४,३२,००,००,००० सौर वर्ष'],
-      ['२. दिव्य मान', '३६० मानव वर्ष = १ दिव्य वर्ष', 'कलियुग = १,२०० दिव्य वर्ष'],
-      ['३. प्राजापत्य मान', '१ मन्वन्तर = ७१ महायुग', '३०,६७,२०,००० वर्ष'],
-      ['४. पितृ मान', '१ चान्द्र मास = १ पितृ अहोरात्र', 'कृष्ण अमावस्या मध्याह्न'],
-      ['५. सौर मान', 'सूर्यको राशि सङ्क्रमण (३०°)', toDev((calc.ahargana / 365.258756).toFixed(2)) + ' कलियुग वर्ष'],
-      ['६. सावन मान', 'सूर्योदयदेखि अर्को सूर्योदय', 'अहर्गण = ' + toDev(Math.floor(calc.ahargana).toLocaleString('en-US')) + ' दिन'],
-      ['७. चान्द्र मान', 'तिथि (१२° सूर्य–चन्द्र अन्तर)', MONTHS_LUNAR[calc.lunarMonthIdx] + ' ' + calc.paksha],
-      ['८. नाक्षत्र मान', 'नक्षत्र चक्र (६० घटी स्थिर)', '१ अहोरात्र = ३० मुहूर्त'],
-      ['९. बार्हस्पत्य मान', 'गुरुको मध्यम राशि भोग', SAMVATSARAS[(kaliYr + 11) % 60] + ' संवत्सर']
-    ];
-    kmBody.innerHTML = kRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
-  }
+function renderTaraSection(c) {
+  let piercing = c.planets.filter(p => p.id !== 'sun' && p.id !== 'rahu' && p.id !== 'ketu' && Math.abs(norm180(p.nirayana - 47)) <= 3 && (p.id === 'moon' ? c.moonLat : (c.d0[p.id+'_lat'] || 0)) < -2);
+  let rCard = document.getElementById('rohini-bheda-card');
+  rCard.classList.toggle('active', piercing.length > 0);
+  rCard.innerHTML = piercing.length ? `<strong>⚠ रोहिणीशकट भेद सक्रिय!</strong> ${piercing.map(x=>x.name).join(', ')}` : `<span><strong>रोहिणीशकट भेद परीक्षण (वृष १७°, दक्षिण शर &gt; २°):</strong> हाल सुरक्षित।</span><span class="pill-status status-margi">सुरक्षित</span>`;
+
+  document.getElementById('tara-tbody').innerHTML = STARS_DATA.filter(s => state.taraFilter === 'all' || (state.taraFilter === 'sadodita' ? s.sadodita : s.cat === state.taraFilter)).map(st => {
+    let sep = Math.abs(norm180(st.lon - c.sun.nirayana)), stTxt = st.sadodita ? 'सदोदित' : (sep < st.kala ? 'अस्त' : 'उदित');
+    let cls = st.sadodita ? 'status-gati' : (sep < st.kala ? 'status-asta' : 'status-margi');
+    return `<tr class="clickable" onclick="openTaraKosha('${st.id}')"><td><strong>${st.name}</strong></td><td>${st.cat==='major'?'प्रमुख':'नक्षत्र'}</td><td>${fmtRashi(st.lon)}</td><td>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उ':'द'}</td><td class="num">${toDev(st.kala)}°</td><td class="num">${toDev(sep.toFixed(1))}°</td><td><span class="pill-status ${cls}">${stTxt}</span></td></tr>`;
+  }).join('');
 }
 
-function renderSankalpa(calc) {
-  let el = document.getElementById('sankalpa-text');
-  if (!el) return;
-  let kaliYr = Math.floor((calc.ahargana / MAHAYUGA_DAYS) * 4320000);
-  let samvat = SAMVATSARAS[(kaliYr + 11) % 60];
-  let shaka = kaliYr - 3179;
-  let vikrama = kaliYr - 3044;
-  el.textContent = `ॐ तत्सत् श्रीब्रह्मणो द्वितीयपरार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे (कल्यब्द ${toDev(kaliYr)}, विक्रम संवत् ${toDev(vikrama)}, शक संवत् ${toDev(shaka)}) ${samvat} नाम संवत्सरे श्रीसूर्ये ${calc.ayana}े ${RITUS[calc.rituIdx]} ऋतौ ${MONTHS_LUNAR[calc.lunarMonthIdx]} मासे ${calc.paksha}े ${TITHIS[calc.tithiIdx]} तिथौ ${VARAS[calc.varaIdx]}े ${NAKSHATRAS[calc.nakIdx]} नक्षत्रे ${YOGAS[calc.yogaIdx]} योगे ${calc.karanaName} करणे ${fmtRashi(calc.lagnaDisp)} लग्ने ${state.cityName} क्षेत्रे शुभसङ्कल्पः।`;
+function openKosha(id) {
+  let p = state.lastCalc.planets.find(x => x.id === id); if (!p) return;
+  focusId = id; targetCam.r = 5.5;
+  document.getElementById('hud-focus').style.display = 'inline-flex';
+  document.getElementById('hud-focus').textContent = `केन्द्र: ${p.name} ✕`;
+  document.getElementById('kd-title').textContent = p.name;
+  document.getElementById('kd-sub').textContent = `${fmtRashi(p.displayLon)} • ${p.gati.l}`;
+  document.getElementById('kd-body').innerHTML = `<div class="gd-shloka"><div class="gd-shloka-sa">${p.shloka}</div></div><div>स्पष्ट: <strong>${fmtDMS(p.displayLon)}</strong> • गति: <strong>${toDev(p.speed.toFixed(3))}°/दि</strong></div>`;
+  document.getElementById('kosha-drawer').classList.add('open');
 }
-
-// ======================== INTERACTIVE CONTROLS ========================
-function setCalcMode(m) {
-  state.mode = m;
-  ['ss','bija','drik'].forEach(k => {
-    let b = document.getElementById('mode-' + k);
-    if (b) b.classList.toggle('active', k === m);
-  });
-  recalcAndRender();
+function openTaraKosha(id) {
+  let st = STARS_DATA.find(x => x.id === id); if (!st) return;
+  document.getElementById('kd-title').textContent = st.name;
+  document.getElementById('kd-sub').textContent = `सूर्यसिद्धान्त अध्याय ${st.ref}`;
+  document.getElementById('kd-body').innerHTML = `<div>ध्रुवक: <strong>${fmtRashi(st.lon)}</strong> • विक्षेप: <strong>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उत्तर':'दक्षिण'}</strong></div><div>कालांश: <strong>${toDev(st.kala)}°</strong> • स्वभाव: <strong>${st.sadodita?'सदोदित':'उदयास्तशील'}</strong></div>`;
+  document.getElementById('kosha-drawer').classList.add('open');
 }
-
-function setZodiacFrame(f) {
-  state.frame = f;
-  document.getElementById('btn-nirayana').classList.toggle('btn-active', f === 'nirayana');
-  document.getElementById('btn-sayana').classList.toggle('btn-active', f === 'sayana');
-  recalcAndRender();
+function initDrag() {
+  let box = document.getElementById('kosha-drawer'), hdr = document.getElementById('kosha-drag');
+  let dg = false, sx = 0, sy = 0, ol = 0, ot = 0;
+  hdr.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dg = true; let r = box.getBoundingClientRect(); ol = r.left; ot = r.top; sx = e.clientX; sy = e.clientY; box.style.left = ol+'px'; box.style.top = ot+'px'; box.style.right = 'auto'; });
+  window.addEventListener('pointermove', e => { if (!dg) return; box.style.left = Math.max(8, Math.min(window.innerWidth-box.offsetWidth-8, ol+(e.clientX-sx)))+'px'; box.style.top = Math.max(8, Math.min(window.innerHeight-60, ot+(e.clientY-sy)))+'px'; });
+  window.addEventListener('pointerup', () => dg = false);
 }
-
-function onDateTimeChange() {
-  state.dateStr = document.getElementById('inp-date').value;
-  state.timeStr = document.getElementById('inp-time').value;
-  recalcAndRender();
+function clearFocus() { focusId = null; document.getElementById('hud-focus').style.display = 'none'; targetCam.r = 17.5; }
+function setCalcMode(m) { state.mode = m; ['ss','bija','drik'].forEach(k => document.getElementById('mode-'+k).classList.toggle('active', k===m)); recalcAndRender(); }
+function setZodiacFrame(f) { state.frame = f; document.getElementById('btn-nirayana').classList.toggle('btn-active', f==='nirayana'); document.getElementById('btn-sayana').classList.toggle('btn-active', f==='sayana'); document.getElementById('lbl-coord-sys').textContent = f==='sayana'?'सायन':'निरयण'; recalcAndRender(); }
+function setCameraPreset(p) {
+  clearFocus();
+  ['full','horizon','pole','ecliptic'].forEach(k => { let b = document.getElementById('cam-'+k); if (b) b.classList.toggle('btn-active', k===p); });
+  targetCam = p==='horizon'?{th:0.1,ph:1.5,r:15}:p==='pole'?{th:0,ph:0.18,r:16.5}:p==='ecliptic'?{th:1.57,ph:1.15,r:15}:{th:0.72,ph:1.12,r:17.5};
 }
-
-function syncRelFromSlider(val) {
-  state.relDays = Number(val) || 0;
-  let num = document.getElementById('num-rel-days');
-  if (num) num.value = state.relDays;
-  document.getElementById('lbl-rel-days').textContent = toDev(state.relDays) + ' दिन';
-  recalcAndRender();
-}
-
-function syncRelFromNumber(val) {
-  state.relDays = Number(val) || 0;
-  let sld = document.getElementById('sld-rel-days');
-  if (sld) sld.value = Math.max(-365, Math.min(1095, state.relDays));
-  document.getElementById('lbl-rel-days').textContent = toDev(state.relDays) + ' दिन';
-  recalcAndRender();
-}
-
-function jumpToNow() {
-  if (state.playing) {
-    state.playing = false;
-    state.flowDir = 1;
-    syncPlaybackUI();
-  }
-  let now = new Date();
-  let y = now.getFullYear();
-  let m = String(now.getMonth() + 1).padStart(2, '0');
-  let d = String(now.getDate()).padStart(2, '0');
-  let hh = String(now.getHours()).padStart(2, '0');
-  let mm = String(now.getMinutes()).padStart(2, '0');
-  state.dateStr = `${y}-${m}-${d}`;
-  state.timeStr = `${hh}:${mm}`;
-  state.relDays = 0;
-  document.getElementById('inp-date').value = state.dateStr;
-  document.getElementById('inp-time').value = state.timeStr;
-  document.getElementById('sld-rel-days').value = 0;
-  document.getElementById('num-rel-days').value = 0;
-  document.getElementById('lbl-rel-days').textContent = '० दिन';
-  recalcAndRender();
-}
-
-function jumpToKaliyuga() {
-  // 3102 BCE Feb 18 midnight Ujjain -> Ahargana = 0
-  state.dateStr = '-003101-02-18';
-  // HTML date inputs only accept 4-digit positive years cleanly in all browsers, so use 2026-01-01 + relDays offset!
-  let baseJD = dateToJD(2026, 1, 1, 0 - getTzOffsetHours(UJJAIN_LON));
-  let offset = Math.round(JD_KALI_EPOCH - baseJD);
-  document.getElementById('inp-date').value = '2026-01-01';
-  document.getElementById('inp-time').value = '00:00';
-  state.lat = 23.18; state.lon = UJJAIN_LON; state.cityName = 'उज्जयिनी (कलियुग आरम्भ)';
-  document.getElementById('inp-lat').value = state.lat;
-  document.getElementById('inp-lon').value = state.lon.toFixed(2);
-  state.relDays = JD_KALI_EPOCH - dateToJD(2026, 1, 1, 0 - getTzOffsetHours(state.lon));
-  document.getElementById('num-rel-days').value = Math.round(state.relDays);
-  document.getElementById('lbl-rel-days').textContent = toDev(Math.round(state.relDays)) + ' दिन';
-  recalcAndRender();
-}
-
-function onLocationChange() {
-  let lat = parseFloat(document.getElementById('inp-lat').value);
-  let lon = parseFloat(document.getElementById('inp-lon').value);
-  if (isNaN(lat) || isNaN(lon)) return;
-  state.lat = Math.max(-89.99, Math.min(89.99, lat));
-  state.lon = Math.max(-180, Math.min(180, lon));
-  state.cityName = 'चयनित वेधशाला';
-  recalcAndRender();
-}
-
-function setCityPreset(lat, lon, name) {
-  state.lat = lat; state.lon = lon; state.cityName = name;
-  document.getElementById('inp-lat').value = lat;
-  document.getElementById('inp-lon').value = lon;
-  recalcAndRender();
-}
-
-function focusOnPlanet(id) {
-  if (!planetMeshes[id]) return;
-  focusPlanetId = id;
-  targetCam.r = Math.min(targetCam.r, 5.2);
-  if (targetCam.r < 3.0) targetCam.r = 4.2;
-  let chip = document.getElementById('hud-focus');
-  if (chip) {
-    chip.style.display = 'inline-flex';
-    chip.textContent = 'केन्द्र: ' + planetMeshes[id].name + ' ✕';
-  }
-}
-
-function clearPlanetFocus() {
-  focusPlanetId = null;
-  let chip = document.getElementById('hud-focus');
-  if (chip) chip.style.display = 'none';
-  if (targetCam.r < 12) targetCam.r = 16.5;
-}
-
-function setCameraPreset(preset) {
-  clearPlanetFocus();
-  state.camPreset = preset;
-  ['full','horizon','pole','ecliptic'].forEach(k => {
-    let b = document.getElementById('cam-' + k);
-    if (b) b.classList.toggle('btn-active', k === preset);
-  });
-  if (preset === 'full') targetCam = { theta: 0.72, phi: 1.12, r: 17.5 };
-  if (preset === 'horizon') targetCam = { theta: 0.1, phi: 1.52, r: 15.5 };
-  if (preset === 'pole') targetCam = { theta: 0.0, phi: 0.18, r: 16.5 };
-  if (preset === 'ecliptic') targetCam = { theta: 1.57, phi: 1.15, r: 15.0 };
-}
-
-function resetCameraView() { setCameraPreset('full'); }
-
-function syncPlaybackUI() {
-  let playBtn = document.getElementById('btn-play');
-  let revBtn = document.getElementById('btn-rev-play');
-  let playSvg = document.getElementById('play-icon-svg');
-  let hudDtWrap = document.getElementById('hud-datetime');
-  let isFwdPlaying = state.playing && state.flowDir > 0;
-  let isRevPlaying = state.playing && state.flowDir < 0;
-
-  if (playBtn) {
-    playBtn.classList.toggle('is-playing', isFwdPlaying);
-    playBtn.title = state.playing ? 'रोक्नुहोस् (पज)' : 'अगाडि चलाउनुहोस् (प्ले)';
-    playBtn.setAttribute('aria-label', playBtn.title);
-  }
-  if (revBtn) {
-    revBtn.classList.toggle('is-playing', isRevPlaying);
-    revBtn.title = isRevPlaying ? 'रोक्नुहोस् (पज)' : 'पछाडि चलाउनुहोस्';
-    revBtn.setAttribute('aria-label', revBtn.title);
-  }
-  if (playSvg) {
-    playSvg.innerHTML = state.playing
-      ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/>'
-      : '<polygon points="7,4.5 20,12 7,19.5"/>';
-  }
-  if (hudDtWrap) {
-    hudDtWrap.classList.toggle('is-playing', !!state.playing);
-    hudDtWrap.classList.toggle('is-backward', isRevPlaying);
-  }
-}
-
-function togglePlay() {
-  if (state.playing) {
-    state.playing = false;
-  } else {
-    state.flowDir = 1;
-    state.playing = true;
-    lastAnimTime = performance.now();
-  }
-  syncPlaybackUI();
-}
-
-function toggleReversePlay() {
-  if (state.playing && state.flowDir < 0) {
-    state.playing = false;
-  } else {
-    state.flowDir = -1;
-    state.playing = true;
-    lastAnimTime = performance.now();
-  }
-  syncPlaybackUI();
-}
-
-function stepTime(dir) {
-  state.relDays += dir * state.flowRateDaysPerSec;
-  let sld = document.getElementById('sld-rel-days');
-  let num = document.getElementById('num-rel-days');
-  let lblRel = document.getElementById('lbl-rel-days');
-  let dispRel = Math.round(state.relDays * 100) / 100;
-  if (sld) sld.value = Math.max(-365, Math.min(1095, Math.round(state.relDays)));
-  if (num) num.value = dispRel;
-  if (lblRel) lblRel.textContent = toDev(dispRel.toFixed(2)) + ' दिन';
-  recalcAndRender();
-}
-
-function setFlowSpeed(val) {
-  let num = Number(val);
-  if (!isNaN(num) && num > 0) state.flowRateDaysPerSec = num;
-}
-
-function resizeThreeViewport() {
-  let well = document.getElementById('canvas-well');
-  if (!well || !renderer || !camera) return;
-  let w = well.clientWidth, h = well.clientHeight;
-  if (w > 0 && h > 0) {
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h, false);
-  }
-}
-
-function syncFullscreenUI() {
-  let vp = document.getElementById('golayantra-viewport');
-  let btn = document.getElementById('btn-fullscreen');
-  let lbl = document.getElementById('fullscreen-label');
-  let isNative = document.fullscreenElement === vp || document.webkitFullscreenElement === vp;
-  let isActive = isNative || (vp && vp.classList.contains('is-expanded'));
-  if (btn) {
-    btn.classList.toggle('btn-active', !!isActive);
-    btn.title = isActive ? 'फुल स्क्रीनबाट बाहिर आउनुहोस्' : 'फुल स्क्रीन';
-    btn.setAttribute('aria-label', btn.title);
-  }
-  if (lbl) lbl.textContent = isActive ? '✕' : '⛶';
-  setTimeout(resizeThreeViewport, 50);
-  setTimeout(resizeThreeViewport, 200);
-}
-
+function toggleLayer(n, on) { state.layers[n] = on; const m = {earth:lyrEarth,meridian:lyrMeridian,equator:lyrEquator,ecliptic:lyrEcliptic,horizon:lyrHorizon,stars:lyrStars,orbits:lyrOrbits,epicycles:lyrEpicycles}; if(m[n]) m[n].visible = on; }
+function setTaraFilter(f) { state.taraFilter = f; ['all','nakshatra','major','sadodita'].forEach(k => document.getElementById('tf-'+k).classList.toggle('btn-active', k===f)); recalcAndRender(); }
+function syncRel(v) { state.relDays = Number(v)||0; document.getElementById('lbl-rel-days').textContent = toDev(state.relDays) + ' दिन'; recalcAndRender(); }
+function onDateTimeChange() { recalcAndRender(); }
+function onLocationChange() { state.lat = Number(document.getElementById('inp-lat').value)||27.72; state.lon = Number(document.getElementById('inp-lon').value)||85.32; state.cityName = 'चयनित स्थान'; recalcAndRender(); }
+function setCityPreset(la, lo, name, tz) { state.lat=la; state.lon=lo; state.cityName=name; state.tz=tz; document.getElementById('inp-lat').value=la; document.getElementById('inp-lon').value=lo; recalcAndRender(); }
+function togglePlay() { state.playing = !state.playing; document.getElementById('btn-play').textContent = state.playing ? '⏸ रोक्नुहोस्' : '▶ चलाउनुहोस्'; }
+function stepTime(d) { syncRel(state.relDays + d * state.flowRateDaysPerSec); }
+function jumpToNow() { let n = new Date(); document.getElementById('inp-date').value = n.toISOString().slice(0,10); document.getElementById('inp-time').value = n.toTimeString().slice(0,5); syncRel(0); }
+function jumpToKaliyuga() { setCityPreset(23.18, UJJAIN_LON, 'उज्जयिनी (कलियुग आरम्भ)', 5.5); document.getElementById('inp-date').value = '2026-01-01'; document.getElementById('inp-time').value = '00:00'; state.relDays = JD_KALI_EPOCH - dateToJD(2026,1,1,-5.5); recalcAndRender(); }
+function jumpToNextEclipse(t) { for(let i=1;i<400;i+=0.5){ let c=computeAll(state.lastCalc.jd+i,state.lat,state.lon,state.mode,state.frame); if(Math.abs(norm180(c.elong-(t==='lunar'?180:0)))<6 && Math.abs(c.moonLat)<1.1){ syncRel(state.relDays+i); break; } } }
 function toggleFullscreen() {
   let vp = document.getElementById('golayantra-viewport');
-  if (!vp) return;
-  let isNative = document.fullscreenElement === vp || document.webkitFullscreenElement === vp;
-  let isExpanded = vp.classList.contains('is-expanded');
-
-  if (isNative) {
-    if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    return;
-  }
-  if (isExpanded) {
-    vp.classList.remove('is-expanded');
-    syncFullscreenUI();
-    return;
-  }
-  if (vp.requestFullscreen) {
-    let settled = false;
-    const activateFallback = () => {
-      if (settled) return;
-      settled = true;
-      if (document.fullscreenElement !== vp) {
-        vp.classList.add('is-expanded');
-      }
-      syncFullscreenUI();
-    };
-    try {
-      const p = vp.requestFullscreen();
-      if (p && typeof p.then === 'function') {
-        p.then(activateFallback).catch(activateFallback);
-        setTimeout(activateFallback, 250);
-      } else {
-        setTimeout(activateFallback, 100);
-      }
-    } catch (_) {
-      activateFallback();
-    }
-  } else if (vp.webkitRequestFullscreen) {
-    try { vp.webkitRequestFullscreen(); } catch (_) { vp.classList.add('is-expanded'); }
-    setTimeout(() => {
-      if (document.webkitFullscreenElement !== vp) vp.classList.add('is-expanded');
-      syncFullscreenUI();
-    }, 150);
-  } else {
-    vp.classList.add('is-expanded');
-    syncFullscreenUI();
-  }
+  let on = vp.classList.toggle('is-expanded');
+  let btn = document.getElementById('btn-fullscreen');
+  if (btn) { btn.textContent = on ? '✕' : '⛶'; btn.title = on ? 'बन्द गर्नुहोस्' : 'फुलस्क्रीन'; }
+  setTimeout(() => {
+    let well = document.getElementById('canvas-well');
+    camera.aspect = well.clientWidth / well.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(well.clientWidth, well.clientHeight, false);
+  }, 60);
 }
+function copySankalpa() { navigator.clipboard && navigator.clipboard.writeText(document.getElementById('sankalpa-text').textContent); }
 
-document.addEventListener('fullscreenchange', syncFullscreenUI);
-document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    let vp = document.getElementById('golayantra-viewport');
-    if (vp && vp.classList.contains('is-expanded')) {
-      vp.classList.remove('is-expanded');
-      syncFullscreenUI();
-    }
-  }
-});
-
-function toggleFlowDir() {
-  state.flowDir = state.flowDir === 1 ? -1 : 1;
-  let btn = document.getElementById('btn-flow-dir');
-  let lbl = document.getElementById('flow-dir-label');
-  if (btn) btn.classList.toggle('btn-active', state.flowDir < 0);
-  if (lbl) lbl.textContent = state.flowDir < 0 ? '◂ पछाडि' : 'अगाडि ▸';
-  let hudDtWrap = document.getElementById('hud-datetime');
-  if (hudDtWrap) hudDtWrap.classList.toggle('is-backward', state.flowDir < 0);
-}
-
-function toggleLayer(name, on) {
-  state.layers[name] = on;
-  const map = { earth:lyrEarth, meridian:lyrMeridian, equator:lyrEquator, ecliptic:lyrEcliptic, horizon:lyrHorizon, stars:lyrStars, orbits:lyrOrbits, epicycles:lyrEpicycles };
-  if (map[name]) map[name].visible = on;
-  persistState();
-}
-
-function jumpToNextEclipse(type) {
-  let jd = state.lastCalc ? state.lastCalc.jd : 2461394.5;
-  for (let i = 1; i < 420; i++) {
-    let c = computeAll(jd + i, state.lat, state.lon, state.mode, state.frame);
-    let ang = type === 'solar' ? Math.abs(norm180(c.moon.nirayana - c.sun.nirayana)) : Math.abs(norm180(c.moon.nirayana - (c.sun.nirayana + 180)));
-    if (ang < 7.5 && Math.abs(c.moonLat) < 1.05) {
-      // Fine step in hours
-      for (let h = -18; h <= 18; h++) {
-        let cf = computeAll(jd + i + h/24, state.lat, state.lon, state.mode, state.frame);
-        let a2 = type === 'solar' ? Math.abs(norm180(cf.moon.nirayana - cf.sun.nirayana)) : Math.abs(norm180(cf.moon.nirayana - (cf.sun.nirayana + 180)));
-        if (a2 < 0.7) {
-          state.relDays += i + h/24;
-          document.getElementById('num-rel-days').value = Math.round(state.relDays);
-          document.getElementById('lbl-rel-days').textContent = toDev(Math.round(state.relDays)) + ' दिन';
-          recalcAndRender();
-          return;
-        }
-      }
-    }
-  }
-}
-
-function copySankalpa() {
-  let txt = document.getElementById('sankalpa-text').textContent;
-  let st = document.getElementById('copy-status');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => { if (st) st.textContent = 'सङ्कल्प पाठ प्रतिलिपि गरियो।'; });
-  } else if (st) {
-    st.textContent = 'कृपया माथिको सङ्कल्प पाठ चयन गरी प्रतिलिपि गर्नुहोस्।';
-  }
-}
-
-function resetAllDefaults() {
-  state.mode = 'ss';
-  state.frame = 'nirayana';
-  state.lat = 27.72; state.lon = 85.32; state.cityName = 'काठमाडौँ';
-  document.getElementById('inp-lat').value = 27.72;
-  document.getElementById('inp-lon').value = 85.32;
-  setCalcMode('ss');
-  setZodiacFrame('nirayana');
-  jumpToNow();
-}
-
-// ======================== STATE PERSISTENCE & BOOT ========================
-async function persistState() {
-  if (!window.notebookAppApi || !window.notebookAppApi.setAppState) return;
-  try {
-    await window.notebookAppApi.setAppState({
-      mode: state.mode, frame: state.frame,
-      dateStr: state.dateStr, timeStr: state.timeStr, relDays: state.relDays,
-      lat: state.lat, lon: state.lon, cityName: state.cityName,
-      layers: state.layers
-    });
-  } catch (e) {}
-}
-
-async function bootApp() {
-  if (typeof lucide !== 'undefined') lucide.createIcons();
-  initThree();
-  jumpToNow();
-  if (window.notebookAppApi && window.notebookAppApi.getAppState) {
-    try {
-      const saved = await window.notebookAppApi.getAppState();
-      if (saved && typeof saved === 'object') {
-        if (saved.mode) state.mode = saved.mode;
-        if (saved.frame) state.frame = saved.frame;
-        if (typeof saved.lat === 'number') { state.lat = saved.lat; document.getElementById('inp-lat').value = saved.lat; }
-        if (typeof saved.lon === 'number') { state.lon = saved.lon; document.getElementById('inp-lon').value = saved.lon; }
-        if (saved.cityName) state.cityName = saved.cityName;
-        if (saved.dateStr) { state.dateStr = saved.dateStr; document.getElementById('inp-date').value = saved.dateStr; }
-        if (saved.timeStr) { state.timeStr = saved.timeStr; document.getElementById('inp-time').value = saved.timeStr; }
-        if (typeof saved.relDays === 'number') {
-          state.relDays = saved.relDays;
-          document.getElementById('num-rel-days').value = Math.round(saved.relDays);
-          document.getElementById('sld-rel-days').value = Math.max(-365, Math.min(1095, Math.round(saved.relDays)));
-          document.getElementById('lbl-rel-days').textContent = toDev(Math.round(saved.relDays)) + ' दिन';
-        }
-        if (saved.layers) {
-          Object.keys(saved.layers).forEach(k => {
-            let chk = document.getElementById('lyr-' + k);
-            if (chk) { chk.checked = !!saved.layers[k]; toggleLayer(k, !!saved.layers[k]); }
-          });
-        }
-        setCalcMode(state.mode);
-        setZodiacFrame(state.frame);
-      }
-    } catch (e) {}
-  }
-  recalcAndRender(false);
-  if (window.notebookAppApi && window.notebookAppApi.notifyAppReady) {
-    window.notebookAppApi.notifyAppReady();
-  }
-}
-
-window.addEventListener('DOMContentLoaded', bootApp);
+window.addEventListener('DOMContentLoaded', () => { initThree(); initDrag(); jumpToNow(); });
 </script>
 </body>
 </html>
