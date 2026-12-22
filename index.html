@@ -74,7 +74,19 @@ body {
 .progress-fill { height: 100%; background: var(--primary); }
 
 /* Main Workspace */
-.observatory-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
+.observatory-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(275px, 320px); gap: 0.75rem; align-items: stretch; }
+.yantras-stack { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.yantra-card {
+  background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg);
+  padding: 0.65rem 0.75rem; display: flex; flex-direction: column; gap: 0.38rem; flex: 1 1 0; min-width: 0;
+}
+.yantra-card .section-head { margin-bottom: 0.1rem; padding-bottom: 0.3rem; }
+.yantra-card .section-head h2 { font-size: 0.94rem; line-height: 1.25; }
+.yantra-card .coord-label { font-size: 0.74rem; }
+.yantra-card .svg-well { padding: 0.3rem; margin-bottom: 0; }
+.yantra-card .svg-well svg { max-width: 240px; max-height: 112px; width: 100%; height: auto; }
+.yantra-card .well { padding: 0.42rem 0.58rem; font-size: 0.8rem; line-height: 1.4; }
+.yantra-card .btn { font-size: 0.74rem; padding: 0.24rem 0.52rem; }
 .control-ribbon {
   background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg);
   padding: 0.5rem 0.65rem; display: flex; flex-direction: column; gap: 0.45rem;
@@ -117,6 +129,7 @@ body {
 .ribbon-meta { font-size: 0.71rem; color: var(--on-surface-variant); white-space: nowrap; }
 .ribbon-meta strong { color: var(--primary); }
 .viewport-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--rounded-lg); overflow: hidden; display: flex; flex-direction: column; }
+.viewport-card #canvas-well { flex: 1 1 auto; }
 .viewport-card.is-expanded { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 90; border-radius: 0; border: none; }
 .viewport-card.is-expanded #canvas-well { flex: 1 1 auto; height: auto; min-height: 0; }
 .viewport-toolbar, .playback-bar, .layer-bar {
@@ -356,6 +369,25 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
         <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('epicycles',this.checked)"> वक्र पाश</label>
       </div>
     </div>
+
+    <aside class="yantras-stack" aria-label="खगोलीय यन्त्रहरू">
+      <div class="yantra-card">
+        <div class="section-head"><h2>ग्रहण परिलेख</h2><span class="coord-label" id="eclipse-lbl">—</span></div>
+        <div class="svg-well" id="parilekha-svg-wrap"></div>
+        <div class="well" id="eclipse-info">—</div>
+        <div class="btn-row"><button type="button" class="btn" onclick="jumpToNextEclipse('solar')">आगामी सूर्यग्रहण</button><button type="button" class="btn" onclick="jumpToNextEclipse('lunar')">आगामी चन्द्रग्रहण</button></div>
+      </div>
+      <div class="yantra-card">
+        <div class="section-head"><h2>चन्द्रशृङ्गोन्नति र उदयास्त</h2><span class="coord-label" id="shringa-lbl">—</span></div>
+        <div class="svg-well" id="shringa-svg-wrap"></div>
+        <div class="well" id="udayasta-box">—</div>
+      </div>
+      <div class="yantra-card">
+        <div class="section-head"><h2>१२ अङ्गुल शङ्कु–छाया यन्त्र</h2><span class="coord-label">त्रिप्रश्नाधिकार</span></div>
+        <div class="svg-well" id="shanku-svg-wrap"></div>
+        <div class="well" id="yantras-box">—</div>
+      </div>
+    </aside>
   </section>
 
   <section class="panel">
@@ -385,25 +417,6 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
     <div class="panel">
       <div class="section-head"><h2>बार्हस्पत्य संवत्सर, अयन र संस्कार विवरण</h2><span class="coord-label">अध्याय १.५५ र १४.२</span></div>
       <div class="well" id="panchanga-detail-box"></div>
-    </div>
-  </section>
-
-  <section class="three-col">
-    <div class="panel">
-      <div class="section-head"><h2>ग्रहण परिलेख</h2><span class="coord-label" id="eclipse-lbl">—</span></div>
-      <div class="svg-well" id="parilekha-svg-wrap"></div>
-      <div class="well" id="eclipse-info" style="margin-bottom:0.5rem;">—</div>
-      <div class="btn-row"><button type="button" class="btn" onclick="jumpToNextEclipse('solar')">आगामी सूर्यग्रहण</button><button type="button" class="btn" onclick="jumpToNextEclipse('lunar')">आगामी चन्द्रग्रहण</button></div>
-    </div>
-    <div class="panel">
-      <div class="section-head"><h2>चन्द्रशृङ्गोन्नति र उदयास्त</h2><span class="coord-label" id="shringa-lbl">—</span></div>
-      <div class="svg-well" id="shringa-svg-wrap"></div>
-      <div class="well" id="udayasta-box">—</div>
-    </div>
-    <div class="panel">
-      <div class="section-head"><h2>१२ अङ्गुल शङ्कु–छाया यन्त्र</h2><span class="coord-label">त्रिप्रश्नाधिकार</span></div>
-      <div class="svg-well" id="shanku-svg-wrap"></div>
-      <div class="well" id="yantras-box">—</div>
     </div>
   </section>
 
