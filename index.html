@@ -35,15 +35,16 @@
   --rounded-full: 999px;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; max-width: 100%; }
 body {
   background: radial-gradient(circle at 20% 0%, #111d38 0%, var(--bg) 60%);
   color: var(--on-surface);
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.55;
-  overflow-x: hidden;
 }
 .page-shell { max-width: 1440px; margin: 0 auto; padding: 1rem 1.25rem 3rem; display: grid; gap: 1rem; }
+.page-shell > *, .observatory-grid > *, .two-col > *, .three-col > *, .panel, .viewport-card { min-width: 0; }
 
 /* Header */
 .hero-header {
