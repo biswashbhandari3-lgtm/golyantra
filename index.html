@@ -348,14 +348,19 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
         </div>
       </div>
       <div class="playback-bar">
-        <button type="button" class="btn" onclick="stepTime(-1)">⏮ पछाडि</button>
-        <button type="button" class="btn btn-primary" id="btn-play" onclick="togglePlay()">▶ चलाउनुहोस्</button>
-        <button type="button" class="btn" onclick="stepTime(1)">अगाडि ⏭</button>
-        <select id="sel-flow-speed" class="btn" onchange="state.flowRateDaysPerSec = Number(this.value)">
+        <button type="button" class="btn" id="btn-step-back" onclick="stepTime(-1)" title="एक स्टेप पछाडि">⏮</button>
+        <button type="button" class="btn" id="btn-rev-play" onclick="toggleReversePlay()" title="पछाडि (Backward) लगातार चलाउनुहोस्">◀ उल्टो</button>
+        <button type="button" class="btn btn-primary" id="btn-play" onclick="togglePlay()" title="अगाडि (Forward) चलाउनुहोस् / रोक्नुहोस्">▶ चलाउनुहोस्</button>
+        <button type="button" class="btn" id="btn-step-fwd" onclick="stepTime(1)" title="एक स्टेप अगाडि">⏭</button>
+        <button type="button" class="btn" id="btn-now-bar" onclick="jumpToNow()" title="वर्तमान समयमा आउनुहोस्">अहिले</button>
+        <select id="sel-flow-speed" class="btn" onchange="state.flowRateDaysPerSec = Number(this.value)" title="ग्रहहरूको गति / समय प्रवाह दर">
+          <option value="0.00001157407">वास्तविक गति (१:१)</option>
           <option value="0.00069444">१ मिनेट/से.</option>
           <option value="0.04166667" selected>१ घण्टा/से.</option>
           <option value="1">१ दिन/से.</option>
+          <option value="7">७ दिन/से.</option>
           <option value="15">१५ दिन/से.</option>
+          <option value="30">३० दिन/से.</option>
         </select>
       </div>
       <div class="layer-bar">
@@ -562,7 +567,7 @@ const STARS_DATA = [
 const state = {
   mode: 'bija', frame: 'nirayana', relDays: 0,
   lat: 27.72, lon: 85.32, tz: 5.75, cityName: 'काठमाडौँ',
-  playing: false, flowRateDaysPerSec: 1 / 24, taraFilter: 'all',
+  playing: false, flowDir: 1, flowRateDaysPerSec: 1 / 24, taraFilter: 'all',
   layers: { earth:true, meridian:true, equator:true, ecliptic:true, horizon:true, stars:true, orbits:true, epicycles:true },
   lastCalc: null
 };
@@ -1023,9 +1028,9 @@ function animate(now = 0) {
   requestAnimationFrame(animate);
   let dt = lastTime === null ? 0 : Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
   if (state.playing && dt > 0) {
-    state.relDays += state.flowRateDaysPerSec * dt;
-    document.getElementById('sld-rel-days').value = Math.round(state.relDays);
-    document.getElementById('lbl-rel-days').textContent = toDev(state.relDays.toFixed(2)) + ' दिन';
+    state.relDays += state.flowDir * state.flowRateDaysPerSec * dt;
+    document.getElementById('sld-rel-days').value = Math.max(-365, Math.min(1095, Math.round(state.relDays)));
+    document.getElementById('lbl-rel-days').textContent = toDev(state.relDays.toFixed(state.flowRateDaysPerSec < 0.001 ? 4 : 2)) + ' दिन';
     recalcAndRender();
   }
   ['sun','mercury','venus','mars','jupiter','saturn','moon'].forEach(id => {
@@ -1191,9 +1196,41 @@ function syncRel(v) { state.relDays = Number(v)||0; document.getElementById('lbl
 function onDateTimeChange() { recalcAndRender(); }
 function onLocationChange() { state.lat = Number(document.getElementById('inp-lat').value)||27.72; state.lon = Number(document.getElementById('inp-lon').value)||85.32; state.cityName = 'चयनित स्थान'; document.querySelectorAll('[data-city]').forEach(b => b.classList.remove('active')); recalcAndRender(); }
 function setCityPreset(la, lo, name, tz) { state.lat=la; state.lon=lo; state.cityName=name; state.tz=tz; document.getElementById('inp-lat').value=la; document.getElementById('inp-lon').value=lo; document.querySelectorAll('[data-city]').forEach(b => b.classList.toggle('active', b.getAttribute('data-city') === name)); recalcAndRender(); }
-function togglePlay() { state.playing = !state.playing; document.getElementById('btn-play').textContent = state.playing ? '⏸ रोक्नुहोस्' : '▶ चलाउनुहोस्'; }
-function stepTime(d) { syncRel(state.relDays + d * state.flowRateDaysPerSec); }
-function jumpToNow() { let n = new Date(); document.getElementById('inp-date').value = n.toISOString().slice(0,10); document.getElementById('inp-time').value = n.toTimeString().slice(0,5); syncRel(0); }
+function syncPlaybackButtons() {
+  let playBtn = document.getElementById('btn-play');
+  let revBtn = document.getElementById('btn-rev-play');
+  if (playBtn) {
+    playBtn.textContent = (state.playing && state.flowDir > 0) ? '⏸ रोक्नुहोस्' : '▶ चलाउनुहोस्';
+    playBtn.classList.toggle('btn-active', state.playing && state.flowDir > 0);
+  }
+  if (revBtn) {
+    revBtn.textContent = (state.playing && state.flowDir < 0) ? '⏸ रोक्नुहोस्' : '◀ उल्टो';
+    revBtn.classList.toggle('btn-active', state.playing && state.flowDir < 0);
+  }
+}
+function togglePlay() {
+  if (state.playing && state.flowDir > 0) { state.playing = false; }
+  else { state.flowDir = 1; state.playing = true; lastTime = performance.now(); }
+  syncPlaybackButtons();
+}
+function toggleReversePlay() {
+  if (state.playing && state.flowDir < 0) { state.playing = false; }
+  else { state.flowDir = -1; state.playing = true; lastTime = performance.now(); }
+  syncPlaybackButtons();
+}
+function stepTime(d) {
+  let step = state.flowRateDaysPerSec < 0.001 ? (1 / 1440) : state.flowRateDaysPerSec;
+  syncRel(Math.round((state.relDays + d * step) * 10000) / 10000);
+}
+function jumpToNow() {
+  state.playing = false; state.flowDir = 1; syncPlaybackButtons();
+  let n = new Date();
+  let y = n.getFullYear(), m = String(n.getMonth() + 1).padStart(2, '0'), d = String(n.getDate()).padStart(2, '0');
+  let hh = String(n.getHours()).padStart(2, '0'), mm = String(n.getMinutes()).padStart(2, '0');
+  document.getElementById('inp-date').value = `${y}-${m}-${d}`;
+  document.getElementById('inp-time').value = `${hh}:${mm}`;
+  syncRel(0);
+}
 function jumpToKaliyuga() { setCityPreset(23.18, UJJAIN_LON, 'उज्जयिनी (कलियुग आरम्भ)', 5.5); document.getElementById('inp-date').value = '2026-01-01'; document.getElementById('inp-time').value = '00:00'; state.relDays = JD_KALI_EPOCH - dateToJD(2026,1,1,-5.5); recalcAndRender(); }
 function jumpToNextEclipse(t) { for(let i=1;i<400;i+=0.5){ let c=computeAll(state.lastCalc.jd+i,state.lat,state.lon,state.mode,state.frame); if(Math.abs(norm180(c.elong-(t==='lunar'?180:0)))<6 && Math.abs(c.moonLat)<1.1){ syncRel(state.relDays+i); break; } } }
 function toggleFullscreen() {
