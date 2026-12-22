@@ -476,6 +476,33 @@ const VIJAYADI_SAMVATSARAS = [
   'श्रीमुख','भाव','युवा','धाता','ईश्वर','बहुधान्य','प्रमाथी','विक्रम','वृष','चित्रभानु',
   'सुभानु','तारण','पार्थिव','व्यय','सर्वजित्','सर्वधारी','विरोधी','विकृत','खर','नन्दन'
 ];
+// प्रभवादि क्रम एरे (० = प्रभव ... ५९ = क्षय)
+const SAMVATSARAS = [...VIJAYADI_SAMVATSARAS.slice(34), ...VIJAYADI_SAMVATSARAS.slice(0, 34)];
+
+function computeDualSamvatsara(ahargana, shakaYear, useBeeja) {
+  let jup = SS_PLANETS.find(p => p.id === 'jupiter');
+  let jupRev = jup.bhag + (useBeeja ? jup.bija : 0);
+  let totalJupRevs = (ahargana * jupRev) / MAHAYUGA_DAYS;
+  let completedRevs = Math.floor(totalJupRevs);
+  let currentRasi = Math.floor((totalJupRevs - completedRevs) * 12);
+  let totalRasis = completedRevs * 12 + currentRasi;
+  let vijayadiIdx0 = ((totalRasis % 60) + 60) % 60;
+  let barhaspatyaIdx0 = (vijayadiIdx0 + 26) % 60;
+  let chandraSauraIdx0 = (((shakaYear + 11) % 60) + 60) % 60;
+  let fracRasi = (totalJupRevs - completedRevs) * 12 - currentRasi;
+  let daysPerRasi = MAHAYUGA_DAYS / (jupRev * 12);
+  let daysToNextBarhaspatya = (1 - fracRasi) * daysPerRasi;
+  return {
+    barhaspatya: SAMVATSARAS[barhaspatyaIdx0],
+    barhaspatyaIdx0,
+    vijayadiIdx0,
+    vijayadiNum: vijayadiIdx0 + 1,
+    chandraSaura: SAMVATSARAS[chandraSauraIdx0],
+    chandraSauraIdx0,
+    chandraSauraNum: chandraSauraIdx0 + 1,
+    daysToNextBarhaspatya
+  };
+}
 
 const MAHAYUGA_DAYS = 1577917828;
 const JD_KALI_EPOCH = 588465.289537;
@@ -734,14 +761,13 @@ function computeAll(jd, lat, lon, mode, frame) {
     p.isAsta = p.kalansha > 0 && p.sunSep < p.kalansha;
   });
 
-  let jupBhag = 364220 + (isBija ? -8 : 0);
   let srishtiAhar = SRISHTI_KALI_DAYS + ahargana;
-  let jupTotalRevs = (srishtiAhar * jupBhag) / MAHAYUGA_DAYS;
-  let jupDoneRevs = Math.floor(jupTotalRevs);
-  let jupCurrRasi = Math.floor((jupTotalRevs - jupDoneRevs) * 12);
-  let vijayadiIdx = ((jupDoneRevs * 12 + jupCurrRasi) % 60) + 1;
-  let prabhavadiIdx = ((vijayadiIdx + 25) % 60) + 1;
-  let samvatsara = VIJAYADI_SAMVATSARAS[vijayadiIdx - 1];
+  let kalyabda = Math.floor(ahargana / 365.258756), srishtigata = SRISHTI_KALI_YEARS + kalyabda;
+  let shakaYear = kalyabda - 3179;
+  let samvatData = computeDualSamvatsara(ahargana, shakaYear, isBija);
+  let samvatsara = samvatData.barhaspatya;
+  let vijayadiIdx = samvatData.vijayadiNum;
+  let prabhavadiIdx = samvatData.chandraSauraNum;
 
   let elong = norm360(moon.nirayana - sun.nirayana), tithiIdx = Math.floor(elong / 12);
   let tithiSpeed = Math.max(0.1, moon.speed - sun.speed);
@@ -778,14 +804,13 @@ function computeAll(jd, lat, lon, mode, frame) {
   let sunRA = deg(Math.atan2(Math.sin(rad(sun.sayana))*Math.cos(rad(obliq)), Math.cos(rad(sun.sayana))));
   let sunAlt = deg(Math.asin(Math.max(-1, Math.min(1, Math.sin(rad(lat))*Math.sin(rad(decl)) + Math.cos(rad(lat))*Math.cos(rad(decl))*Math.cos(rad(norm180(lst - sunRA)))))));
   let moonLat = mode === 'drik' ? d0.moonLat : 4.5 * Math.sin(rad(moon.nirayana - rahu.nirayana));
-  let kalyabda = Math.floor(ahargana / 365.258756), srishtigata = SRISHTI_KALI_YEARS + kalyabda;
 
   return {
     jd, ahargana, srishtiAhar, ayan, obliq, planets, sun, moon, rahu, elong, tithiIdx, tithiRemGhati,
     paksha: tithiIdx < 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष', lunarMonthName,
     nakIdx, nakPada, nakRemGhati, yogaIdx, yogaRemGhati, karanaName, karanaRemGhati,
     varaIdx, sunrise, sunset, dayHrs, localHrs, decl, lst, lagnaSay, lagnaDisp, mcDisp,
-    sunAlt, moonLat, kalyabda, srishtigata, samvatsara, vijayadiIdx, prabhavadiIdx, d0
+    sunAlt, moonLat, kalyabda, shakaYear, srishtigata, samvatsara, samvatData, vijayadiIdx, prabhavadiIdx, d0
   };
 }
 
@@ -1054,8 +1079,8 @@ function recalcAndRender() {
   document.getElementById('kpi-tithi-sub').textContent = `शेष ${fmtGhatiPala(c.tithiRemGhati)}`;
   document.getElementById('kpi-tithi-bar').style.width = ((c.elong % 12) / 12 * 100).toFixed(1) + '%';
   document.getElementById('kpi-vara').textContent = VARAS[c.varaIdx];
-  document.getElementById('kpi-vara-sub').textContent = `बार्हस्पत्य: ${c.samvatsara} (वि.${toDev(c.vijayadiIdx)})`;
-  document.getElementById('kpi-prabhava-sub').textContent = `प्रभवादि क्रम: ${toDev(c.prabhavadiIdx)}`;
+  document.getElementById('kpi-vara-sub').textContent = `बार्हस्पत्य: ${c.samvatData.barhaspatya} (विजयादि ${toDev(c.samvatData.vijayadiNum)})`;
+  document.getElementById('kpi-prabhava-sub').textContent = `प्रभवादि: ${c.samvatData.chandraSaura} (${toDev(c.samvatData.chandraSauraNum)})`;
   document.getElementById('kpi-nakshatra').textContent = `${NAKSHATRAS[c.nakIdx]} (${toDev(c.nakPada)})`;
   document.getElementById('kpi-nakshatra-sub').textContent = `${fmtRashi(c.moon.nirayana)} • शेष ${fmtGhatiPala(c.nakRemGhati)}`;
   document.getElementById('kpi-nak-bar').style.width = ((c.moon.nirayana % (360/27)) / (360/27) * 100).toFixed(1) + '%';
@@ -1083,7 +1108,8 @@ function recalcAndRender() {
 
   renderSphutaPanel();
   document.getElementById('panchanga-detail-box').innerHTML = `
-    <div class="step-row"><span>बार्हस्पत्य संवत्सर (बृहस्पति गति)</span><span class="step-val">${c.samvatsara} (वि.${toDev(c.vijayadiIdx)} / प्र.${toDev(c.prabhavadiIdx)})</span></div>
+    <div class="step-row"><span>बार्हस्पत्य संवत्सर (सूर्यसिद्धान्त १.५५)</span><span class="step-val">${c.samvatData.barhaspatya} (विजयादि ${toDev(c.samvatData.vijayadiNum)}) • शेष ${toDev(c.samvatData.daysToNextBarhaspatya.toFixed(1))} दिन</span></div>
+    <div class="step-row"><span>प्रभवादि संवत्सर (शाके ${toDev(c.shakaYear)})</span><span class="step-val">${c.samvatData.chandraSaura} (${toDev(c.samvatData.chandraSauraNum)})</span></div>
     <div class="step-row"><span>सूर्यसिद्धान्तीय अयनांश</span><span class="step-val">${fmtDMS(getAyanamshaSS(c.ahargana))}</span></div>
     <div class="step-row"><span>लाहिरी (चित्रपक्ष) अयनांश</span><span class="step-val">${fmtDMS(getAyanamshaLahiri(c.jd))}</span></div>
     <div class="step-row"><span>सृष्ट्यारम्भ अहर्गण</span><span class="step-val">${fmtNepInt(c.srishtiAhar)} दिन</span></div>`;
