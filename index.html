@@ -1058,8 +1058,7 @@ function animate(now = 0) {
     let show =
       (it.type === 'star' || it.type === 'pole-star') ? (state.layers.stars && state.layers.labels) :
       it.type === 'planet' ? (state.layers.orbits && state.layers.labels) :
-      it.type === 'lagna' ? (state.layers.ecliptic && state.layers.labels) :
-      it.type === 'rashi' ? state.layers.ecliptic : true;
+      (it.type === 'lagna' || it.type === 'rashi') ? (state.layers.ecliptic && state.layers.labels) : true;
     if (!show) { it.el.style.display = 'none'; return; }
     let v = new THREE.Vector3(); it.mesh.getWorldPosition(v); v.project(camera);
     if (v.z < 1 && v.z > -1) {
