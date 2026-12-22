@@ -74,7 +74,48 @@ body {
 .progress-fill { height: 100%; background: var(--primary); }
 
 /* Main Workspace */
-.observatory-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr); gap: 1rem; align-items: start; }
+.observatory-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
+.control-ribbon {
+  background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg);
+  padding: 0.5rem 0.65rem; display: flex; flex-direction: column; gap: 0.45rem;
+}
+.ribbon-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; justify-content: space-between;
+}
+.ribbon-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.seg-group {
+  display: inline-flex; flex-wrap: wrap; background: var(--bg);
+  border: 1px solid var(--outline-variant); border-radius: var(--rounded-full); padding: 2px; gap: 2px;
+}
+.seg-btn {
+  border: none; background: transparent; color: var(--on-surface-variant);
+  padding: 0.24rem 0.6rem; border-radius: var(--rounded-full); font-family: inherit;
+  font-size: 0.73rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.seg-btn:hover { color: var(--on-surface); background: rgba(255,255,255,0.05); }
+.seg-btn.active { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+.chip-btn {
+  border: 1px solid var(--outline-variant); background: var(--bg); color: var(--on-surface-variant);
+  padding: 0.22rem 0.52rem; border-radius: var(--rounded-full); font-family: inherit;
+  font-size: 0.72rem; cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+}
+.chip-btn:hover { border-color: var(--primary); color: #fff; }
+.chip-btn.active { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.mini-field {
+  display: inline-flex; align-items: center; gap: 0.28rem;
+  background: var(--bg); border: 1px solid var(--outline-variant); border-radius: var(--rounded);
+  padding: 0.16rem 0.4rem; font-size: 0.71rem; color: var(--on-surface-variant);
+}
+.mini-field label { white-space: nowrap; color: var(--tertiary); }
+.mini-field input[type="date"], .mini-field input[type="time"], .mini-field input[type="number"] {
+  background: transparent; border: none; color: var(--on-surface);
+  font-family: var(--font-mono); font-size: 0.74rem; padding: 0.12rem 0.1rem; outline: none; min-width: 0;
+}
+.mini-field input[type="number"] { width: 58px; }
+.mini-field input[type="range"] { width: 88px; accent-color: var(--primary); cursor: pointer; }
+.ribbon-meta { font-size: 0.71rem; color: var(--on-surface-variant); white-space: nowrap; }
+.ribbon-meta strong { color: var(--primary); }
 .viewport-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--rounded-lg); overflow: hidden; display: flex; flex-direction: column; }
 .viewport-card.is-expanded { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 90; border-radius: 0; border: none; }
 .viewport-card.is-expanded #canvas-well { flex: 1 1 auto; height: auto; min-height: 0; }
@@ -194,6 +235,13 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
   .hud-overlay { left: 8px; right: 8px; bottom: 8px; }
   .hud-chip { font-size: 0.68rem; padding: 0.18rem 0.42rem; }
   .two-col, .three-col { grid-template-columns: 1fr; }
+  .control-ribbon { padding: 0.42rem 0.48rem; gap: 0.38rem; }
+  .ribbon-row { justify-content: flex-start; gap: 0.32rem; }
+  .seg-btn { font-size: 0.69rem; padding: 0.22rem 0.46rem; }
+  .chip-btn { font-size: 0.68rem; padding: 0.2rem 0.42rem; }
+  .mini-field { font-size: 0.68rem; padding: 0.14rem 0.32rem; }
+  .mini-field input[type="number"] { width: 50px; }
+  .mini-field input[type="range"] { width: 70px; }
 }
 @media (max-width: 360px) {
   .kpi-strip { grid-template-columns: 1fr; }
@@ -215,6 +263,43 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
       <span class="badge">प्रणाली: <strong id="hdr-mode-badge">—</strong></span>
     </div>
   </header>
+
+  <section class="control-ribbon" aria-label="गणना प्रणाली, मिति, समय र स्थान नियन्त्रण">
+    <div class="ribbon-row">
+      <div class="ribbon-group">
+        <div class="seg-group" role="group" aria-label="गणना प्रणाली">
+          <button type="button" class="seg-btn" id="mode-ss" onclick="setCalcMode('ss')">मूल सूर्यसिद्धान्त</button>
+          <button type="button" class="seg-btn active" id="mode-bija" onclick="setCalcMode('bija')">बीज संस्कार</button>
+          <button type="button" class="seg-btn" id="mode-drik" onclick="setCalcMode('drik')">आधुनिक दृक्</button>
+        </div>
+        <div class="seg-group" role="group" aria-label="राशि समन्वय">
+          <button type="button" class="seg-btn active" id="btn-nirayana" onclick="setZodiacFrame('nirayana')">निरयण</button>
+          <button type="button" class="seg-btn" id="btn-sayana" onclick="setZodiacFrame('sayana')">सायन</button>
+        </div>
+        <span class="coord-label" id="lbl-coord-sys" style="display:none;">निरयण</span>
+        <button type="button" class="chip-btn" onclick="jumpToKaliyuga()" title="कलियुग आरम्भ (अहर्गण ०)">कलियुग आरम्भ (०)</button>
+      </div>
+      <div class="ribbon-group" role="group" aria-label="प्रमुख स्थान">
+        <button type="button" class="chip-btn" data-city="लङ्का" onclick="setCityPreset(0, 75.7667, 'लङ्का', 5.5)">लङ्का</button>
+        <button type="button" class="chip-btn" data-city="उज्जयिनी" onclick="setCityPreset(23.18, 75.7667, 'उज्जयिनी', 5.5)">उज्जयिनी</button>
+        <button type="button" class="chip-btn" data-city="वाराणसी" onclick="setCityPreset(25.32, 83.00, 'वाराणसी', 5.5)">वाराणसी</button>
+        <button type="button" class="chip-btn active" data-city="काठमाडौँ" onclick="setCityPreset(27.72, 85.32, 'काठमाडौँ', 5.75)">काठमाडौँ</button>
+        <button type="button" class="chip-btn" data-city="पोखरा" onclick="setCityPreset(28.21, 83.99, 'पोखरा', 5.75)">पोखरा</button>
+      </div>
+    </div>
+    <div class="ribbon-row">
+      <div class="ribbon-group">
+        <span class="mini-field"><label for="inp-date">मिति</label><input type="date" id="inp-date" oninput="onDateTimeChange()"></span>
+        <span class="mini-field"><label for="inp-time">समय</label><input type="time" id="inp-time" oninput="onDateTimeChange()"></span>
+        <span class="mini-field"><label for="inp-lat">अक्षांश</label><input type="number" id="inp-lat" step="0.01" value="27.72" oninput="onLocationChange()">°</span>
+        <span class="mini-field"><label for="inp-lon">देशान्तर</label><input type="number" id="inp-lon" step="0.01" value="85.32" oninput="onLocationChange()">°</span>
+        <span class="mini-field" title="सापेक्षिक दिन"><label for="sld-rel-days">दिन</label><input type="range" id="sld-rel-days" min="-365" max="1095" value="0" oninput="syncRel(this.value)"><strong id="lbl-rel-days" style="color:var(--primary);min-width:44px;text-align:right;">० दिन</strong></span>
+      </div>
+      <div class="ribbon-meta">
+        <span id="lbl-jd">JD —</span> • <span id="loc-summary">—</span>
+      </div>
+    </div>
+  </section>
 
   <section class="kpi-strip">
     <div class="kpi-tile"><span class="kpi-lbl">चान्द्रमास–पक्ष–तिथि</span><span class="kpi-val" id="kpi-tithi">—</span><span class="kpi-sub" id="kpi-tithi-sub">—</span><div class="progress-track"><div class="progress-fill" id="kpi-tithi-bar"></div></div></div>
@@ -271,44 +356,6 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
         <label class="check-pill"><input type="checkbox" checked onchange="toggleLayer('epicycles',this.checked)"> वक्र पाश</label>
       </div>
     </div>
-
-    <aside class="controls-stack">
-      <div class="panel">
-        <div class="section-head"><h2>गणना प्रणाली र समन्वय</h2><span class="coord-label" id="lbl-coord-sys">निरयण</span></div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn" id="mode-ss" onclick="setCalcMode('ss')">मूल सूर्यसिद्धान्त</button>
-          <button type="button" class="mode-btn active" id="mode-bija" onclick="setCalcMode('bija')">बीज संस्कार</button>
-          <button type="button" class="mode-btn" id="mode-drik" onclick="setCalcMode('drik')">आधुनिक दृक्</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-active" id="btn-nirayana" onclick="setZodiacFrame('nirayana')">निरयण</button>
-          <button type="button" class="btn" id="btn-sayana" onclick="setZodiacFrame('sayana')">सायन</button>
-          <button type="button" class="btn" onclick="jumpToKaliyuga()">कलियुग आरम्भ (०)</button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="section-head"><h2>मिति, समय र स्थान</h2><span class="coord-label" id="lbl-jd">JD —</span></div>
-        <div class="field-grid">
-          <div class="field"><label>मिति (ई.सं.)</label><input type="date" id="inp-date" oninput="onDateTimeChange()"></div>
-          <div class="field"><label>स्थानीय समय</label><input type="time" id="inp-time" oninput="onDateTimeChange()"></div>
-          <div class="field"><label>अक्षांश (° उत्तर)</label><input type="number" id="inp-lat" step="0.01" value="27.72" oninput="onLocationChange()"></div>
-          <div class="field"><label>देशान्तर (° पूर्व)</label><input type="number" id="inp-lon" step="0.01" value="85.32" oninput="onLocationChange()"></div>
-        </div>
-        <div class="field" style="margin-bottom:0.55rem;">
-          <label>सापेक्षिक दिन: <strong id="lbl-rel-days">० दिन</strong></label>
-          <input type="range" id="sld-rel-days" min="-365" max="1095" value="0" oninput="syncRel(this.value)">
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn" onclick="setCityPreset(0, 75.7667, 'लङ्का', 5.5)">लङ्का</button>
-          <button type="button" class="btn" onclick="setCityPreset(23.18, 75.7667, 'उज्जयिनी', 5.5)">उज्जयिनी</button>
-          <button type="button" class="btn" onclick="setCityPreset(25.32, 83.00, 'वाराणसी', 5.5)">वाराणसी</button>
-          <button type="button" class="btn btn-active" onclick="setCityPreset(27.72, 85.32, 'काठमाडौँ', 5.75)">काठमाडौँ</button>
-          <button type="button" class="btn" onclick="setCityPreset(28.21, 83.99, 'पोखरा', 5.75)">पोखरा</button>
-        </div>
-        <div class="well" style="margin-top:0.55rem;" id="loc-summary">—</div>
-      </div>
-    </aside>
   </section>
 
   <section class="panel">
@@ -1093,7 +1140,7 @@ function initDrag() {
 }
 function clearFocus() { focusId = null; document.getElementById('hud-focus').style.display = 'none'; targetCam.r = 17.5; }
 function setCalcMode(m) { state.mode = m; ['ss','bija','drik'].forEach(k => document.getElementById('mode-'+k).classList.toggle('active', k===m)); recalcAndRender(); }
-function setZodiacFrame(f) { state.frame = f; document.getElementById('btn-nirayana').classList.toggle('btn-active', f==='nirayana'); document.getElementById('btn-sayana').classList.toggle('btn-active', f==='sayana'); document.getElementById('lbl-coord-sys').textContent = f==='sayana'?'सायन':'निरयण'; recalcAndRender(); }
+function setZodiacFrame(f) { state.frame = f; document.getElementById('btn-nirayana').classList.toggle('active', f==='nirayana'); document.getElementById('btn-sayana').classList.toggle('active', f==='sayana'); document.getElementById('lbl-coord-sys').textContent = f==='sayana'?'सायन':'निरयण'; recalcAndRender(); }
 function setCameraPreset(p) {
   clearFocus();
   ['full','horizon','pole','ecliptic'].forEach(k => { let b = document.getElementById('cam-'+k); if (b) b.classList.toggle('btn-active', k===p); });
@@ -1103,8 +1150,8 @@ function toggleLayer(n, on) { state.layers[n] = on; const m = {earth:lyrEarth,me
 function setTaraFilter(f) { state.taraFilter = f; ['all','nakshatra','major','sadodita'].forEach(k => document.getElementById('tf-'+k).classList.toggle('btn-active', k===f)); recalcAndRender(); }
 function syncRel(v) { state.relDays = Number(v)||0; document.getElementById('lbl-rel-days').textContent = toDev(state.relDays) + ' दिन'; recalcAndRender(); }
 function onDateTimeChange() { recalcAndRender(); }
-function onLocationChange() { state.lat = Number(document.getElementById('inp-lat').value)||27.72; state.lon = Number(document.getElementById('inp-lon').value)||85.32; state.cityName = 'चयनित स्थान'; recalcAndRender(); }
-function setCityPreset(la, lo, name, tz) { state.lat=la; state.lon=lo; state.cityName=name; state.tz=tz; document.getElementById('inp-lat').value=la; document.getElementById('inp-lon').value=lo; recalcAndRender(); }
+function onLocationChange() { state.lat = Number(document.getElementById('inp-lat').value)||27.72; state.lon = Number(document.getElementById('inp-lon').value)||85.32; state.cityName = 'चयनित स्थान'; document.querySelectorAll('[data-city]').forEach(b => b.classList.remove('active')); recalcAndRender(); }
+function setCityPreset(la, lo, name, tz) { state.lat=la; state.lon=lo; state.cityName=name; state.tz=tz; document.getElementById('inp-lat').value=la; document.getElementById('inp-lon').value=lo; document.querySelectorAll('[data-city]').forEach(b => b.classList.toggle('active', b.getAttribute('data-city') === name)); recalcAndRender(); }
 function togglePlay() { state.playing = !state.playing; document.getElementById('btn-play').textContent = state.playing ? '⏸ रोक्नुहोस्' : '▶ चलाउनुहोस्'; }
 function stepTime(d) { syncRel(state.relDays + d * state.flowRateDaysPerSec); }
 function jumpToNow() { let n = new Date(); document.getElementById('inp-date').value = n.toISOString().slice(0,10); document.getElementById('inp-time').value = n.toTimeString().slice(0,5); syncRel(0); }
