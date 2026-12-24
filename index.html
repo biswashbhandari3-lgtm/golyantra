@@ -87,6 +87,7 @@ body {
 .yantra-card .svg-well svg { max-width: 240px; max-height: 112px; width: 100%; height: auto; }
 .yantra-card .well { padding: 0.42rem 0.58rem; font-size: 0.8rem; line-height: 1.4; }
 .yantra-card .btn { font-size: 0.74rem; padding: 0.24rem 0.52rem; }
+
 .control-ribbon {
   background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--rounded-lg);
   padding: 0.5rem 0.65rem; display: flex; flex-direction: column; gap: 0.45rem;
@@ -128,6 +129,7 @@ body {
 .mini-field input[type="range"] { width: 88px; accent-color: var(--primary); cursor: pointer; }
 .ribbon-meta { font-size: 0.71rem; color: var(--on-surface-variant); white-space: nowrap; }
 .ribbon-meta strong { color: var(--primary); }
+
 .viewport-card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--rounded-lg); overflow: hidden; display: flex; flex-direction: column; }
 .viewport-card #canvas-well { flex: 1 1 auto; }
 .viewport-card.is-expanded { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 90; border-radius: 0; border: none; }
@@ -171,7 +173,6 @@ body {
 .sky-tag.rashi.active { background: var(--positive); color: #080d19; font-weight: 700; }
 .sky-tag.lagna { background: var(--positive); color: #080d19; font-weight: 700; z-index: 6; }
 .sky-tag.pole-star { background: rgba(6, 10, 20, 0.92); border-color: #fde047; color: #fef08a; font-weight: 600; z-index: 5; }
-
 .hud-clock {
   position: absolute; left: 12px; top: 12px; z-index: 8; background: var(--surface-glass);
   border: 1px solid var(--outline); border-radius: var(--rounded); padding: 0.25rem 0.65rem;
@@ -267,7 +268,7 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
   <header class="hero-header">
     <div>
       <h1 class="hero-title">सूर्यसिद्धान्तीय <em> त्रिआयामिक डिजिटल गोलयन्त्र र कालगणना </em></h1>
-      <div class="deck-sub">एकीकृत वेधशाला • चन्द्रोच्च २७०° • राहु १८०° • बार्हस्पत्य संवत्सर • अहोरात्र घूर्णन • ३५+ तारा</div>
+      <div class="deck-sub">एकीकृत वेधशाला • चन्द्रोच्च ९०° • राहु १८०° • बार्हस्पत्य संवत्सर • अहोरात्र घूर्णन • ३५+ तारा</div>
     </div>
     <div class="hero-badges">
       <span class="badge">कलि अहर्गण: <strong id="hdr-ahargana">—</strong></span>
@@ -297,6 +298,7 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
         <button type="button" class="chip-btn" data-city="उज्जयिनी" onclick="setCityPreset(23.18, 75.7667, 'उज्जयिनी', 5.5)">उज्जयिनी</button>
         <button type="button" class="chip-btn" data-city="वाराणसी" onclick="setCityPreset(25.32, 83.00, 'वाराणसी', 5.5)">वाराणसी</button>
         <button type="button" class="chip-btn active" data-city="काठमाडौँ" onclick="setCityPreset(27.72, 85.32, 'काठमाडौँ', 5.75)">काठमाडौँ</button>
+        <button type="button" class="chip-btn" data-city="पोखरा" onclick="setCityPreset(28.21, 83.99, 'पोखरा', 5.75)">पोखरा</button>
       </div>
     </div>
     <div class="ribbon-row">
@@ -472,7 +474,6 @@ const TITHIS = ['प्रतिपदा','द्वितीया','तृत
 const VARAS = ['रविवार','सोमवार','मङ्गलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
 const YOGAS = ['विष्कम्भ','प्रीति','आयुष्मान्','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान्','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','इन्द्र','वैधृति'];
 const CHAR_KARANAS = ['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि (भद्रा)'];
-
 const VIJAYADI_SAMVATSARAS = [
   'विजय','जय','मन्मथ','दुर्मुख','हेमलम्ब','विलम्ब','विकारी','शर्वरी','प्लव','शुभकृत्',
   'शोभन','क्रोधी','विश्वावसु','पराभव','प्लवङ्ग','कीलक','सौम्य','साधारण','विरोधकृत्','परिधावी',
@@ -481,7 +482,6 @@ const VIJAYADI_SAMVATSARAS = [
   'श्रीमुख','भाव','युवा','धाता','ईश्वर','बहुधान्य','प्रमाथी','विक्रम','वृष','चित्रभानु',
   'सुभानु','तारण','पार्थिव','व्यय','सर्वजित्','सर्वधारी','विरोधी','विकृत','खर','नन्दन'
 ];
-// प्रभवादि क्रम एरे (० = प्रभव ... ५९ = क्षय)
 const SAMVATSARAS = [...VIJAYADI_SAMVATSARAS.slice(34), ...VIJAYADI_SAMVATSARAS.slice(0, 34)];
 
 function computeDualSamvatsara(ahargana, shakaYear, useBeeja) {
@@ -517,7 +517,7 @@ const SRISHTI_KALI_DAYS = 714402296627;
 
 const SS_PLANETS = [
   { id:'sun', name:'सूर्य', color:0xf5b74c, bhag:4320000, bija:0, ep0:0, mEven:14, mOdd:13.6667, sEven:0, sOdd:0, apex:77.29, orbitR:4.3, size:0.36, meanSpd:0.9856, shloka:'प्रकाशात्मा तमोहन्ता महानित्येष विश्रुतः । (१२.१७)' },
-  { id:'moon', name:'चन्द्र', color:0xe2e8f0, bhag:57753336, bija:0, ep0:0, mEven:32, mOdd:31.6667, sEven:0, sOdd:0, apex:270.0, orbitR:2.3, size:0.22, meanSpd:13.1764, shloka:'स्वल्पयाऽतो बहून् भुङ्क्ते भगणान् शीतदीधितिः । (१२.७७)' },
+  { id:'moon', name:'चन्द्र', color:0xe2e8f0, bhag:57753336, bija:0, ep0:0, mEven:32, mOdd:31.6667, sEven:0, sOdd:0, apex:90.0, orbitR:2.3, size:0.22, meanSpd:13.1764, shloka:'स्वल्पयाऽतो बहून् भुङ्क्ते भगणान् शीतदीधितिः । (१२.७७)' },
   { id:'mars', name:'मङ्गल', color:0xef6a5b, bhag:2296832, bija:0, ep0:0, mEven:75, mOdd:72, sEven:235, sOdd:232, apex:130.0, retroLim:164, orbitR:5.1, size:0.20, meanSpd:0.5240, shloka:'भौमादयोऽल्पमूर्तित्वाच्छीघ्रमन्दोच्चसंज्ञकैः । (२.१०)' },
   { id:'mercury', name:'बुध', color:0x38bdf8, bhag:17937060, bija:-16, ep0:0, mEven:30, mOdd:28, sEven:133, sOdd:132, apex:220.45, retroLim:144, orbitR:3.0, size:0.17, meanSpd:0.9856, shloka:'भौमादयोऽल्पमूर्तित्वात्... (२.१०) • कालांश १४°/१२° (९.६)' },
   { id:'jupiter', name:'बृहस्पति', color:0xfacc15, bhag:364220, bija:-8, ep0:0, mEven:33, mOdd:32, sEven:70, sOdd:72, apex:171.3, retroLim:130, orbitR:5.8, size:0.30, meanSpd:0.0831, shloka:'द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः... (१.५५)' },
@@ -614,7 +614,6 @@ function calcShighra(sk, pE, pO) {
   let c = pE - (pE - pO) * Math.abs(Math.sin(rad(sk))), r = c / 360;
   return deg(Math.atan2(r * Math.sin(rad(sk)), 1 + r * Math.cos(rad(sk))));
 }
-
 function getAyanamshaSS(ahar) {
   let yrs = (ahar / MAHAYUGA_DAYS) * 4320000 - 3600;
   let ph = ((yrs % 7200) + 7200) % 7200;
@@ -633,10 +632,9 @@ function computeSSPlanet(p, ahar, sunManda, isBija) {
   let meanSun = norm360((ahar * 4320000 / MAHAYUGA_DAYS) * 360);
   let dailyMotion = (bhag / MAHAYUGA_DAYS) * 360;
   let bhuj = (p.id === 'sun' || p.id === 'rahu') ? 0 : (sunManda * 60 * (dailyMotion * 60)) / 21600 / 60;
-
   if (p.id === 'rahu') return { meanLanka, sphuta: meanLanka, isRetro: true, steps: [] };
   if (p.id === 'sun' || p.id === 'moon') {
-    let apex = p.id === 'moon' ? norm360(270.0 + (ahar * (488203 + (isBija ? -4 : 0)) / MAHAYUGA_DAYS) * 360) : p.apex;
+    let apex = p.id === 'moon' ? norm360(90.0 + (ahar * (488203 + (isBija ? -4 : 0)) / MAHAYUGA_DAYS) * 360) : p.apex;
     let kendra = norm360(apex - meanLanka);
     let mPh = calcManda(kendra, p.mEven, p.mOdd);
     let sphuta = norm360(meanLanka + mPh + bhuj);
@@ -729,14 +727,13 @@ function computeAll(jd, lat, lon, mode, frame) {
   let ahargana = jd - JD_KALI_EPOCH, isBija = mode === 'bija';
   let ayan = mode === 'drik' ? getAyanamshaLahiri(jd) : getAyanamshaSS(ahargana);
   let obliq = mode === 'drik' ? 23.437 : 24.0;
-  let deshFrac = -(lon - UJJAIN_LON) / 360.0;
-  let sunBase = computeSSPlanet(SS_PLANETS[0], ahargana + deshFrac, 0, isBija);
+  let sunBase = computeSSPlanet(SS_PLANETS[0], ahargana, 0, isBija);
   let d0 = computeDrik(jd), d1 = computeDrik(jd - 1);
 
   let planets = SS_PLANETS.map(p => {
-    let s0 = computeSSPlanet(p, ahargana + deshFrac, sunBase.mandaPhala, isBija);
-    let s1 = computeSSPlanet(p, ahargana + deshFrac - 1, sunBase.mandaPhala, isBija);
-    let s2 = computeSSPlanet(p, ahargana + deshFrac - 2, sunBase.mandaPhala, isBija);
+    let s0 = computeSSPlanet(p, ahargana, sunBase.mandaPhala, isBija);
+    let s1 = computeSSPlanet(p, ahargana - 1, sunBase.mandaPhala, isBija);
+    let s2 = computeSSPlanet(p, ahargana - 2, sunBase.mandaPhala, isBija);
     let dNir = norm360(d0[p.id] - getAyanamshaLahiri(jd));
     let dPrev = norm360(d1[p.id] - getAyanamshaLahiri(jd - 1));
     let nir = mode === 'drik' ? dNir : s0.sphuta;
@@ -786,6 +783,7 @@ function computeAll(jd, lat, lon, mode, frame) {
   let kNum = Math.floor(elong / 6);
   let karanaRemGhati = ((6 - (elong % 6)) / tithiSpeed) * 60;
   let karanaName = kNum === 0 ? 'किंस्तुघ्न' : kNum === 57 ? 'शकुनि' : kNum === 58 ? 'चतुष्पद' : kNum === 59 ? 'नाग' : CHAR_KARANAS[(kNum - 1) % 7];
+
   const LUNAR_MONTHS = ['चैत्र','वैशाख','ज्येष्ठ','आषाढ','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'];
   let sunRashiAtNewMoon = Math.floor(norm360(sun.nirayana - (elong / 13.176) * 0.9856) / 30);
   let lunarMonthName = LUNAR_MONTHS[(sunRashiAtNewMoon + 1) % 12];
@@ -828,7 +826,6 @@ let focusId = null, lastTime = null, dragging = false, prevP = { x:0, y:0 };
 function makeRing(R, tube, color, op) {
   return new THREE.Mesh(new THREE.TorusGeometry(R, tube, 12, 110), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.5, transparent: op < 1, opacity: op }));
 }
-
 function eclToVec(lon, lat, R, obliqDeg) {
   let b = rad(lat), l = rad(lon), e = rad(obliqDeg);
   let x0 = R * Math.cos(b) * Math.cos(l), y0 = R * Math.sin(b), z0 = -R * Math.cos(b) * Math.sin(l);
@@ -959,7 +956,6 @@ function initThree() {
     }
     lyrOrbits.add(m); planetMeshes[p.id] = { mesh: m, r: p.orbitR, name: p.name };
     spriteList.push({ name: p.name, mesh: m, type: 'planet', id: p.id });
-
     if (['mars','mercury','jupiter','venus','saturn'].includes(p.id)) {
       let ep = makeRing(0.45, 0.018, 0xf27474, 0.8); ep.rotation.x = Math.PI / 2 + rad(24.0);
       lyrEpicycles.add(ep); epicycles[p.id] = ep;
@@ -983,7 +979,6 @@ function initThree() {
     }
   }, { passive: false });
   well.addEventListener('touchend', e => { if (e.touches.length < 2) pinchDist = null; }, { passive: true });
-
   well.addEventListener('pointerdown', e => { if (pinchDist === null) { dragging = true; prevP = { x: e.clientX, y: e.clientY }; } });
   window.addEventListener('pointermove', e => {
     if (!dragging) return;
@@ -1007,7 +1002,6 @@ function updateThreeScene(calc) {
   let tilt = Math.PI / 2 + rad(calc.obliq);
   if (eclRingMesh) eclRingMesh.rotation.x = tilt;
   orbitRings.forEach(o => o.rotation.x = tilt);
-
   calc.planets.forEach(p => {
     let pm = planetMeshes[p.id];
     let pLat = p.id === 'moon' ? calc.moonLat : 0;
@@ -1127,6 +1121,7 @@ function recalcAndRender() {
   let illum = (1 - Math.cos(rad(c.elong))) * 50, rx = Math.abs(Math.cos(rad(c.elong))) * 30;
   document.getElementById('shringa-svg-wrap').innerHTML = `<svg viewBox="0 0 240 130"><circle cx="120" cy="65" r="30" fill="#1e293b" stroke="#475569"/><path d="M 120 35 A 30 30 0 0 ${c.elong<180?1:0} 120 95 A ${rx.toFixed(1)} 30 0 0 ${(c.elong<90||(c.elong>180&&c.elong<270))?0:1} 120 35 Z" fill="#f8fafc"/></svg>`;
   document.getElementById('shringa-lbl').textContent = `शुक्लता: ${toDev(illum.toFixed(1))}%`;
+
   let astas = c.planets.filter(p => p.isAsta).map(p => p.name);
   document.getElementById('udayasta-box').textContent = astas.length ? `अस्त ग्रह: ${astas.join(', ')}` : 'सबै ताराग्रह उदित (दृश्य) छन्।';
 
@@ -1182,6 +1177,7 @@ function initDrag() {
   window.addEventListener('pointermove', e => { if (!dg) return; box.style.left = Math.max(8, Math.min(window.innerWidth-box.offsetWidth-8, ol+(e.clientX-sx)))+'px'; box.style.top = Math.max(8, Math.min(window.innerHeight-60, ot+(e.clientY-sy)))+'px'; });
   window.addEventListener('pointerup', () => dg = false);
 }
+
 function clearFocus() { focusId = null; document.getElementById('hud-focus').style.display = 'none'; targetCam.r = 17.5; }
 function setCalcMode(m) { state.mode = m; ['ss','bija','drik'].forEach(k => document.getElementById('mode-'+k).classList.toggle('active', k===m)); recalcAndRender(); }
 function setZodiacFrame(f) { state.frame = f; document.getElementById('btn-nirayana').classList.toggle('active', f==='nirayana'); document.getElementById('btn-sayana').classList.toggle('active', f==='sayana'); document.getElementById('lbl-coord-sys').textContent = f==='sayana'?'सायन':'निरयण'; recalcAndRender(); }
@@ -1246,7 +1242,6 @@ function toggleFullscreen() {
   }, 60);
 }
 function copySankalpa() { navigator.clipboard && navigator.clipboard.writeText(document.getElementById('sankalpa-text').textContent); }
-
 window.addEventListener('DOMContentLoaded', () => { initThree(); initDrag(); jumpToNow(); });
 </script>
 </body>
