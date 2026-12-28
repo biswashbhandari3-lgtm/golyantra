@@ -863,7 +863,7 @@ function computeAll(jd, lat, lon, mode, frame) {
 
 let scene, camera, renderer, fixedGroup, celestialGroup;
 let lyrEarth, lyrMeridian, lyrEquator, lyrEcliptic, lyrHorizon, lyrStars, lyrOrbits, lyrEpicycles;
-let planetMeshes = {}, orbitRings = [], eclRingMesh = null, epicycles = {}, starMeshes = {}, spriteList = [], lagnaGrp;
+let planetMeshes = {}, orbitRings = [], eclRingMesh = null, epicycles = {}, starMeshes = {}, spriteList = [], lagnaGrp, lagnaRayLine = null;
 let camSph = { th: 0.72, ph: 1.12, r: 17.5 }, targetCam = { th: 0.72, ph: 1.12, r: 17.5 };
 let focusId = null, lastTime = null, dragging = false, prevP = { x:0, y:0 };
 
@@ -934,6 +934,11 @@ function initThree() {
   }
   lagnaGrp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x52d19c }));
   lyrEcliptic.add(lagnaGrp); spriteList.push({ name: 'उदयलग्न', mesh: lagnaGrp, type: 'lagna' });
+  lagnaRayLine = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(6.45, 0, 0)]),
+    new THREE.LineBasicMaterial({ color: 0x52d19c, transparent: true, opacity: 0.9 })
+  );
+  lyrEcliptic.add(lagnaRayLine);
   celestialGroup.add(lyrEcliptic);
 
   lyrStars = new THREE.Group();
@@ -1101,6 +1106,7 @@ function updateThreeScene(calc) {
     }
   });
   lagnaGrp.position.copy(eclToVec(calc.lagnaSay, 0, 6.45, calc.obliq));
+  if (lagnaRayLine) lagnaRayLine.geometry.setFromPoints([new THREE.Vector3(0, 0, 0), lagnaGrp.position.clone()]);
   STARS_DATA.forEach(st => {
     if (starMeshes[st.id]) starMeshes[st.id].position.copy(eclToVec(st.lon + calc.ayan, st.lat, 7.6, calc.obliq));
   });
