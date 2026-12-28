@@ -220,17 +220,37 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
 .rohini-alert { padding: 0.65rem 0.85rem; border-radius: var(--rounded); border: 1px solid var(--outline); background: var(--sky-tint); margin-bottom: 0.7rem; font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; }
 .rohini-alert.active { background: var(--coral-tint); border-color: var(--error); }
 
-/* Floating Draggable Kosha Popup */
+/* Centered Draggable Kosha Popup */
 .floating-popup {
-  position: fixed; top: 80px; right: 20px; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 110px);
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 470px; max-width: calc(100vw - 24px); max-height: calc(100vh - 48px);
   background: rgba(13, 20, 36, 0.97); border: 1px solid var(--primary); border-radius: var(--rounded-lg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75); display: none; flex-direction: column; z-index: 95; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82); display: none; flex-direction: column; z-index: 95; overflow: hidden;
 }
 .floating-popup.open { display: flex; }
 .gd-header { padding: 0.65rem 0.9rem; background: rgba(223, 170, 91, 0.14); border-bottom: 1px solid var(--outline-variant); display: flex; justify-content: space-between; align-items: center; cursor: move; }
-.gd-body { padding: 0.85rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.84rem; }
-.gd-shloka { background: rgba(223, 170, 91, 0.08); border: 1px solid rgba(223, 170, 91, 0.35); border-radius: var(--rounded); padding: 0.65rem; }
+.gd-body { padding: 0.9rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.84rem; }
+.gd-layout { display: flex; gap: 0.9rem; align-items: center; }
+.gd-media { position: relative; width: 96px; height: 96px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.gd-orb {
+  width: 80px; height: 80px; border-radius: 50%; background-size: cover; background-position: center;
+  box-shadow: inset -14px -10px 22px rgba(0,0,0,0.58), 0 0 22px rgba(223,170,91,0.32);
+  border: 1px solid rgba(255,255,255,0.16); position: relative; z-index: 1;
+}
+.gd-orb-ring {
+  position: absolute; width: 118px; height: 34px; border-radius: 50%;
+  border: 6px solid rgba(230, 195, 115, 0.72); border-top-color: rgba(230, 195, 115, 0.35);
+  transform: rotate(-16deg); pointer-events: none; z-index: 2;
+}
+.gd-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.gd-intro { color: var(--on-surface); font-size: 0.84rem; line-height: 1.55; }
+.gd-meta { font-size: 0.8rem; color: var(--on-surface-variant); }
+.gd-meta strong { color: var(--primary); }
+.gd-shloka { background: rgba(223, 170, 91, 0.08); border: 1px solid rgba(223, 170, 91, 0.35); border-radius: var(--rounded); padding: 0.55rem 0.65rem; }
 .gd-shloka-sa { font-family: var(--font-head); color: #fde68a; font-size: 0.88rem; }
+@media (max-width: 480px) {
+  .gd-layout { flex-direction: column; text-align: center; }
+}
 
 @media (max-width: 980px) { .observatory-grid { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } #canvas-well { height: 420px; } }
 @media (max-width: 640px) {
@@ -400,7 +420,7 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
   <section class="panel">
     <div class="section-head">
       <h2>नवग्रह स्पष्ट सारणी (अष्टविध गति, दोहोरो कालांश र दृक् तुलना)</h2>
-      <span class="coord-label">ग्रहमा क्लिक गरी शास्त्रीय कोश र ३डी केन्द्र हेर्नुहोस्</span>
+      <span class="coord-label">पंक्तिमा क्लिक गरी ३डी केन्द्रमा हेर्नुहोस् • गोलयन्त्रमा ग्रह क्लिक गर्दा परिचय कार्ड खुल्छ</span>
     </div>
     <div class="table-wrap">
       <table>
@@ -989,14 +1009,40 @@ function initThree() {
     }
   }, { passive: false });
   well.addEventListener('touchend', e => { if (e.touches.length < 2) pinchDist = null; }, { passive: true });
-  well.addEventListener('pointerdown', e => { if (pinchDist === null) { dragging = true; prevP = { x: e.clientX, y: e.clientY }; } });
+  well.addEventListener('pointerdown', e => {
+    if (pinchDist === null) {
+      dragging = true;
+      prevP = { x: e.clientX, y: e.clientY };
+      well._downP = { x: e.clientX, y: e.clientY };
+    }
+  });
   window.addEventListener('pointermove', e => {
     if (!dragging) return;
     targetCam.th -= (e.clientX - prevP.x) * 0.007;
     targetCam.ph = Math.max(0.15, Math.min(Math.PI - 0.15, targetCam.ph - (e.clientY - prevP.y) * 0.007));
     prevP = { x: e.clientX, y: e.clientY };
   });
-  window.addEventListener('pointerup', () => dragging = false);
+  window.addEventListener('pointerup', e => {
+    if (dragging && well._downP && state.layers.orbits) {
+      let moved = Math.hypot(e.clientX - well._downP.x, e.clientY - well._downP.y);
+      if (moved < 6 && !e.target.closest('.sky-tag, .hud-chip, .hud-clock')) {
+        let rect = renderer.domElement.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          let rc = new THREE.Raycaster();
+          let ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+          rc.setFromCamera(ndc, camera);
+          let entries = Object.entries(planetMeshes);
+          let hits = rc.intersectObjects(entries.map(([, v]) => v.mesh), true);
+          if (hits.length > 0) {
+            let obj = hits[0].object;
+            let matched = entries.find(([, v]) => v.mesh === obj || v.mesh.children.includes(obj));
+            if (matched) openKosha(matched[0]);
+          }
+        }
+      }
+    }
+    dragging = false;
+  });
   well.addEventListener('wheel', e => { e.preventDefault(); targetCam.r = Math.max(2.2, Math.min(30, targetCam.r + e.deltaY * 0.012)); }, { passive: false });
   window.addEventListener('resize', () => {
     let w = well.clientWidth, h = well.clientHeight;
@@ -1112,7 +1158,7 @@ function recalcAndRender() {
   document.getElementById('planets-tbody').innerHTML = c.planets.map(p => {
     let nI = Math.floor(p.nirayana / (360/27)), pd = Math.floor((p.nirayana % (360/27)) / (360/108)) + 1;
     let asta = p.isAsta ? `<span class="pill-status status-asta">अस्त (${toDev(p.kalansha)}°)</span>` : (p.kalansha ? ` का.${toDev(p.kalansha)}°` : '');
-    return `<tr class="clickable" onclick="openKosha('${p.id}')"><td><strong>${p.name}</strong></td><td class="num">${fmtDMS(p.meanLanka)}</td><td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td><td>${fmtRashi(p.displayLon)}</td><td>${NAKSHATRAS[nI]} (${toDev(pd)})</td><td class="num">${toDev(p.speed.toFixed(3))}</td><td><span class="pill-status ${p.gati.c}">${p.gati.l}</span>${asta}</td><td class="num">${fmtDMS(p.drikNir)}</td></tr>`;
+    return `<tr class="clickable" onclick="focusPlanetOnly('${p.id}')"><td><strong>${p.name}</strong></td><td class="num">${fmtDMS(p.meanLanka)}</td><td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td><td>${fmtRashi(p.displayLon)}</td><td>${NAKSHATRAS[nI]} (${toDev(pd)})</td><td class="num">${toDev(p.speed.toFixed(3))}</td><td><span class="pill-status ${p.gati.c}">${p.gati.l}</span>${asta}</td><td class="num">${fmtDMS(p.drikNir)}</td></tr>`;
   }).join('');
 
   renderSphutaPanel();
@@ -1163,14 +1209,60 @@ function renderTaraSection(c) {
   }).join('');
 }
 
-function openKosha(id) {
-  let p = state.lastCalc.planets.find(x => x.id === id); if (!p) return;
+const PLANET_INTRO = {
+  sun: 'सूर्य सौरमण्डलको केन्द्रिय प्रकाशमान तारा तथा नवग्रहका अधिपति हुन्। वैदिक खगोलमा सूर्यको गतिबाटै अयन, ऋतु, सौर्यमास र दिन–रातको निर्धारण हुन्छ।',
+  moon: 'चन्द्रमा पृथ्वीको एकमात्र प्राकृतिक उपग्रह र सबैभन्दा छिटो गति भएको ग्रह हुन्। चन्द्रमाको कला–वृद्धि र क्षयबाट तिथि, पक्ष, नक्षत्र र चान्द्रमास बन्दछन्।',
+  mars: 'मङ्गल (भौम) रातो–सिन्दूर वर्णको पृथ्वी–सदृश ग्रह हो। सूर्यसिद्धान्तमा यसलाई ताराग्रह मानिँदै ४–चरणीय मन्द–शीघ्र संस्कारबाट स्पष्ट स्थान निकालिन्छ।',
+  mercury: 'बुध (सौम्य) सूर्यको सबैभन्दा नजिकको सानो र तीव्र गति भएको ग्रह हो। यो सूर्यभन्दा टाढा जाँदैन र उदयास्तमा वक्री/मार्गीअनुसार दोहोरो कालांश (१२°/१४°) लाग्छ।',
+  jupiter: 'बृहस्पति (गुरु) सौरमण्डलको सबैभन्दा विशाल ग्रह हो। यसको मध्यम राशि–भोगअनुसार वैदिक ६०–वर्षीय बार्हस्पत्य संवत्सर गणना गरिन्छ।',
+  venus: 'शुक्र (भार्गव) आकाशमा सूर्य र चन्द्रपछिको सबैभन्दा उज्यालो ग्रह हो। घना बादलले ढाकिएको यसको सतह सुनौलो–चम्किलो देखिन्छ र कालांश ८°/१०° हुन्छ।',
+  saturn: 'शनि (शनैश्चर) विशाल र आकर्षक वलययुक्त ग्रह हो। यसको कक्षा धेरै ठूलो भएकाले राशिको भोग समय सबैभन्दा लामो (~३० महिना प्रति राशि) हुन्छ।',
+  rahu: 'राहु चन्द्रमाको उत्तरपातांश (ascending lunar node) हो। यो क्रान्तिवृत्त र चन्द्र–कक्षाको मिलनबिन्दु भएकाले सधैँ वक्री (विलोमगामी) गतिमा हिँड्छ र ग्रहणको कारण बन्छ।',
+  ketu: 'केतु चन्द्रमाको दक्षिणपातांश (descending lunar node) हो, जो सधैँ राहुभन्दा ठीक १८०° विपरीत र विलोमगामी गतिमा रहन्छ।'
+};
+const PLANET_IMG = {
+  sun: 'textures/sun_map.jpg',
+  moon: 'textures/mercury.jpg',
+  mars: 'textures/mars.jpg',
+  mercury: 'textures/mercury.jpg',
+  jupiter: 'textures/jupiter.jpg',
+  venus: 'textures/venus.jpg',
+  saturn: 'textures/saturn.jpg'
+};
+function centerKoshaBox() {
+  let box = document.getElementById('kosha-drawer');
+  box.style.left = '50%'; box.style.top = '50%'; box.style.right = 'auto';
+  box.style.transform = 'translate(-50%, -50%)';
+}
+function focusPlanetOnly(id) {
+  let p = state.lastCalc && state.lastCalc.planets.find(x => x.id === id);
+  if (!p) return;
   focusId = id; targetCam.r = 5.5;
   document.getElementById('hud-focus').style.display = 'inline-flex';
   document.getElementById('hud-focus').textContent = `केन्द्र: ${p.name} ✕`;
+}
+function openKosha(id) {
+  let p = state.lastCalc.planets.find(x => x.id === id); if (!p) return;
+  focusPlanetOnly(id);
   document.getElementById('kd-title').textContent = p.name;
   document.getElementById('kd-sub').textContent = `${fmtRashi(p.displayLon)} • ${p.gati.l}`;
-  document.getElementById('kd-body').innerHTML = `<div class="gd-shloka"><div class="gd-shloka-sa">${p.shloka}</div></div><div>स्पष्ट: <strong>${fmtDMS(p.displayLon)}</strong> • गति: <strong>${toDev(p.speed.toFixed(3))}°/दि</strong></div>`;
+  let imgUrl = PLANET_IMG[id];
+  let orbStyle = imgUrl
+    ? `background-image:url('${imgUrl}');${id==='moon'?'filter:brightness(1.28) contrast(0.95) grayscale(0.35);':''}${id==='sun'?'box-shadow:0 0 28px rgba(255,180,40,0.68);':''}`
+    : (id === 'rahu'
+        ? 'background:radial-gradient(circle at 35% 35%, #c4b5fd, #6d28d9 62%, #1e1b4b);box-shadow:0 0 24px rgba(155,93,229,0.55);'
+        : 'background:radial-gradient(circle at 35% 35%, #cbd5e1, #475569 62%, #0f172a);box-shadow:0 0 20px rgba(148,163,184,0.45);');
+  let ringHtml = id === 'saturn' ? '<div class="gd-orb-ring"></div>' : '';
+  document.getElementById('kd-body').innerHTML = `
+    <div class="gd-layout">
+      <div class="gd-media"><div class="gd-orb" style="${orbStyle}"></div>${ringHtml}</div>
+      <div class="gd-info">
+        <p class="gd-intro">${PLANET_INTRO[id] || ''}</p>
+        <div class="gd-meta">स्पष्ट: <strong>${fmtDMS(p.displayLon)}</strong> • गति: <strong>${toDev(p.speed.toFixed(3))}°/दि</strong></div>
+      </div>
+    </div>
+    <div class="gd-shloka"><div class="gd-shloka-sa">${p.shloka}</div></div>`;
+  centerKoshaBox();
   document.getElementById('kosha-drawer').classList.add('open');
 }
 function openTaraKosha(id) {
@@ -1178,12 +1270,13 @@ function openTaraKosha(id) {
   document.getElementById('kd-title').textContent = st.name;
   document.getElementById('kd-sub').textContent = `सूर्यसिद्धान्त अध्याय ${st.ref}`;
   document.getElementById('kd-body').innerHTML = `<div>ध्रुवक: <strong>${fmtRashi(st.lon)}</strong> • विक्षेप: <strong>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उत्तर':'दक्षिण'}</strong></div><div>कालांश: <strong>${toDev(st.kala)}°</strong> • स्वभाव: <strong>${st.sadodita?'सदोदित':'उदयास्तशील'}</strong></div>`;
+  centerKoshaBox();
   document.getElementById('kosha-drawer').classList.add('open');
 }
 function initDrag() {
   let box = document.getElementById('kosha-drawer'), hdr = document.getElementById('kosha-drag');
   let dg = false, sx = 0, sy = 0, ol = 0, ot = 0;
-  hdr.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dg = true; let r = box.getBoundingClientRect(); ol = r.left; ot = r.top; sx = e.clientX; sy = e.clientY; box.style.left = ol+'px'; box.style.top = ot+'px'; box.style.right = 'auto'; });
+  hdr.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dg = true; let r = box.getBoundingClientRect(); ol = r.left; ot = r.top; sx = e.clientX; sy = e.clientY; box.style.transform = 'none'; box.style.left = ol+'px'; box.style.top = ot+'px'; box.style.right = 'auto'; });
   window.addEventListener('pointermove', e => { if (!dg) return; box.style.left = Math.max(8, Math.min(window.innerWidth-box.offsetWidth-8, ol+(e.clientX-sx)))+'px'; box.style.top = Math.max(8, Math.min(window.innerHeight-60, ot+(e.clientY-sy)))+'px'; });
   window.addEventListener('pointerup', () => dg = false);
 }
