@@ -1194,7 +1194,7 @@ function recalcAndRender() {
   document.getElementById('planets-tbody').innerHTML = c.planets.map(p => {
     let nI = Math.floor(p.nirayana / (360/27)), pd = Math.floor((p.nirayana % (360/27)) / (360/108)) + 1;
     let asta = p.isAsta ? `<span class="pill-status status-asta">अस्त (${toDev(p.kalansha)}°)</span>` : (p.kalansha ? ` का.${toDev(p.kalansha)}°` : '');
-    return `<tr class="clickable" onclick="focusPlanetOnly('${p.id}')"><td><strong>${p.name}</strong></td><td class="num">${fmtDMS(p.meanLanka)}</td><td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td><td>${fmtRashi(p.displayLon)}</td><td>${NAKSHATRAS[nI]} (${toDev(pd)})</td><td class="num">${toDev(p.speed.toFixed(3))}</td><td><span class="pill-status ${p.gati.c}">${p.gati.l}</span>${asta}</td><td class="num">${fmtDMS(p.drikNir)}</td></tr>`;
+    return `<tr class="clickable" onclick="focusPlanetOnly('${p.id}')"><td><strong>${p.name}</strong> <span style="font-size:0.73rem;color:var(--on-surface-variant);">(${PLANET_ENG[p.id]})</span></td><td class="num">${fmtDMS(p.meanLanka)}</td><td class="num" style="color:var(--primary);">${fmtDMS(p.displayLon)}</td><td>${fmtRashi(p.displayLon)}</td><td>${NAKSHATRAS[nI]} (${toDev(pd)})</td><td class="num">${toDev(p.speed.toFixed(3))}</td><td><span class="pill-status ${p.gati.c}">${p.gati.l}</span>${asta}</td><td class="num">${fmtDMS(p.drikNir)}</td></tr>`;
   }).join('');
 
   renderSphutaPanel();
@@ -1252,6 +1252,17 @@ function renderTaraSection(c) {
   }).join('');
 }
 
+const PLANET_ENG = {
+  sun: 'Sun',
+  moon: 'Moon',
+  mars: 'Mars',
+  mercury: 'Mercury',
+  jupiter: 'Jupiter',
+  venus: 'Venus',
+  saturn: 'Saturn',
+  rahu: 'Rahu / North Node',
+  ketu: 'Ketu / South Node'
+};
 const PLANET_INTRO = {
   sun: 'सूर्य सौरमण्डलको केन्द्रिय प्रकाशमान तारा तथा नवग्रहका अधिपति हुन्। वैदिक खगोलमा सूर्यको गतिबाटै अयन, ऋतु, सौर्यमास र दिन–रातको निर्धारण हुन्छ।',
   moon: 'चन्द्रमा पृथ्वीको एकमात्र प्राकृतिक उपग्रह र सबैभन्दा छिटो गति भएको ग्रह हुन्। चन्द्रमाको कला–वृद्धि र क्षयबाट तिथि, पक्ष, नक्षत्र र चान्द्रमास बन्दछन्।',
@@ -1287,7 +1298,7 @@ function focusPlanetOnly(id) {
 function openKosha(id) {
   let p = state.lastCalc.planets.find(x => x.id === id); if (!p) return;
   focusPlanetOnly(id);
-  document.getElementById('kd-title').textContent = p.name;
+  document.getElementById('kd-title').textContent = `${p.name} (${PLANET_ENG[id] || ''})`;
   document.getElementById('kd-sub').textContent = `${fmtRashi(p.displayLon)} • ${p.gati.l}`;
   let imgUrl = PLANET_IMG[id];
   let orbStyle = imgUrl
