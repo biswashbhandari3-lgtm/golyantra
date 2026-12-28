@@ -452,6 +452,7 @@ tr.clickable:hover td { background: rgba(223, 170, 91, 0.08); }
       <h2>३५ स्थिर तारा र रोहिणीशकट भेद सारणी (अध्याय ८–९)</h2>
       <div class="btn-row">
         <button type="button" class="btn btn-active" id="tf-all" onclick="setTaraFilter('all')">सबै (३५)</button>
+        <button type="button" class="btn" id="tf-saptarshi" onclick="setTaraFilter('saptarshi')">सप्तर्षि (७)</button>
         <button type="button" class="btn" id="tf-nakshatra" onclick="setTaraFilter('nakshatra')">२८ नक्षत्र</button>
         <button type="button" class="btn" id="tf-major" onclick="setTaraFilter('major')">७ प्रमुख</button>
         <button type="button" class="btn" id="tf-sadodita" onclick="setTaraFilter('sadodita')">सदोदित</button>
@@ -583,6 +584,19 @@ const STARS_DATA = [
   { id:'apamvatsa', name:'अपांवत्स', cat:'major', lon:180, lat:3, kala:17, sadodita:false, ref:'८.२१' },
   { id:'apah', name:'आपः', cat:'major', lon:180, lat:9, kala:17, sadodita:false, ref:'८.२१' }
 ];
+
+// सप्तर्षि मण्डल (Ursa Major) — ७ मुख्य तारा (J2000 निरयण क्रान्तिवृत्त स्थान, विद्यमान ३५ तारामा कुनै परिवर्तन नगरी)
+const SAPTARSHI_STARS = [
+  { id:'kratu', name:'क्रतु (Dubhe)', eng:'Dubhe / α UMa', cat:'saptarshi', lon:111.3, lat:49.7, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि मण्डलको चतुष्कोण भाँडोको उत्तरी अग्रतारा। क्रतु र पुलहलाई जोड्ने रेखा सिधा उत्तरतर्फ लैजाँदा ध्रुवतारा (Polaris) भेटिन्छ।' },
+  { id:'pulaha', name:'पुलह (Merak)', eng:'Merak / β UMa', cat:'saptarshi', lon:115.6, lat:45.1, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि भाँडोको तल्लो अग्रतारा (β UMa)। क्रतुसँग मिलेर ध्रुवतारा देखाउने सूचक जोडी (Pointer Stars) बनाउँछ।' },
+  { id:'pulastya', name:'पुलस्त्य (Phecda)', eng:'Phecda / γ UMa', cat:'saptarshi', lon:126.6, lat:47.1, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि मण्डलको चतुष्कोण भाँडोको तल्लो पछिल्लो तारा (γ UMa)।' },
+  { id:'atri', name:'अत्रि (Megrez)', eng:'Megrez / δ UMa', cat:'saptarshi', lon:127.3, lat:51.6, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि भाँडो र ह्यान्डल (पुच्छर) को सङ्गममा रहेको तारा (δ UMa)।' },
+  { id:'angira', name:'अङ्गिरा (Alioth)', eng:'Alioth / ε UMa', cat:'saptarshi', lon:135.1, lat:54.3, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि मण्डलको सबसे चम्किलो तारा (ε UMa), जुन ह्यान्डल भागको पहिलो तारा हो।' },
+  { id:'vasishtha', name:'वसिष्ठ (Mizar)', eng:'Mizar / ζ UMa', cat:'saptarshi', lon:141.9, lat:56.4, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'प्रसिद्ध युग्म तारा (ζ UMa); यसको ठीक छेउमा सानो तारा अरुन्धती (Alcor) देखिन्छ।' },
+  { id:'marichi', name:'मरीचि (Alkaid)', eng:'Alkaid / η UMa', cat:'saptarshi', lon:153.1, lat:54.4, kala:0, sadodita:true, ref:'१३.९ (सप्तर्षि मण्डल)', intro:'सप्तर्षि मण्डलको ह्यान्डल/पुच्छरको अन्तिम छोरमा रहेको उज्यालो नीलो–सेतो तारा (η UMa)।' }
+];
+const ALL_STARS = [...STARS_DATA, ...SAPTARSHI_STARS];
+let saptarshiBowlLine = null, saptarshiHandleLine = null;
 
 const state = {
   mode: 'bija', frame: 'nirayana', relDays: 0,
@@ -927,6 +941,20 @@ function initThree() {
     lyrStars.add(m); starMeshes[st.id] = m;
     spriteList.push({ name: st.name, mesh: m, type: 'star', id: st.id, sadodita: st.sadodita });
   });
+  SAPTARSHI_STARS.forEach(st => {
+    let m = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+    lyrStars.add(m); starMeshes[st.id] = m;
+    spriteList.push({ name: st.name, mesh: m, type: 'star', id: st.id, sadodita: true });
+  });
+  const sapLineMat = new THREE.LineBasicMaterial({ color: 0x7cc4e8, transparent: true, opacity: 0.55 });
+  saptarshiBowlLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()
+  ]), sapLineMat);
+  saptarshiHandleLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()
+  ]), sapLineMat);
+  lyrStars.add(saptarshiBowlLine);
+  lyrStars.add(saptarshiHandleLine);
   celestialGroup.add(lyrStars);
 
   const PLANET_TEX = {
@@ -1072,6 +1100,14 @@ function updateThreeScene(calc) {
   STARS_DATA.forEach(st => {
     if (starMeshes[st.id]) starMeshes[st.id].position.copy(eclToVec(st.lon + calc.ayan, st.lat, 7.6, calc.obliq));
   });
+  SAPTARSHI_STARS.forEach(st => {
+    if (starMeshes[st.id]) starMeshes[st.id].position.copy(eclToVec(st.lon + calc.ayan, st.lat, 7.6, calc.obliq));
+  });
+  if (saptarshiBowlLine && saptarshiHandleLine) {
+    const pos = id => starMeshes[id] ? starMeshes[id].position : new THREE.Vector3();
+    saptarshiBowlLine.geometry.setFromPoints([pos('kratu'), pos('pulaha'), pos('pulastya'), pos('atri'), pos('kratu')]);
+    saptarshiHandleLine.geometry.setFromPoints([pos('atri'), pos('angira'), pos('vasishtha'), pos('marichi')]);
+  }
 }
 
 function animate(now = 0) {
@@ -1202,10 +1238,17 @@ function renderTaraSection(c) {
   rCard.classList.toggle('active', piercing.length > 0);
   rCard.innerHTML = piercing.length ? `<strong>⚠ रोहिणीशकट भेद सक्रिय!</strong> ${piercing.map(x=>x.name).join(', ')}` : `<span><strong>रोहिणीशकट भेद परीक्षण (वृष १७°, दक्षिण शर &gt; २°):</strong> हाल सुरक्षित।</span><span class="pill-status status-margi">सुरक्षित</span>`;
 
-  document.getElementById('tara-tbody').innerHTML = STARS_DATA.filter(s => state.taraFilter === 'all' || (state.taraFilter === 'sadodita' ? s.sadodita : s.cat === state.taraFilter)).map(st => {
-    let sep = Math.abs(norm180(st.lon - c.sun.nirayana)), stTxt = st.sadodita ? 'सदोदित' : (sep < st.kala ? 'अस्त' : 'उदित');
+  const taraList = state.taraFilter === 'saptarshi'
+    ? SAPTARSHI_STARS
+    : STARS_DATA.filter(s => state.taraFilter === 'all' || (state.taraFilter === 'sadodita' ? s.sadodita : s.cat === state.taraFilter));
+  document.getElementById('tara-tbody').innerHTML = taraList.map(st => {
+    let isSap = st.cat === 'saptarshi';
+    let sep = Math.abs(norm180(st.lon - c.sun.nirayana));
+    let stTxt = st.sadodita ? 'सदोदित' : (sep < st.kala ? 'अस्त' : 'उदित');
     let cls = st.sadodita ? 'status-gati' : (sep < st.kala ? 'status-asta' : 'status-margi');
-    return `<tr class="clickable" onclick="openTaraKosha('${st.id}')"><td><strong>${st.name}</strong></td><td>${st.cat==='major'?'प्रमुख':'नक्षत्र'}</td><td>${fmtRashi(st.lon)}</td><td>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उ':'द'}</td><td class="num">${toDev(st.kala)}°</td><td class="num">${toDev(sep.toFixed(1))}°</td><td><span class="pill-status ${cls}">${stTxt}</span></td></tr>`;
+    let catTxt = isSap ? 'सप्तर्षि' : (st.cat === 'major' ? 'प्रमुख' : 'नक्षत्र');
+    let kalaTxt = isSap ? 'सदोदित (उच्च उत्तर)' : `${toDev(st.kala)}°`;
+    return `<tr class="clickable" onclick="openTaraKosha('${st.id}')"><td><strong>${st.name}</strong></td><td>${catTxt}</td><td>${fmtRashi(st.lon)}</td><td>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उ':'द'}</td><td class="num">${kalaTxt}</td><td class="num">${toDev(sep.toFixed(1))}°</td><td><span class="pill-status ${cls}">${stTxt}</span></td></tr>`;
   }).join('');
 }
 
@@ -1266,10 +1309,19 @@ function openKosha(id) {
   document.getElementById('kosha-drawer').classList.add('open');
 }
 function openTaraKosha(id) {
-  let st = STARS_DATA.find(x => x.id === id); if (!st) return;
+  let st = ALL_STARS.find(x => x.id === id); if (!st) return;
+  let isSap = st.cat === 'saptarshi';
   document.getElementById('kd-title').textContent = st.name;
-  document.getElementById('kd-sub').textContent = `सूर्यसिद्धान्त अध्याय ${st.ref}`;
-  document.getElementById('kd-body').innerHTML = `<div>ध्रुवक: <strong>${fmtRashi(st.lon)}</strong> • विक्षेप: <strong>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उत्तर':'दक्षिण'}</strong></div><div>कालांश: <strong>${toDev(st.kala)}°</strong> • स्वभाव: <strong>${st.sadodita?'सदोदित':'उदयास्तशील'}</strong></div>`;
+  document.getElementById('kd-sub').textContent = `सूर्यसिद्धान्त ${st.ref}`;
+  if (isSap) {
+    document.getElementById('kd-body').innerHTML = `
+      <div class="gd-intro">${st.intro || ''}</div>
+      <div class="gd-meta">आधुनिक नाम: <strong>${st.eng}</strong></div>
+      <div class="gd-meta">ध्रुवक: <strong>${fmtRashi(st.lon)}</strong> • विक्षेप: <strong>${toDev(Math.abs(st.lat))}° उत्तर</strong></div>
+      <div class="gd-meta">कालांश: <strong>सदोदित (उच्च उत्तर)</strong> • मण्डल: <strong>सप्तर्षि (Ursa Major)</strong></div>`;
+  } else {
+    document.getElementById('kd-body').innerHTML = `<div>ध्रुवक: <strong>${fmtRashi(st.lon)}</strong> • विक्षेप: <strong>${toDev(Math.abs(st.lat))}° ${st.lat>=0?'उत्तर':'दक्षिण'}</strong></div><div>कालांश: <strong>${toDev(st.kala)}°</strong> • स्वभाव: <strong>${st.sadodita?'सदोदित':'उदयास्तशील'}</strong></div>`;
+  }
   centerKoshaBox();
   document.getElementById('kosha-drawer').classList.add('open');
 }
@@ -1290,7 +1342,7 @@ function setCameraPreset(p) {
   targetCam = p==='horizon'?{th:0.1,ph:1.5,r:15}:p==='pole'?{th:0,ph:0.18,r:16.5}:p==='ecliptic'?{th:1.57,ph:1.15,r:15}:{th:0.72,ph:1.12,r:17.5};
 }
 function toggleLayer(n, on) { state.layers[n] = on; const m = {earth:lyrEarth,meridian:lyrMeridian,equator:lyrEquator,ecliptic:lyrEcliptic,horizon:lyrHorizon,stars:lyrStars,orbits:lyrOrbits,epicycles:lyrEpicycles}; if(m[n]) m[n].visible = on; }
-function setTaraFilter(f) { state.taraFilter = f; ['all','nakshatra','major','sadodita'].forEach(k => document.getElementById('tf-'+k).classList.toggle('btn-active', k===f)); recalcAndRender(); }
+function setTaraFilter(f) { state.taraFilter = f; ['all','saptarshi','nakshatra','major','sadodita'].forEach(k => document.getElementById('tf-'+k).classList.toggle('btn-active', k===f)); recalcAndRender(); }
 function syncRel(v) { state.relDays = Number(v)||0; document.getElementById('lbl-rel-days').textContent = toDev(state.relDays) + ' दिन'; recalcAndRender(); }
 function onDateTimeChange() { recalcAndRender(); }
 function onLocationChange() { state.lat = Number(document.getElementById('inp-lat').value)||27.72; state.lon = Number(document.getElementById('inp-lon').value)||85.32; state.cityName = 'चयनित स्थान'; document.querySelectorAll('[data-city]').forEach(b => b.classList.remove('active')); recalcAndRender(); }
