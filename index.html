@@ -863,7 +863,7 @@ function computeAll(jd, lat, lon, mode, frame) {
 
 let scene, camera, renderer, fixedGroup, celestialGroup;
 let lyrEarth, lyrMeridian, lyrEquator, lyrEcliptic, lyrHorizon, lyrStars, lyrOrbits, lyrEpicycles;
-let planetMeshes = {}, orbitRings = [], eclRingMesh = null, epicycles = {}, starMeshes = {}, spriteList = [], lagnaGrp, lagnaRayLine = null;
+let planetMeshes = {}, orbitRings = [], eclRingMesh = null, epicycles = {}, starMeshes = {}, spriteList = [], lagnaGrp, lagnaRayLine = null, rashiTicks = [], rashiAnchors = [];
 let camSph = { th: 0.72, ph: 1.12, r: 17.5 }, targetCam = { th: 0.72, ph: 1.12, r: 17.5 };
 let focusId = null, lastTime = null, dragging = false, prevP = { x:0, y:0 };
 
@@ -962,7 +962,25 @@ function initThree() {
   eclRingMesh = makeRing(6.45, 0.06, 0xf5b74c, 0.95); eclRingMesh.rotation.x = Math.PI / 2 + rad(24.0); lyrEcliptic.add(eclRingMesh);
   for (let i = 0; i < 12; i++) {
     let anc = new THREE.Object3D(); anc.position.copy(eclToVec(i * 30 + 15, 0, 6.9, 24.0));
-    lyrEcliptic.add(anc); spriteList.push({ name: RASHIS[i], mesh: anc, type: 'rashi', idx: i });
+    lyrEcliptic.add(anc); rashiAnchors.push(anc);
+    spriteList.push({ name: RASHIS[i], mesh: anc, type: 'rashi', idx: i });
+
+    // Prominent Rashi/Lagna boundary tick at i * 30°
+    let tMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.032, 0.032, 0.56, 8),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+    );
+    lyrEcliptic.add(tMesh);
+    rashiTicks.push({ mesh: tMesh, lon: i * 30, major: true });
+  }
+  for (let d = 0; d < 36; d++) {
+    if (d % 3 === 0) continue;
+    let mTick = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.014, 0.014, 0.24, 6),
+      new THREE.MeshBasicMaterial({ color: 0xf5b74c, transparent: true, opacity: 0.72 })
+    );
+    lyrEcliptic.add(mTick);
+    rashiTicks.push({ mesh: mTick, lon: d * 10, major: false });
   }
   lagnaGrp = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 18), new THREE.MeshBasicMaterial({ color: 0x52d19c }));
   let lagnaHalo = new THREE.Mesh(
@@ -1142,6 +1160,16 @@ function updateThreeScene(calc) {
       epicycles[p.id].position.copy(eclToVec(p.meanLanka + calc.ayan, 0, pm.r, calc.obliq));
       epicycles[p.id].visible = state.layers.epicycles && p.isRetro;
     }
+  });
+  let eclOffset = state.frame === 'sayana' ? 0 : calc.ayan;
+  rashiAnchors.forEach((anc, i) => {
+    anc.position.copy(eclToVec(i * 30 + 15 + eclOffset, 0, 6.9, calc.obliq));
+  });
+  rashiTicks.forEach(tk => {
+    let pos = eclToVec(tk.lon + eclOffset, 0, 6.45, calc.obliq);
+    let dir = pos.clone().normalize();
+    tk.mesh.position.copy(pos);
+    tk.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
   });
   lagnaGrp.position.copy(eclToVec(calc.lagnaSay, 0, 6.45, calc.obliq));
   if (lagnaRayLine) {
