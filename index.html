@@ -510,19 +510,19 @@ function computeDualSamvatsara(ahargana, shakaYear, useBeeja) {
 }
 
 const MAHAYUGA_DAYS = 1577917828;
-const JD_KALI_EPOCH = 588465.289537;
-const UJJAIN_LON = 75.7667;
+const UJJAIN_LON = 75.7885;
+const JD_KALI_EPOCH = 588465.5 - (UJJAIN_LON / 360.0); // Exact match to Python _ahargana_at_ujjain_midnight
 const SRISHTI_KALI_YEARS = 1955880000;
 const SRISHTI_KALI_DAYS = 714402296627;
 
 const SS_PLANETS = [
-  { id:'sun', name:'सूर्य', color:0xf5b74c, bhag:4320000, bija:0, ep0:0, mEven:14, mOdd:13.6667, sEven:0, sOdd:0, apex:77.29, orbitR:4.3, size:0.36, meanSpd:0.9856, shloka:'प्रकाशात्मा तमोहन्ता महानित्येष विश्रुतः । (१२.१७)' },
+  { id:'sun', name:'सूर्य', color:0xf5b74c, bhag:4320000, bija:0, ep0:0, mEven:14, mOdd:13.6667, sEven:0, sOdd:0, apex:77.283, orbitR:4.3, size:0.36, meanSpd:0.9856, shloka:'प्रकाशात्मा तमोहन्ता महानित्येष विश्रुतः । (१२.१७)' },
   { id:'moon', name:'चन्द्र', color:0xe2e8f0, bhag:57753336, bija:0, ep0:0, mEven:32, mOdd:31.6667, sEven:0, sOdd:0, apex:90.0, orbitR:2.3, size:0.22, meanSpd:13.1764, shloka:'स्वल्पयाऽतो बहून् भुङ्क्ते भगणान् शीतदीधितिः । (१२.७७)' },
-  { id:'mars', name:'मङ्गल', color:0xef6a5b, bhag:2296832, bija:0, ep0:0, mEven:75, mOdd:72, sEven:235, sOdd:232, apex:130.0, retroLim:164, orbitR:5.1, size:0.20, meanSpd:0.5240, shloka:'भौमादयोऽल्पमूर्तित्वाच्छीघ्रमन्दोच्चसंज्ञकैः । (२.१०)' },
+  { id:'mars', name:'मङ्गल', color:0xef6a5b, bhag:2296832, bija:0, ep0:0, mEven:75, mOdd:72, sEven:235, sOdd:232, apex:130.03, retroLim:164, orbitR:5.1, size:0.20, meanSpd:0.5240, shloka:'भौमादयोऽल्पमूर्तित्वाच्छीघ्रमन्दोच्चसंज्ञकैः । (२.१०)' },
   { id:'mercury', name:'बुध', color:0x38bdf8, bhag:17937060, bija:-16, ep0:0, mEven:30, mOdd:28, sEven:133, sOdd:132, apex:220.45, retroLim:144, orbitR:3.0, size:0.17, meanSpd:0.9856, shloka:'भौमादयोऽल्पमूर्तित्वात्... (२.१०) • कालांश १४°/१२° (९.६)' },
-  { id:'jupiter', name:'बृहस्पति', color:0xfacc15, bhag:364220, bija:-8, ep0:0, mEven:33, mOdd:32, sEven:70, sOdd:72, apex:171.3, retroLim:130, orbitR:5.8, size:0.30, meanSpd:0.0831, shloka:'द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः... (१.५५)' },
-  { id:'venus', name:'शुक्र', color:0xfbcfe8, bhag:7022376, bija:-12, ep0:0, mEven:12, mOdd:11, sEven:262, sOdd:260, apex:79.85, retroLim:163, orbitR:3.65, size:0.22, meanSpd:0.9856, shloka:'उदक्स्थो दक्षिणस्थो वा भार्गवः प्रायशो जयी । (७.२३)' },
-  { id:'saturn', name:'शनि', color:0xc9b282, bhag:146568, bija:12, ep0:0, mEven:49, mOdd:48, sEven:39, sOdd:40, apex:236.6, retroLim:115, orbitR:6.5, size:0.27, meanSpd:0.0335, shloka:'महत्या कक्षया गच्छन् ततः स्वल्पं शनैश्चरः । (१२.७७)' },
+  { id:'jupiter', name:'बृहस्पति', color:0xfacc15, bhag:364220, bija:-8, ep0:0, mEven:33, mOdd:32, sEven:70, sOdd:72, apex:171.30, retroLim:130, orbitR:5.8, size:0.30, meanSpd:0.0831, shloka:'द्वादशघ्ना गुरोर्याता भगणा वर्तमानकैः... (१.५५)' },
+  { id:'venus', name:'शुक्र', color:0xfbcfe8, bhag:7022376, bija:-12, ep0:0, mEven:12, mOdd:11, sEven:262, sOdd:260, apex:79.83, retroLim:163, orbitR:3.65, size:0.22, meanSpd:0.9856, shloka:'उदक्स्थो दक्षिणस्थो वा भार्गवः प्रायशो जयी । (७.२३)' },
+  { id:'saturn', name:'शनि', color:0xc9b282, bhag:146568, bija:12, ep0:0, mEven:49, mOdd:48, sEven:39, sOdd:40, apex:236.62, retroLim:115, orbitR:6.5, size:0.27, meanSpd:0.0335, shloka:'महत्या कक्षया गच्छन् ततः स्वल्पं शनैश्चरः । (१२.७७)' },
   { id:'rahu', name:'राहु', color:0x9b5de5, bhag:-232238, bija:4, ep0:180, mEven:0, mOdd:0, sEven:0, sOdd:0, apex:0, orbitR:2.3, size:0.15, meanSpd:-0.05295, shloka:'मकरादौ शशाङ्कोच्चं तत्पातस्तु तुलादिगः । (१.५८)' }
 ];
 
@@ -630,27 +630,24 @@ function computeSSPlanet(p, ahar, sunManda, isBija) {
   let bhag = p.bhag + (isBija ? p.bija : 0);
   let meanLanka = norm360(p.ep0 + (ahar * bhag / MAHAYUGA_DAYS) * 360);
   let meanSun = norm360((ahar * 4320000 / MAHAYUGA_DAYS) * 360);
-  let dailyMotion = (bhag / MAHAYUGA_DAYS) * 360;
-  let bhuj = (p.id === 'sun' || p.id === 'rahu') ? 0 : (sunManda * 60 * (dailyMotion * 60)) / 21600 / 60;
   if (p.id === 'rahu') return { meanLanka, sphuta: meanLanka, isRetro: true, steps: [] };
   if (p.id === 'sun' || p.id === 'moon') {
     let apex = p.id === 'moon' ? norm360(90.0 + (ahar * (488203 + (isBija ? -4 : 0)) / MAHAYUGA_DAYS) * 360) : p.apex;
     let kendra = norm360(apex - meanLanka);
     let mPh = calcManda(kendra, p.mEven, p.mOdd);
-    let sphuta = norm360(meanLanka + mPh + bhuj);
+    let sphuta = norm360(meanLanka + mPh);
     return {
       meanLanka, sphuta, mandaPhala: mPh, isRetro: false,
       steps: [
         { l: 'मध्यम (लङ्का)', v: fmtDMS(meanLanka) },
         { l: 'मन्दोच्च', v: fmtDMS(apex) },
         { l: 'मन्दफल', v: (mPh>=0?'+':'') + fmtDMS(mPh) },
-        { l: 'भुजान्तर', v: (bhuj>=0?'+':'') + fmtDMS(bhuj) },
         { l: 'अन्तिम स्पष्ट', v: fmtDMS(sphuta) }
       ]
     };
   }
   let isInf = (p.id === 'mercury' || p.id === 'venus');
-  let gMean = norm360((isInf ? meanSun : meanLanka) + bhuj);
+  let gMean = norm360(isInf ? meanSun : meanLanka);
   let shighrocca = isInf ? meanLanka : meanSun;
   let sp1 = calcShighra(norm360(shighrocca - gMean), p.sEven, p.sOdd);
   let g1 = norm360(gMean + sp1 * 0.5);
@@ -664,7 +661,7 @@ function computeSSPlanet(p, ahar, sunManda, isBija) {
   return {
     meanLanka: gMean, sphuta, shighraKendra: sk4, isRetro: sk4 >= p.retroLim && sk4 <= (360 - p.retroLim),
     steps: [
-      { l: 'मध्यम (+भुजान्तर)', v: fmtDMS(gMean) },
+      { l: 'मध्यम (लङ्का)', v: fmtDMS(gMean) },
       { l: 'चरण १: अर्ध शीघ्र', v: fmtDMS(sp1 * 0.5) },
       { l: 'चरण २: अर्ध मन्द', v: fmtDMS(mp2 * 0.5) },
       { l: 'चरण ३: पूर्ण मन्द', v: fmtDMS(mp3) + ' → ' + fmtDMS(g3) },
@@ -731,14 +728,15 @@ function computeAll(jd, lat, lon, mode, frame) {
   let d0 = computeDrik(jd), d1 = computeDrik(jd - 1);
 
   let planets = SS_PLANETS.map(p => {
+    let dtSpd = 0.05;
     let s0 = computeSSPlanet(p, ahargana, sunBase.mandaPhala, isBija);
-    let s1 = computeSSPlanet(p, ahargana - 1, sunBase.mandaPhala, isBija);
-    let s2 = computeSSPlanet(p, ahargana - 2, sunBase.mandaPhala, isBija);
+    let sNext = computeSSPlanet(p, ahargana + dtSpd, sunBase.mandaPhala, isBija);
+    let sPrev = computeSSPlanet(p, ahargana - dtSpd, sunBase.mandaPhala, isBija);
     let dNir = norm360(d0[p.id] - getAyanamshaLahiri(jd));
     let dPrev = norm360(d1[p.id] - getAyanamshaLahiri(jd - 1));
     let nir = mode === 'drik' ? dNir : s0.sphuta;
-    let spd = mode === 'drik' ? norm180(dNir - dPrev) : norm180(s0.sphuta - s1.sphuta);
-    let pSpd = mode === 'drik' ? spd : norm180(s1.sphuta - s2.sphuta);
+    let spd = mode === 'drik' ? norm180(dNir - dPrev) : (norm180(sNext.sphuta - s0.sphuta) / dtSpd);
+    let pSpd = mode === 'drik' ? spd : (norm180(s0.sphuta - sPrev.sphuta) / dtSpd);
     let gati = classifyGati(p.id, spd, pSpd, p.meanSpd);
     let say = norm360(nir + ayan);
     return {
@@ -788,12 +786,24 @@ function computeAll(jd, lat, lon, mode, frame) {
   let sunRashiAtNewMoon = Math.floor(norm360(sun.nirayana - (elong / 13.176) * 0.9856) / 30);
   let lunarMonthName = LUNAR_MONTHS[(sunRashiAtNewMoon + 1) % 12];
 
-  let decl = deg(Math.asin(Math.max(-1, Math.min(1, Math.sin(rad(obliq)) * Math.sin(rad(sun.sayana))))));
-  let tanP = Math.tan(rad(lat)) * Math.tan(rad(decl));
-  let charaDeg = tanP >= 1 ? 90 : (tanP <= -1 ? -90 : deg(Math.asin(tanP)));
-  let dayHrs = 12 + (2 * charaDeg) / 15;
-  let solarNoon = 12 + state.tz - lon / 15;
-  let sunrise = solarNoon - dayHrs / 2, sunset = solarNoon + dayHrs / 2;
+  // Sunrise/Sunset matching Python _ss_sunrise_sunset_hours (EoT / Velantara + -0.833° refraction)
+  let srObliq = rad(23.4393);
+  let srAyan = getAyanamshaLahiri(jd);
+  let meanSunSr = norm360((ahargana * 4320000 / MAHAYUGA_DAYS) * 360);
+  let meanSayanaSr = norm360(meanSunSr + srAyan);
+  let sayanaSunSr = norm360(sun.nirayana + srAyan);
+  let raDegSr = norm360(deg(Math.atan2(Math.cos(srObliq) * Math.sin(rad(sayanaSunSr)), Math.cos(rad(sayanaSunSr)))));
+  let eotDeg = norm180(raDegSr - meanSayanaSr);
+  let eotHours = eotDeg / 15.0;
+  let declRadSr = Math.asin(Math.max(-1, Math.min(1, Math.sin(srObliq) * Math.sin(rad(sayanaSunSr)))));
+  let decl = deg(declRadSr);
+  let cosLatDecl = Math.cos(rad(lat)) * Math.cos(declRadSr);
+  let halfDayHours = Math.abs(cosLatDecl) < 1e-6 ? 6.0 : (
+    deg(Math.acos(Math.max(-1, Math.min(1, (Math.sin(rad(-0.833)) - Math.sin(rad(lat)) * Math.sin(declRadSr)) / cosLatDecl)))) / 15.0
+  );
+  let dayHrs = halfDayHours * 2.0;
+  let solarNoon = 12.0 + (state.tz * 15.0 - lon) / 15.0 + eotHours;
+  let sunrise = solarNoon - halfDayHours, sunset = solarNoon + halfDayHours;
   let utMid = Math.floor(jd - 0.5) + 0.5, localHrs = ((jd - utMid) * 24 + state.tz + 24) % 24;
   let rawVara = (Math.floor(jd + state.tz / 24 + 0.5) + 1) % 7;
   let varaIdx = localHrs < sunrise ? (rawVara + 6) % 7 : rawVara;
