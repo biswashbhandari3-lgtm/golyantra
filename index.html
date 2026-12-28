@@ -903,7 +903,11 @@ function initThree() {
 
   lyrMeridian = new THREE.Group();
   lyrMeridian.add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 14.4, 12), new THREE.MeshBasicMaterial({ color: 0xe8ba6a })));
-  let yam = makeRing(6.8, 0.055, 0xe8ba6a, 0.9); yam.rotation.y = Math.PI / 2; lyrMeridian.add(yam);
+  let yam = makeRing(6.8, 0.055, 0xe8ba6a, 0.92); // याम्योत्तर वृत्त (XY समतल: उत्तर–खमध्य–दक्षिण–अधः)
+  lyrMeridian.add(yam);
+  let unmandala = makeRing(6.74, 0.032, 0xc97b4b, 0.68); // उन्मण्डल / Six-Hour Circle (YZ समतल)
+  unmandala.rotation.y = Math.PI / 2;
+  lyrMeridian.add(unmandala);
   fixedGroup.add(lyrMeridian);
 
   lyrHorizon = new THREE.Group();
@@ -1081,7 +1085,7 @@ function initThree() {
 
 function updateThreeScene(calc) {
   if (!celestialGroup) return;
-  lyrHorizon.rotation.z = rad(90 - state.lat);
+  lyrHorizon.rotation.z = -rad(90 - state.lat);
   celestialGroup.rotation.y = -rad(calc.lst);
   let tilt = Math.PI / 2 + rad(calc.obliq);
   if (eclRingMesh) eclRingMesh.rotation.x = tilt;
