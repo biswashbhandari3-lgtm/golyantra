@@ -886,6 +886,38 @@ function initThree() {
   scene.add(new THREE.AmbientLight(0xdbeafe, 1.05));
   let dl = new THREE.DirectionalLight(0xffe4b5, 1.35); dl.position.set(10, 12, 8); scene.add(dl);
 
+  // Deep-space background starfield
+  const bgStarGeo = new THREE.BufferGeometry();
+  const bgStarCount = 1400;
+  const bgPos = new Float32Array(bgStarCount * 3);
+  const bgCol = new Float32Array(bgStarCount * 3);
+  const starPalette = [
+    new THREE.Color(0xf8fafc),
+    new THREE.Color(0xdbeafe),
+    new THREE.Color(0xfef3c7),
+    new THREE.Color(0xbae6fd)
+  ];
+  for (let i = 0; i < bgStarCount; i++) {
+    let u = Math.random(), v = Math.random();
+    let th = 2 * Math.PI * u, ph = Math.acos(2 * v - 1);
+    let R = 38 + Math.random() * 40;
+    bgPos[i * 3]     = R * Math.sin(ph) * Math.cos(th);
+    bgPos[i * 3 + 1] = R * Math.cos(ph);
+    bgPos[i * 3 + 2] = R * Math.sin(ph) * Math.sin(th);
+    let c = starPalette[Math.floor(Math.random() * starPalette.length)];
+    let dim = 0.5 + Math.random() * 0.5;
+    bgCol[i * 3]     = c.r * dim;
+    bgCol[i * 3 + 1] = c.g * dim;
+    bgCol[i * 3 + 2] = c.b * dim;
+  }
+  bgStarGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
+  bgStarGeo.setAttribute('color', new THREE.BufferAttribute(bgCol, 3));
+  const bgStars = new THREE.Points(
+    bgStarGeo,
+    new THREE.PointsMaterial({ size: 0.22, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false })
+  );
+  scene.add(bgStars);
+
   const texLoader = new THREE.TextureLoader();
   const loadTex = url => {
     let t = texLoader.load(url);
