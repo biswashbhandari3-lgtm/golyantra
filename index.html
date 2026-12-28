@@ -932,11 +932,17 @@ function initThree() {
     let anc = new THREE.Object3D(); anc.position.copy(eclToVec(i * 30 + 15, 0, 6.9, 24.0));
     lyrEcliptic.add(anc); spriteList.push({ name: RASHIS[i], mesh: anc, type: 'rashi', idx: i });
   }
-  lagnaGrp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0x52d19c }));
+  lagnaGrp = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 18), new THREE.MeshBasicMaterial({ color: 0x52d19c }));
+  let lagnaHalo = new THREE.Mesh(
+    new THREE.TorusGeometry(0.32, 0.03, 10, 28),
+    new THREE.MeshBasicMaterial({ color: 0x9ef0cb, transparent: true, opacity: 0.92 })
+  );
+  lagnaHalo.rotation.x = Math.PI / 2;
+  lagnaGrp.add(lagnaHalo);
   lyrEcliptic.add(lagnaGrp); spriteList.push({ name: 'उदयलग्न', mesh: lagnaGrp, type: 'lagna' });
-  lagnaRayLine = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(6.45, 0, 0)]),
-    new THREE.LineBasicMaterial({ color: 0x52d19c, transparent: true, opacity: 0.9 })
+  lagnaRayLine = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.036, 0.036, 6.45, 10),
+    new THREE.MeshBasicMaterial({ color: 0x52d19c, transparent: true, opacity: 0.95 })
   );
   lyrEcliptic.add(lagnaRayLine);
   celestialGroup.add(lyrEcliptic);
@@ -1106,7 +1112,11 @@ function updateThreeScene(calc) {
     }
   });
   lagnaGrp.position.copy(eclToVec(calc.lagnaSay, 0, 6.45, calc.obliq));
-  if (lagnaRayLine) lagnaRayLine.geometry.setFromPoints([new THREE.Vector3(0, 0, 0), lagnaGrp.position.clone()]);
+  if (lagnaRayLine) {
+    let dir = lagnaGrp.position.clone().normalize();
+    lagnaRayLine.position.copy(lagnaGrp.position).multiplyScalar(0.5);
+    lagnaRayLine.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  }
   STARS_DATA.forEach(st => {
     if (starMeshes[st.id]) starMeshes[st.id].position.copy(eclToVec(st.lon + calc.ayan, st.lat, 7.6, calc.obliq));
   });
